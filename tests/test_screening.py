@@ -44,18 +44,35 @@ def main(pack):
 
         # practice: each invented record gives the stated answer as correct
         pg.goto((pack / "practice.html").resolve().as_uri())
-        for k, key in enumerate(("i", "2", "4", "u")):
+        for k, key in enumerate(("i", "2", "i", "4", "i", "u", "u")):
+            pg.wait_for_timeout(350)
             pg.keyboard.press(key)
             assert pg.inner_text("#feedback").startswith("Correct."), (k, pg.inner_text("#feedback"))
             pg.click("#next")
 
+        # warning words: background mentions must not turn a rule red; real ones must
+        pg.goto((pack / "batch01.html").resolve().as_uri())
+        card = "([id,n])=>{i=list.findIndex(r=>r.id===id);show();return document.querySelector('#rule'+n).className}"
+        for rid, rule, red in (("40582343", 4, False), ("34162484", 1, False), ("33784968", 1, True), ("28510680", 2, True)):
+            cls = pg.evaluate(card, [rid, rule])
+            assert ("has-warn" in cls) == red, (rid, rule, cls)
+
         pg.goto((pack / "batch01.html").resolve().as_uri())
         pg.fill("#who", "Test Reader")
-        pg.press("#who", "Tab")
-        pg.locator("#steps").click()
-        for key in ("i", "u", "2"):
+        pg.press("#who", "Enter")
+        pg.wait_for_timeout(350)
+        pg.keyboard.press("i")
+        pg.keyboard.press("i")  # an immediate second press must not answer the next record
+        assert "1 answered" in pg.inner_text("#count"), "a double press recorded two answers"
+        pg.wait_for_timeout(350)
+        pg.keyboard.press("4")
+        pg.keyboard.press("z")
+        assert "1 answered" in pg.inner_text("#count"), "undo did not remove the last answer"
+        for key in ("u", "2"):
+            pg.wait_for_timeout(350)
             pg.keyboard.press(key)
         pg.fill("#note", "=1+1")
+        pg.wait_for_timeout(350)
         pg.click(".big [data-d=include]")
         pg.reload()
         pg.fill("#who", "Test Reader")
@@ -68,6 +85,7 @@ def main(pack):
         rows = list(csv.DictReader(out.open(encoding="utf-8")))
         assert [r["decision"] for r in rows] == ["include", "unsure", "exclude", "include"], rows
         assert rows[2]["reason"] == "no intravenous iron" and rows[3]["note"] == "'=1+1"
+        pg.click("#more summary")
         pg.select_option("#role", "second")
         pg.set_input_files("#first", str(out))
         pg.wait_for_function("document.querySelector('#count').innerText.startsWith('Record 1 of 4')")

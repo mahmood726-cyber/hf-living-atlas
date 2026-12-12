@@ -17,12 +17,20 @@ BATCH = 400
 TRIAL = re.compile(r"random|placebo", re.I)
 
 
+def clean(t):
+    """Drop registry markdown escapes and stray formatting tags."""
+    return re.sub(r"</?(?:p|i|b|u|em|sub|sup)>", "", re.sub(r"\\([<>*\[\]_~#^()-])", r"\1", t))
+
+
+GLANCE = re.compile(r"systematic review|meta-analys|\breview\b|thalass|chelat|iron overload", re.I)
+
+
 def pubmed_records():
     out = []
     for r in json.loads((RAW / "pubmed_v11.json").read_text(encoding="utf-8")):
         meta = " · ".join(x for x in (r["journal"], r["year"], ", ".join(r["pubtypes"]), ", ".join(r["ncts"])) if x)
         out.append({"id": r["id"], "source": "PubMed", "title": r["title"] or "(no title)", "meta": meta,
-                    "sections": r["abstract"], "url": f"https://pubmed.ncbi.nlm.nih.gov/{r['id']}/",
+                    "sections": [[h, clean(t)] for h, t in r["abstract"]], "url": f"https://pubmed.ncbi.nlm.nih.gov/{r['id']}/",
                     "trial": bool(TRIAL.search(" ".join(r["pubtypes"] + [r["title"]] + [t for _, t in r["abstract"]]))),
                     "year": r["year"]})
     return out
@@ -43,13 +51,13 @@ def registry_records():
             ["Official title", ident.get("officialTitle", "")],
             ["Conditions", "; ".join(p.get("conditionsModule", {}).get("conditions", []))],
             ["Interventions", "\n".join(f"{i.get('type', '')}: {i.get('name', '')}" for i in arms.get("interventions", []))],
-            ["Arms", "\n".join(f"{a.get('type', '')}: {a.get('label', '')}. {a.get('description', '')}" for a in arms.get("armGroups", []))],
             ["Brief summary", p.get("descriptionModule", {}).get("briefSummary", "")],
+            ["Arms", "\n".join(f"{a.get('type', '')}: {a.get('label', '')}. {a.get('description', '')}" for a in arms.get("armGroups", []))],
             ["Who can take part", p.get("eligibilityModule", {}).get("eligibilityCriteria", "")],
             ["Primary outcomes", "\n".join(o.get("measure", "") for o in p.get("outcomesModule", {}).get("primaryOutcomes", []))],
         ]
         out.append({"id": nct, "source": "ClinicalTrials.gov", "title": ident.get("briefTitle", "(no title)"), "meta": meta,
-                    "sections": sections, "url": f"https://clinicaltrials.gov/study/{nct}",
+                    "sections": [[h, clean(t)] for h, t in sections], "url": f"https://clinicaltrials.gov/study/{nct}",
                     "iron": bool(re.search(r"iron|ferric|ferumoxytol", json.dumps([ident, arms]), re.I)), "nct": nct})
     return out
 
@@ -64,22 +72,26 @@ def ordered(records, known):
             return 2 if r["trial"] else 3
         return 4 if r["trial"] else 5
 
-    return sorted(records, key=lambda r: (tier(r), -int(r["year"] or 0), -int(r["id"])))
+    return sorted(records, key=lambda r: (bool(GLANCE.search(r["title"])), tier(r), -int(r["year"] or 0), -int(r["id"])))
 
 
 # The five rules. "yes" words suggest the rule may be met; "warn" words suggest it may not. Words only: the reader decides.
 RULES = [
     {"n": 1, "title": "Heart failure", "ask": "Are the people in it patients with heart failure?",
      "reason": "no heart failure", "button": "No heart failure",
+     "hint": "Kidney, surgery or valve patients who may include heart failure: Unsure.",
      "yes": r"heart failure|cardiac failure|HFrEF|HFpEF|HFmrEF|HFimpEF|\bCHF\b|cardiomyopathy|ventricular (?:systolic )?dysfunction|cardiac insufficiency",
-     "warn": r"(?:without|no) (?:a history of )?heart failure"},
+     "warn": r"(?<!with and )(?<!with or )(?:without|no) (?:a history of )?heart failure"},
     {"n": 2, "title": "Iron into a vein", "ask": "Is iron given intravenously (drip or injection)?",
      "reason": "no intravenous iron", "button": "No intravenous iron",
+     "hint": "Intravenous iron compared with oral iron, or with another intravenous iron, still counts.",
      "yes": r"ferric carboxymaltose|ferric derisomaltose|iron isomaltoside|iron sucrose|iron dextran|ferumoxytol|ferric gluconate|"
-            r"ferinject|injectafer|venofer|monofer|intravenous(?:ly)?(?: iron\b)?|\bi\.?v\.? iron",
-     "warn": r"oral(?:ly)? (?:iron|ferrous|ferric)|oral iron|ferrous (?:sulph?ate|fumarate|gluconate)|iron overload|thalass\w+|chelat\w+"},
+            r"ferinject|injectafer|venofer|monofer|\bi\.?v\.? (?:iron|ferric)|intravenous(?:ly)? iron\b|"
+            r"(?<=\b(?:iron|ferric)\b[^.]{0,60})intravenous(?:ly)?|intravenous(?:ly)?(?=[^.]{0,60}\b(?:iron|ferric|ferumoxytol))",
+     "warn": r"oral(?:ly)? (?:iron|ferrous|ferric)|oral iron|ferrous (?:sulph?ate|fumarate|gluconate)|sucrosomial|ferric maltol|iron overload|thalass\w+|chelat\w+"},
     {"n": 3, "title": "Randomised trial", "ask": "Were people put into groups at random?",
      "reason": "not a randomised trial", "button": "Not randomised",
+     "hint": "Design, follow-up or subgroup paper of a random trial: yes.",
      "yes": r"randomi[sz]\w*|placebo(?:[- ]controlled)?|double[- ]blind\w*|open[- ]label",
      "warn": r"retrospective\w*|observational|case reports?|case series|cohort study|cross-sectional|single[- ]arm|non-randomi[sz]ed"},
     {"n": 4, "title": "Review or opinion", "ask": "Is this a review, meta-analysis, editorial or guideline? If yes, exclude.",
@@ -97,13 +109,22 @@ PRACTICE = [
      "answer": "include", "why": "Rules 1, 2 and 3 are all met, and it is not a review or an animal study."},
     {"id": "PRACTICE-2", "title": "Oral iron in heart failure with reduced ejection fraction",
      "text": "Patients with heart failure were randomised to oral iron tablets or placebo for 16 weeks.",
-     "answer": "exclude: no intravenous iron", "why": "The iron is taken by mouth, so rule 2 is clearly not met."},
-    {"id": "PRACTICE-3", "title": "Intravenous iron in heart failure: a systematic review and meta-analysis",
+     "answer": "exclude: no intravenous iron", "why": "The iron is only taken by mouth, so rule 2 is clearly not met."},
+    {"id": "PRACTICE-3", "title": "Intravenous iron sucrose compared with oral iron in heart failure",
+     "text": "Patients with heart failure and iron deficiency were randomised to intravenous iron sucrose or oral iron tablets.",
+     "answer": "include", "why": "One group gets iron into a vein. Oral iron is only the comparison."},
+    {"id": "PRACTICE-4", "title": "Intravenous iron in heart failure: a systematic review and meta-analysis",
      "text": "We searched databases for randomised trials of intravenous iron in heart failure and pooled the results.",
      "answer": "exclude: review or opinion", "why": "It has all the right words, but it is a review, not a trial (rule 4)."},
-    {"id": "PRACTICE-4", "title": "Treatment of anaemia in heart failure with iron",
+    {"id": "PRACTICE-5", "title": "Ferric derisomaltose in heart failure: results of a randomised trial",
+     "text": "Guidelines suggest more evidence is needed. We randomised patients with heart failure to intravenous ferric derisomaltose or usual care.",
+     "answer": "include", "why": "Mentioning guidelines or reviews in the background does not make a trial a review."},
+    {"id": "PRACTICE-6", "title": "Intravenous iron before heart valve surgery: a randomised trial",
+     "text": "Adults waiting for valve surgery were randomised to intravenous iron or placebo. We recorded blood transfusions.",
+     "answer": "unsure", "why": "Some valve patients have heart failure and the record does not say. Do not exclude."},
+    {"id": "PRACTICE-7", "title": "Treatment of anaemia in heart failure with iron",
      "text": "Patients with heart failure and anaemia received iron or usual care.",
-     "answer": "unsure", "why": "It does not say how the iron was given or whether groups were random. Nothing is clearly wrong, so do not exclude."},
+     "answer": "unsure", "why": "It does not say how the iron was given or whether groups were random. Nothing is clearly wrong."},
 ]
 
 CSS = r"""*{box-sizing:border-box}body{font:15px/1.45 Segoe UI,Arial,sans-serif;margin:0;background:#eceef1;color:#111}
@@ -111,15 +132,18 @@ header{position:sticky;top:0;z-index:3;background:#17324d;color:#fff;padding:7px
 header a{color:#ffe27a}header input[type=text],header select{font:inherit;padding:3px 7px}header button{font:inherit;padding:3px 9px;cursor:pointer}
 #steps{background:#fff8d6;border-bottom:1px solid #d8c36a;padding:6px 14px;font-size:14px}
 #wrap{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:70px;padding:14px 16px;max-width:1300px;margin:0 auto;align-items:start}
-article{background:#fff;border:1px solid #bbb;border-radius:8px;padding:14px 20px;line-height:1.85;min-width:0}
-article h1{font-size:19px;line-height:1.7;margin:0 0 4px}article h2{font-size:12px;text-transform:uppercase;color:#555;margin:12px 0 0}
+article{background:#fff;border:1px solid #bbb;border-radius:8px;padding:12px 20px;line-height:1.6;min-width:0}
+article h1{font-size:19px;line-height:1.5;margin:0 0 4px}article h2{font-size:12px;text-transform:uppercase;color:#555;margin:12px 0 0}
 article p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.meta{font-size:12.5px;color:#555}
 mark{color:#000;padding:0 1px;border-radius:2px}mark.yes{background:#fff06a;box-shadow:0 2px 0 #d99a00}
 mark.warn{background:#ffd0cc;box-shadow:0 2px 0 #c62828}
 mark sup{font:700 9px Arial;background:#111;color:#fff;border-radius:6px;padding:0 3px;margin-left:1px}
 aside{position:sticky;top:52px;max-height:calc(100vh - 56px);overflow:auto}
 .rule{background:#fff;border:2px solid #999;border-radius:8px;padding:4px 9px;margin-bottom:5px}
-.rule.has-yes{border-color:#d99a00}.rule.has-warn{border-color:#c62828}
+.rule.has-yes{border-color:#d99a00}.rule.has-warn{border-color:#c62828}.rule.has-both{border-color:#e65100;background:#fff3e0}
+.rule .hint{font-size:11.5px;color:#444;line-height:1.3}
+#more{position:relative}#more summary{cursor:pointer}#more>div{position:absolute;right:0;top:24px;background:#17324d;border:1px solid #fff;border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px;width:330px}
+#last{font-size:12.5px;min-height:22px}#last button{cursor:pointer}article details summary{cursor:pointer;font-size:13px;color:#1565c0;margin-top:8px}
 .rule b.num{display:inline-block;background:#111;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;margin-right:6px;font-size:13px}
 .rule .ask{font-size:12.5px;line-height:1.3}.rule .found{font-size:12px;color:#555}
 .rule button{font:600 13px Segoe UI,Arial;background:#fde0dc;border:1px solid #c62828;border-radius:6px;padding:1px 9px;cursor:pointer;margin-top:2px}
@@ -135,12 +159,14 @@ button.on{outline:4px solid #111}#state{font-weight:700;margin:2px 0}
 
 PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HF-14 screening: __NAME__</title><style>__CSS__</style></head><body>
-<header><b>IV iron screening · __NAME__</b>
+<header><b>IV iron · __NAME__</b>
 <label>Your name <input type="text" id="who" size="12"></label>
+<span id="count"></span><button id="prev">&larr; Back</button><button id="next">Next &rarr;</button>
+<button id="export">Save my answers</button>
+<details id="more"><summary>More</summary><div><button id="todo">Next unanswered</button>
 <select id="role"><option value="first">I am the reader</option><option value="second">I am checking disagreements</option></select>
 <label id="loadfirst" hidden>Disagreements file <input type="file" id="first" accept=".csv"></label>
-<span id="count"></span><button id="prev">&larr; Back</button><button id="next">Next &rarr;</button><button id="todo">Next unanswered</button>
-<button id="export">Save my answers</button><label>Resume <input type="file" id="resume" accept=".csv" style="width:200px"></label>
+<label>Resume from a saved file <input type="file" id="resume" accept=".csv"></label></div></details>
 <a href="START-HERE.html" target="_blank">Help</a></header>
 <div id="steps"><b>What to do:</b> follow each line from a marked word to its rule. <b>Clearly breaks a rule?</b> Press that rule's red button.
 <b>Meets rules 1, 2 and 3?</b> Press Include. <b>Not sure, or not said?</b> Press Unsure.</div>
@@ -148,19 +174,22 @@ PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <aside><div id="feedback" hidden></div>
 <div class="big"><button class="inc" data-d="include">Include (I)<small>rules 1, 2, 3 all met</small></button>
 <button class="uns" data-d="unsure">Unsure (U)<small>something not said</small></button></div>
-<div id="state"></div><div id="rules"></div>
+<div id="last"></div><div id="state"></div><div id="rules"></div>
 <input type="text" id="note" placeholder="note (optional)"> <a id="link" target="_blank" rel="noopener">Open the original record</a></aside></div>
 <svg id="lines"></svg>
 <script>
 const BATCH="__NAME__", ALL=__DATA__, RULES=__RULES__, PRACTICE=__PRACTICE__;
 const $=id=>document.getElementById(id);
-let list=ALL, i=0, ans={}, shown=Date.now();
+let list=ALL, i=0, ans={}, shown=Date.now(), last=null;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const patterns=[];for(const r of RULES)for(const kind of ["warn","yes"])if(r[kind])patterns.push({n:r.n,kind,src:r[kind]});
 const MARK=new RegExp(patterns.map(p=>"("+p.src+")").join("|"),"gi");
 // Record text is inserted as text nodes only, never as HTML.
-function marked(parent,s,noWarn){let last=0;for(const m of s.matchAll(MARK)){
-    const p=patterns[m.slice(1).findIndex(x=>x!==undefined)];if(noWarn&&p.kind==="warn")continue;
+// Where a word sits matters: review, animal and design warnings count only in the title or record-type line.
+const RANDOM=/(?<!non-)(?<!non)randomi[sz]/i;
+function marked(parent,s,where,isRandom){let last=0;for(const m of s.matchAll(MARK)){
+    const p=patterns[m.slice(1).findIndex(x=>x!==undefined)];
+    if(p.kind==="warn"&&p.n>2&&(where==="body"||(p.n===3&&isRandom&&!/non-?randomi/i.test(m[0]))))continue;
     parent.append(s.slice(last,m.index));const k=el("mark",m[0],p.kind);k.dataset.rule=p.n;k.dataset.kind=p.kind;k.append(el("sup",p.n));
     parent.append(k);last=m.index+m[0].length}
   parent.append(s.slice(last))}
@@ -171,19 +200,25 @@ function show(){
   const box=$("rec");box.textContent="";$("rules").textContent="";$("feedback").hidden=true;
   if(!list.length){$("count").textContent="No records to read";draw();return}
   const r=list[i],a=ans[r.id];
-  const h=el("h1");marked(h,r.title);box.append(h);const m=el("div",undefined,"meta");marked(m,r.meta);box.append(m);
-  for(const [head,text] of r.sections){if(!text)continue;if(head)box.append(el("h2",head));const p=el("p");
-    marked(p,text,head==="Who can take part");box.append(p)}
+  const isRandom=RANDOM.test(r.title+" "+r.meta);
+  const h=el("h1");marked(h,r.title,"title",isRandom);box.append(h);const m=el("div",undefined,"meta");marked(m,r.meta,"title",isRandom);box.append(m);
+  for(const [head,text] of r.sections){if(!text)continue;
+    // long registry parts are folded and unmarked: their words are often about who is kept out of a trial
+    if(head==="Who can take part"||head==="Primary outcomes"){const d=el("details");d.append(el("summary",head+" (open if needed)"),el("p",text));box.append(d);continue}
+    if(head)box.append(el("h2",head));const p=el("p");marked(p,text,"body",isRandom);box.append(p)}
   if(!r.sections.some(s=>s[1]))box.append(el("p","This record has no abstract. Judge from the title; if unsure, press Unsure."));
   let group="";
   for(const rule of RULES){
     const g=rule.n<4?"To include, all three must be met":"Exclude straight away if";
     if(g!==group){group=g;$("rules").append(el("div",g,"group"))}
     const found=[...box.querySelectorAll(`mark[data-rule="${rule.n}"]`)],yes=found.some(x=>x.dataset.kind==="yes"),warn=found.some(x=>x.dataset.kind==="warn");
-    const c=el("div",undefined,"rule"+(warn?" has-warn":yes?" has-yes":""));c.id="rule"+rule.n;
+    const both=rule.n===2&&yes&&warn;
+    const c=el("div",undefined,"rule"+(both?" has-both":warn?" has-warn":yes?" has-yes":""));c.id="rule"+rule.n;
     const t=el("div");t.append(el("b",rule.n,"num"),el("strong",rule.title));c.append(t,el("div",rule.ask,"ask"));
-    if(rule.n<4&&!yes&&!warn)c.append(el("div","No word marked. Read the text; do not exclude for that alone.","found"));
-    const b=el("button",`${rule.button} – exclude (${rule.n})`);b.dataset.d="exclude";b.dataset.r=rule.reason;b.onclick=()=>decide("exclude",rule.reason);
+    if(rule.hint)c.append(el("div",rule.hint,"hint"));
+    if(both)c.append(el("div","Both vein and oral iron words here: what did the patients GET?","found"));
+    else if(rule.n<4&&!yes&&!warn)c.append(el("div","No word marked. Read the text; do not exclude for that alone.","found"));
+    const b=el("button",`${rule.button} – exclude (${rule.n})`);b.dataset.d="exclude";b.dataset.r=rule.reason;b.onclick=e=>{if(e.detail<2)decide("exclude",rule.reason)};
     c.append(b);$("rules").append(c)}
   $("link").href=r.url;$("link").hidden=PRACTICE;$("note").value=a?a.note:"";
   $("count").textContent=`Record ${i+1} of ${list.length} · ${Object.keys(ans).length} answered`;
@@ -191,32 +226,42 @@ function show(){
   document.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("on",!!a&&a.decision===b.dataset.d&&(b.dataset.r||"")===a.reason));
   if(PRACTICE&&a){const given=a.decision+(a.reason?": "+a.reason:""),ok=given===r.answer;
     $("feedback").hidden=false;$("feedback").textContent=`${ok?"Correct.":"Not quite."} The answer is “${r.answer}”. ${r.why}${i<list.length-1?" Press Next.":" Practice finished."}`}
+  if(!PRACTICE&&list.every(x=>ans[x.id]))$("state").textContent="All answered. Now press Save my answers.";
+  if(PRACTICE&&a&&i===list.length-1){const go=el("a"," Start screening");go.href="batch01.html";$("feedback").append(go)}
+  $("last").textContent="";
+  if(last&&!PRACTICE){$("last").append(`Saved: ${last.text}. `);const u=el("button","Undo (Z)");u.onclick=undo;$("last").append(u)}
+  document.querySelector("aside").style.top=document.querySelector("header").offsetHeight+4+"px";
   shown=Date.now();window.scrollTo(0,0);draw();
 }
+function undo(){if(!last)return;if(last.prev)ans[last.id]=last.prev;else delete ans[last.id];store();i=last.i;last=null;show()}
 // One line per rule and colour, from the first marked word on screen to the rule box.
 function draw(){
   const svg=$("lines");svg.textContent="";const art=$("rec").getBoundingClientRect(),panel=document.querySelector("aside").getBoundingClientRect();
   const floor=Math.max(document.querySelector("header").getBoundingClientRect().bottom,$("steps").getBoundingClientRect().bottom);
   const add=(tag,attrs)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)e.setAttribute(k,attrs[k]);svg.append(e)};
-  let lane=0;const used=[];
+  let lane=0,prev=0;const used=[];
   for(const rule of RULES)for(const kind of ["yes","warn"]){
     const seen=[...$("rec").querySelectorAll(`mark[data-rule="${rule.n}"][data-kind="${kind}"]`)]
       .filter(x=>{const b=x.getClientRects()[0];return b&&b.top>floor&&b.bottom<innerHeight});
     const free=x=>used.every(u=>Math.abs(u-x.getClientRects()[0].bottom)>8), right=x=>x.getClientRects()[0].right;
-    const w=seen.sort((a,b)=>(free(b)-free(a))||(right(b)-right(a)))[0];
+    const below=x=>x.getClientRects()[0].bottom>=prev-8;
+    const w=seen.sort((a,b)=>(below(b)-below(a))||(free(b)-free(a))||(a.getClientRects()[0].bottom-b.getClientRects()[0].bottom)||(right(b)-right(a)))[0];
     const card=$("rule"+rule.n);if(!w||!card)continue;const c=card.getBoundingClientRect();
     const cy=c.top+(kind==="yes"?14:32),cx=c.left-2;if(cy<panel.top||cy>Math.min(panel.bottom,innerHeight))continue;
     const b=w.getClientRects()[0],y=b.bottom+2;used.push(b.bottom);
     const gx=art.right+6+(lane++%5)*7,col=kind==="yes"?"#d99a00":"#c62828";
-    add("path",{d:`M ${b.right-4} ${y} L ${gx} ${y} C ${gx+25} ${y}, ${cx-30} ${cy}, ${cx} ${cy}`,fill:"none",stroke:col,"stroke-width":2.5,
+    prev=b.bottom;
+    add("line",{x1:b.right-4,y1:y,x2:art.right,y2:y,stroke:col,"stroke-width":1,opacity:.45,"stroke-dasharray":kind==="yes"?"none":"5 3"});
+    add("path",{d:`M ${art.right} ${y} L ${gx} ${y} C ${gx+25} ${y}, ${cx-30} ${cy}, ${cx} ${cy}`,fill:"none",stroke:col,"stroke-width":2.5,
       "stroke-dasharray":kind==="yes"?"none":"7 4","data-rule":rule.n});
     add("circle",{cx:cx,cy:cy,r:4.5,fill:col});
   }
 }
 function decide(d,reason){
   if(!PRACTICE&&!$("who").value.trim()){alert("Type your name first (top of the page).");return}
-  if(!list.length)return;
+  if(!list.length||Date.now()-shown<300)return;
   const r=list[i],old=ans[r.id];
+  last={id:r.id,prev:old,i:i,text:d+(reason?" – "+reason:"")};
   ans[r.id]={decision:d,reason:reason||"",note:$("note").value,time:new Date().toISOString(),
     seconds:(old?old.seconds:0)+Math.min(600,Math.round((Date.now()-shown)/1000))};
   store();if(!PRACTICE&&i<list.length-1)i++;show();
@@ -236,22 +281,25 @@ function exportCSV(){
   a.download=`HF14_${BATCH}_${$("role").value}_${$("who").value.trim().replace(/\W+/g,"-")}.csv`;
   document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);
 }
-document.querySelectorAll(".big button").forEach(b=>b.onclick=()=>decide(b.dataset.d));
+document.querySelectorAll(".big button").forEach(b=>b.onclick=e=>{if(e.detail<2)decide(b.dataset.d)});
 $("prev").onclick=()=>{if(i>0){i--;show()}};$("next").onclick=()=>{if(i<list.length-1){i++;show()}};
 $("todo").onclick=()=>{const n=list.findIndex(r=>!ans[r.id]);if(n<0)alert("All records here are answered. Press Save my answers.");else{i=n;show()}};
-$("export").onclick=exportCSV;$("who").onchange=load;
-$("role").onchange=()=>{$("loadfirst").hidden=$("role").value!=="second";list=$("role").value==="second"?[]:ALL;i=0;load()};
+$("export").onclick=exportCSV;$("who").onchange=()=>{last=null;load();$("who").blur()};
+$("who").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+$("role").onchange=()=>{last=null;$("role").blur();$("loadfirst").hidden=$("role").value!=="second";list=$("role").value==="second"?[]:ALL;i=0;load()};
 $("first").onchange=async e=>{const rows=parseCSV(await e.target.files[0].text());
   const keep=new Set(rows.filter(r=>r.batch===BATCH).map(r=>r.record_id));list=ALL.filter(r=>keep.has(r.id));i=0;load()};
 $("resume").onchange=async e=>{const rows=parseCSV(await e.target.files[0].text()).filter(r=>r.batch===BATCH);
   if(!rows.length){alert("That file has no answers for this page.");return}
   $("who").value=rows[0].reviewer;for(const r of rows)ans[r.record_id]={decision:r.decision,reason:r.reason,note:r.note,time:r.time_utc,seconds:+r.seconds||0};
   store();i=Math.max(0,list.findIndex(r=>!ans[r.id]));show()};
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
   const k=e.key.toLowerCase(),rule=RULES.find(r=>String(r.n)===k);
-  if(k==="i")decide("include");else if(k==="u")decide("unsure");else if(rule)decide("exclude",rule.reason);
+  if(k==="i")decide("include");else if(k==="u")decide("unsure");else if(rule)decide("exclude",rule.reason);else if(k==="z")undo();
   else if(k==="arrowleft")$("prev").click();else if(k==="arrowright")$("next").click()});
-if(PRACTICE)for(const e of [$("who").parentElement,$("role"),$("export"),$("resume").parentElement])e.style.display="none";
+if(PRACTICE)for(const e of [$("who").parentElement,$("export"),$("more")])e.style.display="none";
+else $("steps").hidden=true;
+document.addEventListener("toggle",draw,true);
 addEventListener("scroll",draw,{passive:true});addEventListener("resize",draw);
 document.querySelector("aside").addEventListener("scroll",draw,{passive:true});
 load();
@@ -302,7 +350,7 @@ mark{{background:#fff06a;box-shadow:0 2px 0 #d99a00}}mark.w{{background:#ffd0cc;
 <h1>Your job: decide which records might be a trial we need</h1>
 <p>We are asking: <b>does iron given into a vein help people with heart failure?</b> A computer search found {n} records.
 For each one, read the title and summary and choose <b>Include</b>, <b>Unsure</b> or <b>Exclude</b>. You are not judging whether the study is good,
-or what it found. About {round(n * 20 / 60)} minutes in total, at 20 seconds a record.</p>
+or what it found. Take the time you need; stop and rest whenever you like.</p>
 <h2>The rules</h2>
 <table><tr><th>Include only if all three can be met</th><th>Exclude straight away if</th></tr>
 <tr><td><b>1.</b> The people have <b>heart failure</b><br><b>2.</b> <b>Iron into a vein</b> is given<br><b>3.</b> It is a <b>randomised trial</b></td>
@@ -312,19 +360,24 @@ or what it found. About {round(n * 20 / 60)} minutes in total, at 20 seconds a r
 <ol><li><b>Read the record.</b> <mark>Yellow words</mark> may meet a rule. <mark class="w">Red words</mark> are warnings. The small number says which rule.</li>
 <li><b>Follow the line</b> to the rule and check it is really true. A marked word can mislead: "<i>not</i> heart failure" still contains "heart failure".
 A record with no marks is not automatically wrong.</li>
-<li><b>Choose.</b> Include or Unsure at the top, or the red button on the rule that is broken.</li></ol>
-<p><a class="go" href="practice.html">Step A: do the 4 practice records</a></p>
+<li><b>Choose.</b> Include or Unsure at the top, or the red button on the rule that is broken. Pressed the wrong one? Press <b>Z</b> to undo.</li></ol>
+<p>Do not exclude because <b>iron deficiency</b> is not mentioned. That is checked later from the full paper.
+A record with no summary is <b>Unsure</b> unless its title clearly breaks a rule.</p>
+<p><a class="go" href="practice.html">Step A: do the {len(PRACTICE)} practice records</a></p>
 <h2>Step B: screen the real records</h2><ol>{links}</ol>
 <p>Type your name first. When you stop, press <b>Save my answers</b> and send the file to the lead. Answers are kept in this browser only.</p>
 <h2>Tricky cases</h2>
 <table><tr><th>You see</th><th>Answer</th></tr>
 <tr><td>Design paper, baseline paper, subgroup or follow-up of a suitable trial</td><td>Include</td></tr>
 <tr><td>Conference abstract, or a trial still running, that fits</td><td>Include</td></tr>
+<tr><td>Correction (erratum) to a suitable trial report</td><td>Include</td></tr>
+<tr><td>Letter, meeting report or pooled patient data that may give trial results</td><td>Unsure</td></tr>
+<tr><td>Intravenous iron compared with oral iron</td><td>Include</td></tr>
 <tr><td>Iron for anaemia in heart failure, "iron deficiency" not mentioned</td><td>Unsure</td></tr>
 <tr><td>A wider trial (kidney disease, surgery) that may include people with heart failure</td><td>Unsure</td></tr>
 <tr><td>Iron given, but how is not stated</td><td>Unsure</td></tr>
 <tr><td>Oral iron only (tablets)</td><td>Exclude, rule 2</td></tr>
-<tr><td>Two doses or two kinds of intravenous iron compared with each other</td><td>Include</td></tr>
+<tr><td>Two doses or two kinds of intravenous iron compared with each other</td><td>Include (listed, but not pooled)</td></tr>
 <tr><td>Removing excess iron (thalassaemia)</td><td>Exclude, rule 2</td></tr></table>
 <h2>Who reads what</h2><p><b>Two people each read every record</b> without seeing each other's answers. Where one excludes and the other does not,
 they settle it together or ask a third person, who chooses "I am checking disagreements" and loads the disagreements file.</p>
@@ -342,7 +395,7 @@ def main():
     with open(args.known, encoding="utf-8") as f:
         known = {r["report_pmid"] for r in csv.DictReader(f) if r["report_pmid"] and r["status"] == "included"}
     pubmed = ordered(pubmed_records(), known)
-    registry = sorted(registry_records(), key=lambda r: (not r["iron"], r["nct"]))
+    registry = sorted(registry_records(), key=lambda r: (bool(GLANCE.search(r["title"])), not r["iron"], r["nct"]))
     groups = [(f"batch{n // BATCH + 1:02d}", pubmed[n:n + BATCH], "PubMed") for n in range(0, len(pubmed), BATCH)]
     groups.append(("registry", registry, "ClinicalTrials.gov"))
     sets = []
