@@ -79,11 +79,12 @@ def main(pack):
 
         # practice: each invented record gives the stated answer as correct
         pg.goto((pack / "practice.html").resolve().as_uri())
-        for k, key in enumerate(("i", "2", "i", "4", "i", "u", "u")):
+        for k, key in enumerate(("i", "2", "i", "4", "i", "u", "u", "1", "3")):
             pg.wait_for_timeout(350)
             pg.keyboard.press(key)
             assert pg.inner_text("#feedback").startswith("Correct."), (k, pg.inner_text("#feedback"))
-            pg.click("#next")
+            if pg.is_enabled("#next"):
+                pg.click("#next")
 
         # warning words: background mentions must not turn a rule red; real ones must
         pg.goto((pack / "batch01.html").resolve().as_uri())
@@ -99,6 +100,7 @@ def main(pack):
         pg.keyboard.press("i")
         pg.keyboard.press("i")  # an immediate second press must not answer the next record
         assert "1 answered" in pg.inner_text("#count"), "a double press recorded two answers"
+        assert "Too fast" in pg.inner_text("#state")
         pg.wait_for_timeout(350)
         pg.keyboard.press("4")
         pg.keyboard.press("z")
@@ -127,6 +129,13 @@ def main(pack):
         assert pg.inner_text("#state") == "Not answered yet", "second reader can see the first reader's answer"
         pg.evaluate("localStorage.clear()")
         out.unlink()
+
+        # the first click after typing a name counts
+        pg.goto((pack / "batch01.html").resolve().as_uri())
+        pg.fill("#who", "Quick")
+        pg.click(".big [data-d=include]")
+        assert "1 answered" in pg.inner_text("#count"), "first click after typing the name was ignored"
+        pg.evaluate("localStorage.clear()")
 
         # data safety: space after a click, a note typed late, going away and back, a second tab
         pg.goto((pack / "batch01.html").resolve().as_uri())
