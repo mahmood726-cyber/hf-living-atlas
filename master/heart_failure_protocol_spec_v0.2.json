@@ -1,0 +1,1285 @@
+{
+  "protocol_version": "0.2-draft",
+  "date": "2026-12-11",
+  "title": "Comparative effectiveness, safety, survival and transportability of pharmacological interventions in adult heart failure: a living systematic review, linked pairwise reviews and network meta-analysis",
+  "registration_status": "Not registered; proposed, not approved; queries not executed",
+  "search_scope": [
+    "PubMed",
+    "ClinicalTrials.gov",
+    "prior review references and linked reports",
+    "regulatory sources for enrichment"
+  ],
+  "master_sections": [
+    {
+      "title": "1. Administrative information and rationale",
+      "html": "<p><strong>Working title:</strong> Comparative effectiveness, safety, survival and transportability of pharmacological interventions in adult heart failure: a living systematic review, linked pairwise reviews and network meta-analysis.</p><p>Version 0.2 (11 December 2026). Draft for methodological and clinical approval; not registered, no screening or analysis conducted under this protocol. Sponsor, institutional affiliations, named investigators, guarantor, funding, conflicts and independent editorial arrangements must be entered before registration. The review will be coordinated by Synthesis–AllMeta with independent clinical and statistical oversight. Register the master and each substantially distinct review in PROSPERO where eligible, or timestamp in OSF if not, and publish a linked versioned protocol and statistical analysis plan (SAP).</p><p>Rationale: prior work has mapped major HFrEF treatment combinations, but differs in phenotype, background therapy, endpoints, harms and search coverage. Benchmark against B01–B07 and the 16 topic-specific evidence sets below. The ambition is equal or better eligible evidence coverage than the 89-trial JACC comparator for its own PICO, with broader safety, symptoms, survival and applicability analyses; size is not an eligibility criterion. The full atlas may be larger than any single valid network. The completed GLP-1 project is a source-discovery and workflow prototype, not evidence that its screening or extraction is automatically valid for HF.</p>"
+    },
+    {
+      "title": "2. Objectives and estimands",
+      "html": "<p>Primary objective: estimate comparative effects of randomized assigned chronic HF drug regimens on all-cause death and time to first cardiovascular death or HF hospitalization. Report both critical outcomes, separately by clinically coherent EF/setting strata; CV death and first HF hospitalization separately. Secondary objectives: total (including recurrent) HF events and CV death, quality of life and symptoms, functional capacity, renal and safety outcomes, treatment discontinuation, survival time, uncertainty, evidence gaps and population-specific absolute effects.</p><p>Use treatment-policy/ITT estimands where reported; record alternative estimands, treatment discontinuation, crossover, censoring and analysis population. Do not mix per-protocol with ITT in a primary pool. Define composite components and competing events explicitly. Estimate regimen, agent and class effects separately. Secondary objectives are distinct from the evaluation of titration/withdrawal policies, which use strategy-specific outcomes. Confirmatory hierarchy: mortality and first CV death/HFH are co-primary; interpret estimates and intervals, not isolated significance. If making formal familywise hypothesis claims, use Holm across the two primary outcomes within a predeclared network; all other outcomes are secondary or exploratory with multiplicity caveats.</p>"
+    },
+    {
+      "title": "3. Eligibility and population strata",
+      "html": "<p>Include randomized parallel-group drug or treatment-strategy trials in adults aged ≥18 with clinically diagnosed HF. Include cluster RCTs only with clustering-adjusted estimates; crossover trials only first-period data or valid paired estimates for short, reversible non-mortality outcomes. No minimum sample size, publication status, language, approval status or reported outcome requirement. Eligible trials without results remain in the register. Quasi-randomized, uncontrolled and observational designs are excluded from causal RCT pools; retain relevant regulatory/pharmacovigilance and external cohort data separately.</p><p>Record actual EF entry thresholds and distribution; primary strata: HFrEF ≤40%, HFmrEF 41–49%, HFpEF ≥50%, HFimpEF (prior ≤40%, subsequent >40%; record ≥10-point increase and exact trial definition). Separate mixed EF with unsplittable data rather than assign by mean. Chronic stable ambulatory HF is the core network. Recent worsening HF and hospitalized/acute stabilized cohorts are separately analysed; broaden only with defensible joint randomisability. HF prevention, asymptomatic LV dysfunction, early post-MI, exclusively CKD/diabetes cohorts without baseline HF, isolated pulmonary hypertension and disease-specific cardiomyopathy are not merged into primary treatment networks. A valid randomized baseline-HF subgroup from a wider trial may contribute separately, using subgroup-specific data and uncertainty, never overlapping its full cohort. No generalization from aggregate HF history or a postrandomization subgroup.</p><p>Interventions: the 14 drug-class modules and two strategy modules below. Eligible comparators include placebo, usual care, active drugs, and randomized regimens. Preserve comparator drug, dose, placebo type, care era and baseline therapy. Trials with new therapies outside scope enter evidence-gap register and may be considered in the next protocol wave, not silently added to the locked analysis.</p>"
+    },
+    {
+      "title": "4. Prior-review intelligence and search atlas",
+      "html": "<p>Before locking Part A, systematically retrieve all discoverable previous systematic reviews, pairwise/NMAs, IPD and relevant trial overviews within each topic using PubMed. Harvest full texts, supplements, cited protocols/registrations, trial and report identities, excluded full texts/reasons, exact queries, search platform/date, deduplication and PRISMA counts. Record all accessible extracted cells, outcomes, definitions, effect measures, trial characteristics, forest plots and subgroup data in a provenance ledger; mark unavailable cells rather than invent them. Capture search results in RIS/XML where available, document reconstructed versus actually archived records, and preserve prior decisions with their PICO. No historical record counts are summed into our own PRISMA. Use AMSTAR 2/ROBIS and applicability to judge prior review methods, not blindly inherit results. Review references and related reports for missed or ongoing trials; merge by trial identity with a manual resolution queue. This draft's seeded register is a starting collection, not a complete systematic census or completed cell extraction.</p><p>Use masked treatment-effect direction, significance and numerical outcomes when developing eligibility and queries; prior knowledge and unavoidable exposure recorded. Extraction tables inform feasibility, terminology, aliases, definitions and future fields, not selection based on results. Lock an independent held-out trial/report set before search optimization. Separate temporal holdout, older records, negative/null studies and unregistered trials. Avoid tuning against the validation set. The prior-review discovery pathway is complementary, not an independent search completeness proof.</p>"
+    },
+    {
+      "title": "5. Search methods and validation",
+      "html": "<p>Two primary systematic databases: PubMed and ClinicalTrials.gov (inception to a common cutoff). Harvest previous reviews and their reference lists, known trial publications, backward/forward links identifiable through PubMed, and regulator documents for source enrichment. No language or date restriction for initial searches; arrange translation when required. Use PubMed MeSH and text words; avoid mandatory outcome or significance terms, and retain unindexed records. Use registry API full records and update date history, not merely trial titles. Search ongoing/terminated studies regardless of results status. For all candidate drugs include generic, brand, trial acronym and development aliases as discovered. Preserve executed query, API parameters, dates/time, pagination, response hashes, counts and deduplication logs. Use unfiltered broad search as safety net while validating precision; an RCT filter may prioritize but must not remove records before validation and approval. Known-trial searches using acronym/NCT/PMID supplement discovery rather than define the only eligible universe.</p><p><strong>Search scope limitation:</strong> this is intentionally streamlined (PubMed and ClinicalTrials.gov plus previous-review harvesting), not full standard Cochrane intervention-review search compliance (CENTRAL and Embase where available are not searched directly). Compare against prior comprehensive multibase review lists and independently adjudicated reference sets; if coverage fails, flag and expand only with explicit approval or limit claims. No implied search of Embase/CENTRAL. Do not claim comprehensive worldwide coverage based on recovered known trials.</p><p>Search development uses term-frequency and marginal unique yield of each query component, set overlap and cost per eligible report; execute broad and candidate optimized strategies, record excluded residual set and audit it. Report record and unique-trial recall, eligible-report recall, participant and outcome-information coverage separately; known-trial relative recall is not absolute sensitivity. Aim ≥99.5% trial recall and all eligible major benchmark trials recovered; these are validation targets, not attained. For each broad-vs-narrow residual, independently assess all potentially eligible records and use stratified random audits of clear exclusions; if any material miss or unresolved uncertainty, broaden and rescreen. No early stopping on an arbitrary number of negatives. Until validation succeeds, use the broad union and 100% human preliminary assessment of unclassified records. Pilot timed cardiologist/trainee interface comparison; report false exclusions, retrieval failures and uncertainty. At zero missed among 598 independent eligible trials, one-sided exact 95% lower bound ~99.5%; clustered data require larger/cluster-aware validation. This is not a mandatory threshold from RAISE.</p><p>Time strata: use actual latest reliable search dates by PICO/database, not publication dates. Reassess previous full-text exclusions before residual abstracts; historical records with matched certificates receive rapid checks, unclassified/discordant records higher priority; broaden recent searches and use at least a 12-month overlap unless empirically justified. Recheck older trials with new registry results/corrections regardless of date. At six-month release rerun the full relevant query or justified incremental strategy with overlap, monitor new/revised sources and re-evaluate prior eligibility under the new protocol.</p><h4>Historical multibase coverage hypothesis and validation</h4><p>We hypothesize that mature HF pharmacotherapy has low incremental historical yield from direct Embase searching after exhaustive previous-review harvesting, especially for major outcome RCTs. This is not an established finding or exemption from standard Cochrane searches. For every module, construct the union of all accessible prior included trials, full-text exclusions, ongoing trials and linked secondary reports. Record each prior review’s actual database-specific search cutoff, strategies, accessible record-level retrieval and PICO. Separate evidence explicitly reported as found in Embase/CENTRAL from evidence merely included in a multibase review; unknown database origin remains unknown. Compare the planned PubMed/ClinicalTrials.gov-plus-harvest pathway with held-out, independently adjudicated multibase reference sets; when feasible, use an independent librarian or partner’s comprehensive comparator search for validation only. Do not claim direct Embase/CENTRAL coverage if no such search was performed. Evaluate historical (before reliable cutoff), overlap and recent periods separately, with special attention to non-English, old/unregistered, unpublished, small/null trials and secondary safety or survival reports. Recover and document all eligible major benchmark trials; report unique-trial and report-level relative recall, participant coverage, outcome-specific information coverage, missed studies, effect on estimates, marginal yield and uncertainty. Unknown or inaccessible references remain visible. Do not infer zero missing trials from agreement of correlated prior reviews. If meaningful omissions or uncertainty persist, do not narrow the search further; seek approval to expand sources or explicitly qualify the claims. Recent and changed records retain intensive review; all unclassified records remain human-screened until a permitted validated pathway is established.</p>"
+    },
+    {
+      "title": "6. Study selection, retrieval and source certification",
+      "html": "<p>Deduplicate bibliographic records and link reports to trials without discarding secondary publications. Maintain separate record/report/study/arm/subgroup identifiers and randomized cohort lineage. Prior review lists are candidates, not inclusion decisions. Progressive evidence enrichment: PubMed XML/RIS, complete registry JSON, open licensed JATS/XML, full text PDFs legally accessed, FDA/EMA documents; never exclude because a full text is inaccessible. Request missing material or author clarification and list awaiting classification. For every record preserve criteria, exact field/path or permissible screenshot, model/prompt/version, source date/hash, status and human decisions. Missing information is uncertainty, not proof of ineligibility. AI flags supported, failed, unknown/conflicting criteria; screen one record against multiple protocols, but each PICO decision remains traceable.</p><p>One qualified human checks all unclassified preliminary records at launch (duplicate where uncertainty); two independent humans decide final eligibility of potentially eligible studies, disagreements by third adjudicator. Human-independent workspace hides other reviewer choices and AI verdict until submission; evidence highlights may be shown but anchoring measured. Check identity linking, every exclusion reason, records not retrieved and multiple reports. No autonomous exclusion until validated and permitted; results of automation separately reported. Standard PRISMA 2020, PRISMA-S and PRISMA-NMA; historical search atlas is a separate supplementary flow and matrix.</p>"
+    },
+    {
+      "title": "7. Common data model and independent extraction",
+      "html": "<p>Unified study workspace: retrieve once, store lawful structured records and source coordinates; one verified fact may be reused across reviews if definition/version/population match. Two independent humans extract critical outcome data and resolve disagreements; double-check study eligibility, key effect modifiers, risk-of-bias judgments. AI prepares but does not substitute for required independent judgements. Check row/column, arm, units, time, estimand and denominator as well as the number. Retain competing source values and adjudication; prioritize the source matching the prespecified definition (protocol/SAP and primary publication or regulator/registry as appropriate), not the newest or most favorable result. No silent overwrites. Missing fields: reported, not measured, measured/unreported, not found, inaccessible or not applicable. Reconcile all relevant tables and expected outcomes; missing not zero.</p><p>Data dictionary below applies to all 16 modules. Record actual and planned analyses, source version, exact location, reviewers and sign-off level. Public release of factual data and code where lawful; no redistribution of paywalled source images without lawful basis; restricted access is not a copyright exemption. Use machine-readable JSON/CSV, EBMonFHIR mapping when validated, versioned checksums, DOI/PMID/NCT crosswalk. Private, role-based trial workspaces, no sensitive personal data from genuine IPD in public artifacts.</p>"
+    },
+    {
+      "title": "8. Outcome hierarchy and harmonisation",
+      "html": "<p>Outcome family priorities: death, first HF hospitalization/CV death, each component, total HF events, symptoms and health status, function, renal, adverse events and discontinuation. Preserve every available clinically relevant outcome without treating all as confirmatory. Default landmarks 30 days (acute only), 6 months (±2), 12 months (±3), 24 months (±6), and longest follow-up separately. For a landmark choose nearest prespecified estimate, ties earlier; record exact time and use common-time restriction for primary absolute effects. Time-to-event longest compatible follow-up primary; sensitivity common horizons where available. No pooling different follow-up windows for binary risks as if equivalent. For continuous outcomes select change from baseline when both arm change means/SDs available, otherwise endpoint mean at common landmark separately (combine MD only if same scale and assumptions justified); record KCCQ clinical vs overall summary, MLHFQ reversed direction, 6MWD metres, peak VO2 units, BNP/NT-proBNP separately, log scale when appropriate. Missing SD derived from SE/CI or other justified methods; assumed correlation sensitivity (0.25/0.5/0.75) only when needed and labeled. Recurrent admissions (rate ratios, Andersen–Gill or LWYY estimands separately), counts and competing-risk subdistribution/cause-specific hazards not interchangeable with first-event HRs. Win ratios, days alive out of hospital, total worsening-HF composites and time to first events are separate outcomes. Do not combine different composite definitions by relabelling; show definition-specific pools and sensitivity excluding ambiguous reports.</p>"
+    },
+    {
+      "title": "9. Pairwise analysis plan",
+      "html": "<p>Within each module, synthesize direct randomized contrasts when at least two clinically compatible independent studies report an equivalent estimand. For one trial, present estimate and uncertainty without pooling. Primary time-to-event measure log HR with SE from log CI/appropriate reported statistics, using inverse-variance random effects REML; binary outcomes use RR (log scale, compatible time); continuous outcomes MD or Hedges g SMD only for comparable constructs; recurrent-event rate ratios separately. Use modified Hartung–Knapp (q floor 1) for primary random-effects pairwise CIs; unmodified HK, Wald, Paule–Mandel and common-effect comparisons as sensitivity, with DL/Wald only legacy benchmark. Report Q, τ², I² and uncertainty; prediction intervals if ≥3 studies and estimable, flag instability at small k. Report exact derivations; no HR=RR substitution. For rare binary harms, report absolute risks and use Mantel–Haenszel or appropriate binomial likelihood (including double-zero trials for absolute risks); compare Peto only for sparse events with balanced allocation and small effects; sensitivity to correction and model; never make double-zero trials evidence of no harm. For multi-arm trials use appropriate covariance or combine clinically identical arms for direct comparison, not duplicated controls. For missing data, contact authors, sensitivity bounds, no arbitrary imputation of event counts. Influence/leave-one-out, risk of bias restriction, outcome definition, era, follow-up, effect measure and missing-evidence sensitivities. Small-study/funnel tests only with enough compatible studies (typically ≥10), and interpret as small-study effects not proof of publication bias. No meta-analysis if incompatibility remains; structured narrative SWiM.</p>"
+    },
+    {
+      "title": "10. Network architecture and primary NMA",
+      "html": "<p>Build de novo from unique randomized arm/contrast data, never combine pooled pairwise estimates as independent trials. Network registry: (N1) chronic HFrEF ≤40% drug-regimen network, (N2) HFmrEF 41–49%, (N3) HFpEF ≥50%, (N4) coherent mixed EF/additional phenotype network where valid, (N5) recent worsening/acute therapy distinct, (N6) agent-specific/direct dose and strategy networks, (N7) withdrawal/HFimpEF separate. Outcome-specific connected components, no ranking across disconnected networks or incompatible populations. Define regimen as allocated drug(s) plus background standard care; use explicit active comparators and dose/formulation. Placebo with historical background is not automatically equivalent to contemporary placebo. Record background drug proportions per arm and by era. Main conventional contrast-based random-effects NMA with common heterogeneity within each outcome network, REML and multi-arm covariance, log HR/RR/MD as appropriate, 95% intervals. Use frequentist netmeta and independent Bayesian/other validated implementation for replication. Check design matrix rank, connectivity, joint randomisability and outcome-specific transitivity before pooling. Present direct, indirect and network estimates, contribution matrix, uncertainty, league tables. Check global design-by-treatment interaction and local node splitting only where loops allow; absence of significant incoherence does not establish transitivity. Sparse star network comparisons hypothesis-generating; no test where no loops. If a network fails, split, report direct contrasts or narrative; record reason. EF ≤50% JACC reproduction is a separate benchmark network; never redefine our primary HFrEF stratum to inflate trial counts.</p>"
+    },
+    {
+      "title": "11. Advanced NMA and effect modification",
+      "html": "<p>Component NMA: prespecify components (ACEI, ARB, ARNI mutually exclusive except explicit randomized dual RAAS; beta-blocker, steroidal MRA, nonsteroidal MRA, SGLT2i, dual SGLT1/2, ivabradine, glycoside, vericiguat, myosin activator, H-ISDN, others where jointly eligible). Main component model additive on log-effect scale; compare to conventional regimen model using fit and identifiability. Code actually randomized components and observed background treatment; approximate background assignment at ≥50% for B01 replication, sensitivity 70% and 90%; main interpretation acknowledges these are aggregate proxies, not actual randomized combinations. Test plausible predeclared interactions (RAAS × MRA, SGLT2i × MRA, ARNI × SGLT2i, beta blocker × ivabradine, vericiguat × foundational therapy) only if rank/support and adequate independent evidence; regularizing hierarchical priors, no automatic all-pairs interaction search. Report nonidentifiable terms, avoid extrapolated unobserved regimen rankings. Combine aggregate/IPD CNMA only with genuine lawful IPD and compatible estimands; reconstructed KM is not covariate IPD.</p><p>Transitivity atlas by comparison and outcome: EF, baseline HR/rhythm, age, sex, obesity, diabetes, renal function, NYHA, NT-proBNP, ischemic etiology, BP, prior hospitalization, recruitment era, background treatment, region, run-in enrichment, eligibility and follow-up. Display distributions, missingness, overlap and standardized differences (descriptive flags, not validity proof). Assess potential joint randomisability clinically before fitting. Prefer within-trial interactions; aggregate meta-regression exploratory with ecological-bias warning, at least ~10 independent studies per predictor as rough minimum and adequate variation; no significance-driven covariate selection. Predeclare EF, background treatment and recruitment era as primary effect modifiers, other listed variables secondary. For dose-response, use randomized dose arms and restricted cubic splines only if adequate dose support; otherwise categorical contrasts. Avoid postrandomization achieved-dose causal claims. ML-NMR/population-adjusted comparisons only where sufficient genuine IPD or joint covariate distribution, plausible shared modifiers and positivity; MAIC/STC sensitivity only with requisite data, anchored where possible, report effective sample size and extrapolation. No unsupported transport of aggregate effect modification. Use P-scores/SUCRA descriptively alongside intervals, POTH and clinically meaningful ranking thresholds chosen before effect inspection; no ranking if sparse, nontransitive or clinically trivial differences dominate.</p>"
+    },
+    {
+      "title": "12. Survival, recurrent events and advanced uncertainty",
+      "html": "<p>Retrieve native vector KM figures and risk tables wherever lawful; use AI to label axes/arms and digitize, deterministic Guyot/IPDfromKM-type reconstruction, human review, repeat digitization of uncertain curves; compare risk tables, event totals, curve overlay and published HR/landmarks. Prespecified practical flags: discrepancy >5 percentage points at a reported landmark or >10% relative HR difference where estimands match, or materially mismatched risk sets, triggers adjudication; not universal validation standards. Reject unresolved reconstructions, do not fabricate risk tables. Mark pseudo-IPD and reconstruction uncertainty. RMST differences at shared supported horizons (6, 12, 24 months), restricted mean time event-free; no extrapolation beyond reliable common support in primary analysis. Period-specific HRs (0–6, 6–12, 12–24 months where supported) and proportional-hazards diagnostics; informative censoring, competing risks and event definitions explicit. Use flexible Bayesian M-spline NMA when curves and risk sets adequate and networks compatible (M03), compare simpler PH models, posterior predictive checks and prior sensitivity; no time-varying model when data too sparse. Recurrence: pool comparable LWYY/rate estimates separately, use joint frailty or competing-risk models only with sufficient data. Report time to clinically meaningful benefit with uncertainty, not threshold-crossing p-values.</p><p>Bayesian sensitivity: normal(0,2.5²) prior on log-relative basic effects as broad default; half-normal(0,0.5) on log-effect heterogeneity, compare half-normal(0,0.25) and (0,1); continuous outcomes standardized or scale-specific priors predeclared. Four chains, target R-hat ≤1.01, bulk/tail ESS ≥400, no unresolved divergent transitions, posterior predictive fit, check prior dependence. Set seeds and version-lock code; extend runs if diagnostics fail, no result if unresolved. Bayesian predictive intervals, model averaging (predeclared weights and priors, no post hoc selection), clinically meaningful threshold probabilities, tipping-point/missing-evidence and multiverse analyses for defensible choices; specify confirmatory primary model remains unchanged. TSA optional only with prespecified information-size assumptions, outcome and repeated-testing plan; do not label evidence definitive merely because a boundary crosses. Sequential living releases report updated uncertainty and avoid repeated unadjusted significance claims.</p><h4>Universal survival figure census and reusable library</h4><p>All 16 modules must attempt to identify every clinically relevant time-to-event figure in all eligible trial reports, supplements, lawful regulatory sources and linked publications, not just the primary endpoint. Maintain a figure-level inventory including duplicates, inaccessible sources, missing figures, ineligible plot types and reasons for non-reconstruction. Reconstruct every technically suitable distinct KM curve where feasible, including all-cause/CV death, first HF admission, worsening HF/composites, renal outcomes, discontinuation, time to adverse event and eligible subgroup curves. Prioritize critical outcomes; catalogue additional curves even if not needed for the immediate pairwise analysis. Deduplicate by trial/arm/estimand/population/time origin/figure version, and preserve alternative analyses rather than count duplicate cohorts as independent.</p><p>Pipeline: retrieve native vector PDF where permitted, otherwise original-quality raster; record source hash, page/panel and rights; automatically extract plot type, endpoint, arm labels, units/axes, at-risk table and any total-event data; retain original traced coordinates; use versioned deterministic reconstruction with AI assisting preparation, not inventing participant data. Generate original-versus-reconstructed overlay, risk-set and event-count diagnostics, matched landmark differences, and comparable published HR/CI checks. Display endpoint, arm and denominator alongside each overlay. Two independent human reviewers record curve-specific decisions; a fast visual match is appropriate only after diagnostic preparation and confirmation of labels/estimand. Record active review time, preparation failures, missing risk tables, uncertainty and adjudication time. Route ambiguous axes, crossing/overlapping lines, sparse tails, risk-set discrepancies, unmatched estimands and failed diagnostics to the exception queue; repeat reconstruction or withhold when unresolved. No speed quota. The flags in this section are triage thresholds, not proof of accuracy. Cumulative incidence with competing risks, mean cumulative recurrent events and other non-KM figures must be classified and analyzed using appropriate separate methods; do not apply ordinary KM inversion blindly.</p><p>Store curve ID, trial/report/arm/endpoint/subgroup, plot type, original locator and version/hash, axis calibration, risk-table provenance, digitized coordinates, reconstruction algorithm/version/seed, pseudo-IPD, diagnostic metrics, independent decisions, quality class and valid support horizon. Never represent pseudo-IPD as genuine participant data; do not derive unreported individual covariates or joint outcomes. Reuse the approved curve library for outcome-compatible RMST, landmark risk, time-varying effects, time to clinically meaningful benefit, flexible survival NMA and absolute benefit–harm over time. Prespecify horizons and account for digitization/reconstruction uncertainty; validate in held-out curves with genuine IPD where available. Changed sources invalidate dependent analyses and manuscript claims.</p>"
+    },
+    {
+      "title": "13. Harms, regulatory evidence and completeness",
+      "html": "<p>Mandatory feasibility assessment: RCT safety tables, ClinicalTrials.gov adverse-event modules, FDA review/label and EMA assessment reports for each drug; verify version and definitions (serious vs severe, events vs participants, exposure vs randomized denominator, solicited vs spontaneous, on-treatment window). Collect serious AE, any AE, discontinuation and treatment-specific events (renal injury, electrolyte disturbance, hypotension, bradycardia, syncope, arrhythmia, infections, metabolic and GI events as applicable). Map MedDRA terms without merging unrelated definitions. Analyze RCT relative and absolute harms at compatible horizons, including rare-event sensitivities. Log inconsistent source values, FDA population/analysis differences and outcome switching; require resolution or mark insufficient evidence. FDA adverse-event reporting (AEMS/FAERS historical) and other spontaneous reports only as separate signal-detection module: deduplicate, use reporting odds ratio or proportional reporting ratio with comparator and time-window specified, examine indication/reporting bias; no incidence, comparative causal risk or pooling with RCTs. Approval and label status checked separately at publication. Do not assert absence of harm from missing data.</p>"
+    },
+    {
+      "title": "14. Prior-result reproduction and research integrity",
+      "html": "<p>Two independent reviewers assess outcome-specific RoB 2 for the effect of assignment: randomisation, deviations from intended intervention, missing outcome data, outcome measurement and selection of reported results. Use cluster/crossover variants where required; cite supporting passages and judge disagreements independently. Do not average domain scores or treat a trial-level rating as valid for every outcome. For every accessible relevant review, compare trial sets, search cutoffs, outcome definitions and eligibility, extracted data cells, methods and pooled estimates. Reproduce original inputs/method where recoverable; quantify discrepancy and uncertainty. Then change one component at a time: trial selection, definition, corrected data, model and updated trial set, keeping a versioned reconciliation waterfall/forest. Reproduce B01 (89 trials, 103,754 participants) including 50/70/90% background thresholds; B03 (39, 48,235); B04 sparse component network; B05 cost model if inputs and license available. Compare outcome-specific counts and participants rather than double count across EF strata or overlapping IPD cohorts. Report comparable benchmark recovery and explain every excluded benchmark candidate. If no full inputs, mark partial reproduction or not reproducible rather than approximate hidden data. No self-awarded superiority claims; independent adjudication and comparator coverage census needed for world-record claims. Assess ROB-ME/selective outcome reporting, registry changes and funnel evidence where appropriate; not infer misconduct from a discrepancy alone.</p>"
+    },
+    {
+      "title": "15. Transportability, certainty and clinical visualisation",
+      "html": "<p>Control-arm data: extract population baseline risks, standard-care therapy, entry criteria, follow-up, event definitions, geography and recruitment years; meta-analyse control-arm absolute risks/time trends only within comparable outcomes/horizons, use binomial or survival models and covariate adjustment with explicit ecological limitations. External target populations: obtain lawful deidentified aggregate registry/cohort data for specific country/health system, document population, care and calendar time, overlap and baseline risk; standardization/ML-NMR with sensitivity when available. If no target dataset, present scenarios, not country-specific estimates. Absolute effects for RR use risk×RR with bounds; HR conversion under PH uses S1(t)=S0(t)^HR, not RR approximation; non-PH use fitted survival curves, competing-risk cumulative incidence where appropriate. Show absolute risk differences, NNT/NNH at common horizon with uncertainty and baseline-risk ranges; do not add unlike harms/benefits or assume independence. Waiting-room icon arrays per 100 or 1,000, explicit time, benefit and harms separate; show uncertainty, use text alternatives. For decision support, report GRADE for pairwise and CINeMA/GRADE NMA domains per outcome/comparison, independent human adjudication. Include evidence-to-decision tables, values, acceptability, feasibility, equity and costs, no automatic guideline recommendation. For economics separate model (decision-tree/Markov or partitioned survival) using local costs, utilities and discount rates, probabilistic sensitivity, structural uncertainty and country-specific assumptions; no extrapolated life-years presented as observed.</p><p>Plot library: forest, prediction intervals, cumulative, influence/Baujat, funnel when valid, network/contribution, transitivity heatmap, rank uncertainty, treatment effect by baseline risk, KM overlays, RMST/time-to-benefit, harms, outcome completeness and review reconciliation. All generated from verified data, export source-linked code and accessible figures. Main article concise; full analyses, clinical pack and verification archive separated.</p>"
+    },
+    {
+      "title": "16. Living releases and additive amendment policy",
+      "html": "<p>Part A locked before formal review-specific selection/extraction; Part B1 after search/screening (additional sources, fields, outcomes), B2 after extraction preferably with treatment effects masked (additional feasible analyses), B3 after viewing results (exploratory only). Additions dated, rationale, knowledge state, approver, impact, analysis ID and full version history. No removal of planned extraction/analysis to save effort or conceal findings; if invalid/infeasible, record transparent reason and independent approval, preserve original commitment and explain in report. New master requirements apply prospectively; earlier protocols immutable. Before final release compare every original and additional commitment with output or documented infeasibility. Never retrospectively label amendments prespecified.</p><p>Every six months: common search cutoff, update all contributing searches with overlap, rescreen newly eligible and changed sources, check correction/retraction/Crossmark/PubMed and registry historical changes, retrieve new regulatory evidence; deduplicate, update extractions and RoB, re-evaluate transitivity and model compatibility, rerun only affected computations but validate complete release. Urgent material updates trigger earlier alert and editorial review. Immutable publication snapshots, dependency hashes, dataset/code/plot versions, archived historical result, correction notice with impact. Target June and December 2027 releases, not guaranteed. Synchronize before publication and maintain living watchlist for ongoing/unreported trials.</p>"
+    },
+    {
+      "title": "17. Quality, workflow, authorship and release",
+      "html": "<p>Use an executable protocol, structured search/eligibility/extraction schemas and staged artifact checks. Independent reviewer workspaces with source-linked labels and screenshots, uncertainty routing, no AI-only clearance of critical evidence. AllMeta deterministic reference tests and independent reproduction; no LLM-generated pooled arithmetic. Track active human time by task, role, navigation, rework, discrepancies and excluded records; report computational overhead, not simply elapsed AI time. Live AI-prepared and human-confirmed manuscripts linked to claims; invalidate dependent outputs on evidence change, verified-only export blocks unresolved claims. Evidence-linked introduction/discussion with citation support checks and automatically proposed limitations. Authorship follows ICMJE criteria and group agreement, contribution leaderboard advisory only; separate mentoring/teamwork recognition, protect dissent and independent reviewers. Contextual help and calibration tasks before accepting contributions.</p><p>Release gates: protocol registered/locked; prior review coverage and missing records disclosed; search validated; every benchmark trial accounted for; current cutoff and source versions; independent eligibility and critical extraction complete; outcome mapping verified; transitivity/estimability assessed; statistical tests/convergence and independent reproduction passed; every required/additive outcome accounted for; outcome-specific certainty; limitations and accessible source permissions; independent editorial approval. No guaranteed publication quota, PMC acceptance or NMA size claim. Funding, conflicts, data-access and governance fields completed by actual investigators before release. Protocol review by independent information specialist, HF clinician, statistician and patient/public representative is required before locking.</p><h4>Prospective measurement of human screening and extraction effort</h4><p>Record active person-minutes, separately by reviewer and stage: preliminary screening; final independent eligibility; numerical extraction; completeness and adjudication; regulator reconciliation; curve preparation exceptions and independent curve review. Count each shared trial once for common source extraction, then log additional module-specific work; distinguish total person-hours from elapsed time. Pilot the GLP-1-style overlay interface and estimate routine versus exceptional curve review times; do not assume that a quick visual check alone certifies reconstruction quality. The planning scenarios in the workspace (including approximately 130 trials and 455 curves) are not scientific eligibility criteria, measured workload, or guaranteed production capacity. Published-effect forecasts are held separately from the protocol and must not influence study selection, outcome selection, models or amendments.</p>"
+    }
+  ],
+  "common_data_dictionary": [
+    {
+      "category": "Identity & provenance",
+      "fields": "Trial UID; report DOI/PMID/NCT; protocol/SAP; publication dates, revision, hash, permissions; exact page/row/column or JSON path; reviewer decisions"
+    },
+    {
+      "category": "Design & population",
+      "fields": "Randomized N by arm; analyzed N; ITT/mITT; randomization, concealment, blinding, clusters, crossover; entry/exclusion, run-in, withdrawals, recruitment country/era; age/sex/ethnicity/EF/rhythm/NYHA/etiology/BMI/BP/eGFR/NT-proBNP/diabetes/HF history"
+    },
+    {
+      "category": "Treatment",
+      "fields": "Agent, formulation, class, randomized dose, schedule, titration, planned/actual duration, comparator, background therapy per arm (percentage and dose), co-intervention, adherence, rescue and switching"
+    },
+    {
+      "category": "Time-to-event",
+      "fields": "Endpoint verbatim, components, analysis population/time origin/censoring, HR/CI/SE, adjusted covariates, event counts/denominator, follow-up, competing risk, risk tables, figure data"
+    },
+    {
+      "category": "Binary and recurrence",
+      "fields": "Event definition; participant count or total events; denominators; exposure time; first vs recurrent; rate model, CI; joint death/recurrent outcome; landmarks"
+    },
+    {
+      "category": "Continuous and QoL",
+      "fields": "Scale, direction, baseline and follow-up means/SD/n; change/SD; adjusted effect/SE; time point; missingness; MID rationale"
+    },
+    {
+      "category": "Safety",
+      "fields": "AE verbatim/MedDRA term and version; serious/severe; ascertainment; person vs event denominator; exposure; drug-specific AEs; regulator and registry reconciliation"
+    },
+    {
+      "category": "Effect modifiers & economics",
+      "fields": "Within-study interaction estimates and subgroup n; target population distributions; control risks, geographic care, cost year/currency, utility and horizon"
+    },
+    {
+      "category": "Verification status",
+      "fields": "AI proposed, single human, independent double check, discordant, insufficient/not reported; exact source and date; correction history and dependent analyses"
+    },
+    {
+      "category": "Survival figure library",
+      "fields": "Curve UID; trial/report/arm/endpoint/subgroup; plot type; source locator/version/hash/rights; native vector or raster; axis units/calibration; risk table and event totals; digitized coordinates; pseudo-IPD method/version/seed; overlay and fit diagnostics; independent checks, exception reason, support horizon and dependent analyses"
+    }
+  ],
+  "modules": [
+    {
+      "id": "HF-01",
+      "name": "Beta blockers",
+      "terms": [
+        "beta blocker",
+        "beta blockers",
+        "beta-blocker",
+        "beta-blockers",
+        "bisoprolol",
+        "carvedilol",
+        "metoprolol",
+        "nebivolol",
+        "bucindolol",
+        "atenolol",
+        "propranolol"
+      ],
+      "candidate_trials": [
+        "CIBIS-I",
+        "CIBIS-II",
+        "CIBIS-III",
+        "MERIT-HF",
+        "COPERNICUS",
+        "COMET",
+        "BEST",
+        "SENIORS",
+        "MDC",
+        "MOCHA",
+        "US Carvedilol",
+        "CAPRICORN (post-MI stratum)"
+      ],
+      "prior_refs": [
+        "P01",
+        "P02",
+        "P26",
+        "B01",
+        "B06"
+      ],
+      "eligibility": "Adults with clinical HF, all EF; agent vs placebo/usual care or active beta-blocker; randomized high/low dose to R15; initiation after acute admission stratified.",
+      "primary": "All-cause mortality (HR); first HF admission; CV death; sudden and pump-failure death.",
+      "additional_fields": "Baseline rhythm (AF/sinus), resting HR, EF, dose/formulation, achieved dose, conduction disease, pacing, bradycardia, hypotension, withdrawal.",
+      "specific_analysis": "Within-trial rhythm/EF interaction; agent-level network if valid; distinguish metoprolol tartrate/succinate; HR mediation exploratory; preserve COMET direct contrast; no indiscriminate post-MI pooling.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"beta blocker\"[tiab] OR \"beta blockers\"[tiab] OR \"beta-blocker\"[tiab] OR \"beta-blockers\"[tiab] OR \"bisoprolol\"[tiab] OR \"carvedilol\"[tiab] OR \"metoprolol\"[tiab] OR \"nebivolol\"[tiab] OR \"bucindolol\"[tiab] OR \"atenolol\"[tiab] OR \"propranolol\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"beta blocker\"[tiab] OR \"beta blockers\"[tiab] OR \"beta-blocker\"[tiab] OR \"beta-blockers\"[tiab] OR \"bisoprolol\"[tiab] OR \"carvedilol\"[tiab] OR \"metoprolol\"[tiab] OR \"nebivolol\"[tiab] OR \"bucindolol\"[tiab] OR \"atenolol\"[tiab] OR \"propranolol\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"beta blocker\"[tiab] OR \"beta blockers\"[tiab] OR \"beta-blocker\"[tiab] OR \"beta-blockers\"[tiab] OR \"bisoprolol\"[tiab] OR \"carvedilol\"[tiab] OR \"metoprolol\"[tiab] OR \"nebivolol\"[tiab] OR \"bucindolol\"[tiab] OR \"atenolol\"[tiab] OR \"propranolol\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"beta blocker\" OR \"beta blockers\" OR \"beta-blocker\" OR \"beta-blockers\" OR \"bisoprolol\" OR \"carvedilol\" OR \"metoprolol\" OR \"nebivolol\" OR \"bucindolol\" OR \"atenolol\" OR \"propranolol\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-02",
+      "name": "ACE inhibitors",
+      "terms": [
+        "angiotensin converting enzyme inhibitor",
+        "ACE inhibitor",
+        "ACE inhibitors",
+        "ACEI",
+        "enalapril",
+        "captopril",
+        "lisinopril",
+        "ramipril",
+        "trandolapril",
+        "perindopril",
+        "quinapril",
+        "fosinopril",
+        "benazepril",
+        "zofenopril"
+      ],
+      "candidate_trials": [
+        "CONSENSUS",
+        "SOLVD-Treatment",
+        "SOLVD-Prevention (separate)",
+        "ATLAS (dose)",
+        "V-HeFT II",
+        "SAVE/AIRE/TRACE (post-MI candidates)",
+        "PEP-CHF"
+      ],
+      "prior_refs": [
+        "P03",
+        "P04",
+        "P26",
+        "P27",
+        "B01"
+      ],
+      "eligibility": "Symptomatic HF vs placebo/usual care or ARB/ARNI/vasodilator. Asymptomatic LV dysfunction and post-MI only separate prespecified strata; dose trial belongs R15.",
+      "primary": "All-cause mortality; first HF admission; CV death.",
+      "additional_fields": "Renal function, potassium, BP, cough, angioedema, dose, era, beta-blocker background; original event counts and duration.",
+      "specific_analysis": "Historical fixed-effect/Peto benchmark; contemporary background sensitivities; separate prevention, therapy and dose; class/agent estimates without unsupported equivalence.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"angiotensin converting enzyme inhibitor\"[tiab] OR \"ACE inhibitor\"[tiab] OR \"ACE inhibitors\"[tiab] OR \"ACEI\"[tiab] OR \"enalapril\"[tiab] OR \"captopril\"[tiab] OR \"lisinopril\"[tiab] OR \"ramipril\"[tiab] OR \"trandolapril\"[tiab] OR \"perindopril\"[tiab] OR \"quinapril\"[tiab] OR \"fosinopril\"[tiab] OR \"benazepril\"[tiab] OR \"zofenopril\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"angiotensin converting enzyme inhibitor\"[tiab] OR \"ACE inhibitor\"[tiab] OR \"ACE inhibitors\"[tiab] OR \"ACEI\"[tiab] OR \"enalapril\"[tiab] OR \"captopril\"[tiab] OR \"lisinopril\"[tiab] OR \"ramipril\"[tiab] OR \"trandolapril\"[tiab] OR \"perindopril\"[tiab] OR \"quinapril\"[tiab] OR \"fosinopril\"[tiab] OR \"benazepril\"[tiab] OR \"zofenopril\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"angiotensin converting enzyme inhibitor\"[tiab] OR \"ACE inhibitor\"[tiab] OR \"ACE inhibitors\"[tiab] OR \"ACEI\"[tiab] OR \"enalapril\"[tiab] OR \"captopril\"[tiab] OR \"lisinopril\"[tiab] OR \"ramipril\"[tiab] OR \"trandolapril\"[tiab] OR \"perindopril\"[tiab] OR \"quinapril\"[tiab] OR \"fosinopril\"[tiab] OR \"benazepril\"[tiab] OR \"zofenopril\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"angiotensin converting enzyme inhibitor\" OR \"ACE inhibitor\" OR \"ACE inhibitors\" OR \"ACEI\" OR \"enalapril\" OR \"captopril\" OR \"lisinopril\" OR \"ramipril\" OR \"trandolapril\" OR \"perindopril\" OR \"quinapril\" OR \"fosinopril\" OR \"benazepril\" OR \"zofenopril\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-03",
+      "name": "Angiotensin receptor blockers",
+      "terms": [
+        "angiotensin receptor blocker",
+        "angiotensin II receptor antagonist",
+        "ARB",
+        "ARBs",
+        "candesartan",
+        "valsartan",
+        "losartan",
+        "irbesartan",
+        "telmisartan",
+        "olmesartan"
+      ],
+      "candidate_trials": [
+        "CHARM-Alternative",
+        "CHARM-Added",
+        "CHARM-Preserved",
+        "Val-HeFT",
+        "ELITE",
+        "ELITE II",
+        "HEAAL (dose)",
+        "I-PRESERVE",
+        "VALIANT (post-MI)"
+      ],
+      "prior_refs": [
+        "P05",
+        "P26",
+        "P04",
+        "B01",
+        "B03"
+      ],
+      "eligibility": "HF; ARB vs placebo, ACEI, other active treatment; add-on to ACEI distinct from substitution; dose R15.",
+      "primary": "All-cause mortality; first HF admission; CV death.",
+      "additional_fields": "ACEI intolerance, background ACEI, renal dysfunction, potassium, hypotension, discontinuation, dose and EF.",
+      "specific_analysis": "Separate add-on/substitution; EF-specific network; reproduce Heran contrasts; assess dual RAAS blockade harms.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"angiotensin receptor blocker\"[tiab] OR \"angiotensin II receptor antagonist\"[tiab] OR \"ARB\"[tiab] OR \"ARBs\"[tiab] OR \"candesartan\"[tiab] OR \"valsartan\"[tiab] OR \"losartan\"[tiab] OR \"irbesartan\"[tiab] OR \"telmisartan\"[tiab] OR \"olmesartan\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"angiotensin receptor blocker\"[tiab] OR \"angiotensin II receptor antagonist\"[tiab] OR \"ARB\"[tiab] OR \"ARBs\"[tiab] OR \"candesartan\"[tiab] OR \"valsartan\"[tiab] OR \"losartan\"[tiab] OR \"irbesartan\"[tiab] OR \"telmisartan\"[tiab] OR \"olmesartan\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"angiotensin receptor blocker\"[tiab] OR \"angiotensin II receptor antagonist\"[tiab] OR \"ARB\"[tiab] OR \"ARBs\"[tiab] OR \"candesartan\"[tiab] OR \"valsartan\"[tiab] OR \"losartan\"[tiab] OR \"irbesartan\"[tiab] OR \"telmisartan\"[tiab] OR \"olmesartan\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"angiotensin receptor blocker\" OR \"angiotensin II receptor antagonist\" OR \"ARB\" OR \"ARBs\" OR \"candesartan\" OR \"valsartan\" OR \"losartan\" OR \"irbesartan\" OR \"telmisartan\" OR \"olmesartan\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-04",
+      "name": "ARNIs",
+      "terms": [
+        "sacubitril",
+        "valsartan sacubitril",
+        "sacubitril valsartan",
+        "LCZ696",
+        "angiotensin receptor neprilysin inhibitor",
+        "ARNI",
+        "ARNIs"
+      ],
+      "candidate_trials": [
+        "PARADIGM-HF",
+        "PARAGON-HF",
+        "PARAGLIDE-HF",
+        "PIONEER-HF",
+        "TRANSITION (strategy)",
+        "PARAMOUNT",
+        "EVALUATE-HF",
+        "LIFE",
+        "PARALLAX"
+      ],
+      "prior_refs": [
+        "P06",
+        "P07",
+        "P08",
+        "B01",
+        "B03",
+        "B06"
+      ],
+      "eligibility": "HF, ARNI vs ACEI/ARB/placebo/usual care; chronic stable, recent worsening and acute initiation distinct.",
+      "primary": "CV death or first HF admission; all-cause mortality; KCCQ.",
+      "additional_fields": "Run-in failures and tolerability enrichment, comparator dose, NT-proBNP, renal, potassium, angioedema and hypotension; admissions by cause.",
+      "specific_analysis": "PARADIGM vs PARAGON separate comparator nodes; EF interaction only valid data; recurrent events; sensitivity excluding run-in enrichment or acute studies.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"sacubitril\"[tiab] OR \"valsartan sacubitril\"[tiab] OR \"sacubitril valsartan\"[tiab] OR \"LCZ696\"[tiab] OR \"angiotensin receptor neprilysin inhibitor\"[tiab] OR \"ARNI\"[tiab] OR \"ARNIs\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"sacubitril\"[tiab] OR \"valsartan sacubitril\"[tiab] OR \"sacubitril valsartan\"[tiab] OR \"LCZ696\"[tiab] OR \"angiotensin receptor neprilysin inhibitor\"[tiab] OR \"ARNI\"[tiab] OR \"ARNIs\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"sacubitril\"[tiab] OR \"valsartan sacubitril\"[tiab] OR \"sacubitril valsartan\"[tiab] OR \"LCZ696\"[tiab] OR \"angiotensin receptor neprilysin inhibitor\"[tiab] OR \"ARNI\"[tiab] OR \"ARNIs\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"sacubitril\" OR \"valsartan sacubitril\" OR \"sacubitril valsartan\" OR \"LCZ696\" OR \"angiotensin receptor neprilysin inhibitor\" OR \"ARNI\" OR \"ARNIs\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-05",
+      "name": "Steroidal MRAs",
+      "terms": [
+        "spironolactone",
+        "eplerenone",
+        "canrenone",
+        "potassium canrenoate",
+        "mineralocorticoid receptor antagonist",
+        "aldosterone antagonist"
+      ],
+      "candidate_trials": [
+        "RALES",
+        "EMPHASIS-HF",
+        "TOPCAT",
+        "Aldo-DHF",
+        "J-EMPHASIS-HF",
+        "EPHESUS (post-MI)",
+        "ATHENA-HF (acute)",
+        "SPIRRIT-HFpEF (verify status)"
+      ],
+      "prior_refs": [
+        "P09",
+        "P10",
+        "P11",
+        "B01",
+        "B03"
+      ],
+      "eligibility": "HF; steroidal MRA vs placebo/usual care or active; nonsteroidal R06; acute and post-MI separate.",
+      "primary": "CV death or first HF admission; all-cause mortality; serious hyperkalaemia.",
+      "additional_fields": "Potassium thresholds, eGFR, creatinine, gynaecomastia, TOPCAT regional adherence, dosing and withdrawal.",
+      "specific_analysis": "Reproduce steroidal subset of MRA IPD benchmark; geography sensitivity; first/total events separate; compare potassium definitions and NNH.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"spironolactone\"[tiab] OR \"eplerenone\"[tiab] OR \"canrenone\"[tiab] OR \"potassium canrenoate\"[tiab] OR \"mineralocorticoid receptor antagonist\"[tiab] OR \"aldosterone antagonist\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"spironolactone\"[tiab] OR \"eplerenone\"[tiab] OR \"canrenone\"[tiab] OR \"potassium canrenoate\"[tiab] OR \"mineralocorticoid receptor antagonist\"[tiab] OR \"aldosterone antagonist\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"spironolactone\"[tiab] OR \"eplerenone\"[tiab] OR \"canrenone\"[tiab] OR \"potassium canrenoate\"[tiab] OR \"mineralocorticoid receptor antagonist\"[tiab] OR \"aldosterone antagonist\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"spironolactone\" OR \"eplerenone\" OR \"canrenone\" OR \"potassium canrenoate\" OR \"mineralocorticoid receptor antagonist\" OR \"aldosterone antagonist\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-06",
+      "name": "Finerenone and nonsteroidal MRAs",
+      "terms": [
+        "finerenone",
+        "BAY 94-8862",
+        "nonsteroidal mineralocorticoid",
+        "non-steroidal mineralocorticoid",
+        "esaxerenone",
+        "ocedurenone"
+      ],
+      "candidate_trials": [
+        "FINEARTS-HF",
+        "ARTS",
+        "ARTS-HF",
+        "FIDELIO-DKD",
+        "FIGARO-DKD (prevention or eligible HF subgroup only)",
+        "REDEFINE-HF (verify registry status)"
+      ],
+      "prior_refs": [
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "B04"
+      ],
+      "eligibility": "Established HF; nonsteroidal MRA vs placebo or steroidal MRA. Diabetes/CKD without established HF separate prevention cohort, not primary.",
+      "primary": "CV death or first HF admission; recurrent worsening HF composite separately; potassium and renal safety.",
+      "additional_fields": "Dose and eGFR-based titration, baseline potassium, diabetes, CKD, background SGLT2i/MRA and follow-up.",
+      "specific_analysis": "Separate FINEARTS total events from first-event estimates; direct ARTS comparisons; sparse network, avoid superiority vs steroidal if nontransitive.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"finerenone\"[tiab] OR \"BAY 94-8862\"[tiab] OR \"nonsteroidal mineralocorticoid\"[tiab] OR \"non-steroidal mineralocorticoid\"[tiab] OR \"esaxerenone\"[tiab] OR \"ocedurenone\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"finerenone\"[tiab] OR \"BAY 94-8862\"[tiab] OR \"nonsteroidal mineralocorticoid\"[tiab] OR \"non-steroidal mineralocorticoid\"[tiab] OR \"esaxerenone\"[tiab] OR \"ocedurenone\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"finerenone\"[tiab] OR \"BAY 94-8862\"[tiab] OR \"nonsteroidal mineralocorticoid\"[tiab] OR \"non-steroidal mineralocorticoid\"[tiab] OR \"esaxerenone\"[tiab] OR \"ocedurenone\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"finerenone\" OR \"BAY 94-8862\" OR \"nonsteroidal mineralocorticoid\" OR \"non-steroidal mineralocorticoid\" OR \"esaxerenone\" OR \"ocedurenone\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-07",
+      "name": "SGLT2 inhibitors",
+      "terms": [
+        "SGLT2",
+        "SGLT-2",
+        "sodium glucose cotransporter 2",
+        "dapagliflozin",
+        "empagliflozin",
+        "canagliflozin",
+        "ertugliflozin",
+        "sotagliflozin",
+        "ipragliflozin",
+        "luseogliflozin"
+      ],
+      "candidate_trials": [
+        "DAPA-HF",
+        "EMPEROR-Reduced",
+        "EMPEROR-Preserved",
+        "DELIVER",
+        "SOLOIST-WHF",
+        "EMPULSE",
+        "DEFINE-HF",
+        "PRESERVED-HF",
+        "CHIEF-HF",
+        "EMPERIAL-Reduced/Preserved",
+        "EMPA-TROPISM",
+        "DAPA ACT HF-TIMI 68 (verify)"
+      ],
+      "prior_refs": [
+        "P13",
+        "P32",
+        "B01",
+        "B03",
+        "B06"
+      ],
+      "eligibility": "HF of any EF; placebo/usual care/active. Separate acute stabilised, chronic and prevention; dual SGLT1/2 node for sotagliflozin.",
+      "primary": "CV death or first HF admission; all-cause mortality; KCCQ; kidney events.",
+      "additional_fields": "Baseline eGFR/diabetes/EF, volume depletion, genital infection, ketoacidosis, renal events, timing relative to admission.",
+      "specific_analysis": "Replicate five-trial benchmark; HF-specific subgroups from diabetes CVOTs if valid; EF and diabetes interactions; recurrent events, renal definition sensitivity.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"SGLT2\"[tiab] OR \"SGLT-2\"[tiab] OR \"sodium glucose cotransporter 2\"[tiab] OR \"dapagliflozin\"[tiab] OR \"empagliflozin\"[tiab] OR \"canagliflozin\"[tiab] OR \"ertugliflozin\"[tiab] OR \"sotagliflozin\"[tiab] OR \"ipragliflozin\"[tiab] OR \"luseogliflozin\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"SGLT2\"[tiab] OR \"SGLT-2\"[tiab] OR \"sodium glucose cotransporter 2\"[tiab] OR \"dapagliflozin\"[tiab] OR \"empagliflozin\"[tiab] OR \"canagliflozin\"[tiab] OR \"ertugliflozin\"[tiab] OR \"sotagliflozin\"[tiab] OR \"ipragliflozin\"[tiab] OR \"luseogliflozin\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"SGLT2\"[tiab] OR \"SGLT-2\"[tiab] OR \"sodium glucose cotransporter 2\"[tiab] OR \"dapagliflozin\"[tiab] OR \"empagliflozin\"[tiab] OR \"canagliflozin\"[tiab] OR \"ertugliflozin\"[tiab] OR \"sotagliflozin\"[tiab] OR \"ipragliflozin\"[tiab] OR \"luseogliflozin\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"SGLT2\" OR \"SGLT-2\" OR \"sodium glucose cotransporter 2\" OR \"dapagliflozin\" OR \"empagliflozin\" OR \"canagliflozin\" OR \"ertugliflozin\" OR \"sotagliflozin\" OR \"ipragliflozin\" OR \"luseogliflozin\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-08",
+      "name": "GLP-1 and dual incretin therapies",
+      "terms": [
+        "GLP-1",
+        "GLP1",
+        "glucagon like peptide 1",
+        "incretin",
+        "liraglutide",
+        "semaglutide",
+        "exenatide",
+        "dulaglutide",
+        "albiglutide",
+        "lixisenatide",
+        "tirzepatide",
+        "retatrutide"
+      ],
+      "candidate_trials": [
+        "FIGHT",
+        "LIVE",
+        "STEP-HFpEF",
+        "STEP-HFpEF DM",
+        "SUMMIT",
+        "SELECT",
+        "EXSCEL",
+        "FLOW",
+        "HARMONY",
+        "LEADER (HF subgroup eligibility to establish)"
+      ],
+      "prior_refs": [
+        "P14",
+        "P15",
+        "B03",
+        "B04",
+        "B06"
+      ],
+      "eligibility": "Established HF; class vs placebo/active. Dedicated HF and baseline HF subgroups separate; obesity-HFpEF vs HFrEF; CVOT prevention separate.",
+      "primary": "CV death or worsening HF (definitions separate); KCCQ; safety; mortality.",
+      "additional_fields": "BMI, diabetes, EF, NYHA, weight, HR, GI adverse events, discontinuation, retinopathy, pancreatitis, gallbladder; subgroup denominators.",
+      "specific_analysis": "Reuse GLP-1 project as source leads only after verifying HF scope; no double-count of pooled STEP reports; separate single and dual agonists; avoid extrapolating MACE to HF outcomes.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"GLP-1\"[tiab] OR \"GLP1\"[tiab] OR \"glucagon like peptide 1\"[tiab] OR \"incretin\"[tiab] OR \"liraglutide\"[tiab] OR \"semaglutide\"[tiab] OR \"exenatide\"[tiab] OR \"dulaglutide\"[tiab] OR \"albiglutide\"[tiab] OR \"lixisenatide\"[tiab] OR \"tirzepatide\"[tiab] OR \"retatrutide\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"GLP-1\"[tiab] OR \"GLP1\"[tiab] OR \"glucagon like peptide 1\"[tiab] OR \"incretin\"[tiab] OR \"liraglutide\"[tiab] OR \"semaglutide\"[tiab] OR \"exenatide\"[tiab] OR \"dulaglutide\"[tiab] OR \"albiglutide\"[tiab] OR \"lixisenatide\"[tiab] OR \"tirzepatide\"[tiab] OR \"retatrutide\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"GLP-1\"[tiab] OR \"GLP1\"[tiab] OR \"glucagon like peptide 1\"[tiab] OR \"incretin\"[tiab] OR \"liraglutide\"[tiab] OR \"semaglutide\"[tiab] OR \"exenatide\"[tiab] OR \"dulaglutide\"[tiab] OR \"albiglutide\"[tiab] OR \"lixisenatide\"[tiab] OR \"tirzepatide\"[tiab] OR \"retatrutide\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"GLP-1\" OR \"GLP1\" OR \"glucagon like peptide 1\" OR \"incretin\" OR \"liraglutide\" OR \"semaglutide\" OR \"exenatide\" OR \"dulaglutide\" OR \"albiglutide\" OR \"lixisenatide\" OR \"tirzepatide\" OR \"retatrutide\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-09",
+      "name": "Ivabradine",
+      "terms": [
+        "ivabradine",
+        "If current inhibitor",
+        "sinus node inhibitor"
+      ],
+      "candidate_trials": [
+        "SHIFT",
+        "BEAUTIFUL (CAD/LV dysfunction, assess clinical HF)",
+        "J-SHIFT",
+        "EDIFY",
+        "ETHIC-AHF",
+        "other small HF trials"
+      ],
+      "prior_refs": [
+        "P16",
+        "B01",
+        "B06"
+      ],
+      "eligibility": "HF; ivabradine vs placebo/usual care or active; sinus rhythm and resting HR strata; CAD without HF excluded from primary.",
+      "primary": "CV death or first HF admission; all-cause mortality; bradycardia and AF.",
+      "additional_fields": "HR threshold, achieved HR, rhythm, beta-blocker dose, phosphenes, hypotension, discontinuation.",
+      "specific_analysis": "Separate chronic and acute; restrict to established HF; sensitivity by background beta-blockade and eligible rhythm; use within-study HR interaction when available.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"ivabradine\"[tiab] OR \"If current inhibitor\"[tiab] OR \"sinus node inhibitor\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"ivabradine\"[tiab] OR \"If current inhibitor\"[tiab] OR \"sinus node inhibitor\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"ivabradine\"[tiab] OR \"If current inhibitor\"[tiab] OR \"sinus node inhibitor\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"ivabradine\" OR \"If current inhibitor\" OR \"sinus node inhibitor\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-10",
+      "name": "Digoxin and digitoxin",
+      "terms": [
+        "digoxin",
+        "digitoxin",
+        "digitalis",
+        "cardiac glycoside",
+        "cardiac glycosides"
+      ],
+      "candidate_trials": [
+        "DIG main",
+        "DIG ancillary (nonoverlapping participants verify)",
+        "RADIANCE",
+        "PROVED (withdrawal)",
+        "DIGIT-HF",
+        "DECISION"
+      ],
+      "prior_refs": [
+        "P17",
+        "P18",
+        "B01",
+        "B03"
+      ],
+      "eligibility": "HF, digoxin or digitoxin vs placebo/usual care/active; withdrawal trials separate R16; AF rate control without HF not primary.",
+      "primary": "CV death or first worsening HF; all-cause mortality; first HF admission.",
+      "additional_fields": "Serum drug level, renal function, potassium, rhythm, toxicity, bradyarrhythmia, ventricular arrhythmia, dose and exposure.",
+      "specific_analysis": "Replicate 3-large-trial JAMA and broader older pool; separate agent and era, avoid treating postrandomization levels as randomized effect modifiers.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"digoxin\"[tiab] OR \"digitoxin\"[tiab] OR \"digitalis\"[tiab] OR \"cardiac glycoside\"[tiab] OR \"cardiac glycosides\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"digoxin\"[tiab] OR \"digitoxin\"[tiab] OR \"digitalis\"[tiab] OR \"cardiac glycoside\"[tiab] OR \"cardiac glycosides\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"digoxin\"[tiab] OR \"digitoxin\"[tiab] OR \"digitalis\"[tiab] OR \"cardiac glycoside\"[tiab] OR \"cardiac glycosides\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"digoxin\" OR \"digitoxin\" OR \"digitalis\" OR \"cardiac glycoside\" OR \"cardiac glycosides\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-11",
+      "name": "Vericiguat and sGC stimulators",
+      "terms": [
+        "vericiguat",
+        "soluble guanylate cyclase stimulator",
+        "sGC stimulator",
+        "riociguat",
+        "BAY 1021189"
+      ],
+      "candidate_trials": [
+        "VICTORIA",
+        "VICTOR",
+        "SOCRATES-REDUCED",
+        "SOCRATES-PRESERVED",
+        "VITALITY-HFpEF",
+        "LEPHT (pulmonary hypertension, assess separately)"
+      ],
+      "prior_refs": [
+        "P19",
+        "P20",
+        "P21",
+        "P32",
+        "B01",
+        "B04"
+      ],
+      "eligibility": "HF, vericiguat vs placebo/active; other sGC agents separately, only clinically comparable HF; pulmonary hypertension without HF excluded.",
+      "primary": "CV death or first HF admission; all-cause mortality; symptomatic hypotension.",
+      "additional_fields": "Recent worsening HF, NT-proBNP, baseline BP, renal function, syncope, anemia, dose, background therapy.",
+      "specific_analysis": "Reproduce 5- vs 8-trial definitions; VICTOR stable versus VICTORIA worsening; isolate dose arms; incremental regimen effects only if identifiable.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"vericiguat\"[tiab] OR \"soluble guanylate cyclase stimulator\"[tiab] OR \"sGC stimulator\"[tiab] OR \"riociguat\"[tiab] OR \"BAY 1021189\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"vericiguat\"[tiab] OR \"soluble guanylate cyclase stimulator\"[tiab] OR \"sGC stimulator\"[tiab] OR \"riociguat\"[tiab] OR \"BAY 1021189\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"vericiguat\"[tiab] OR \"soluble guanylate cyclase stimulator\"[tiab] OR \"sGC stimulator\"[tiab] OR \"riociguat\"[tiab] OR \"BAY 1021189\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"vericiguat\" OR \"soluble guanylate cyclase stimulator\" OR \"sGC stimulator\" OR \"riociguat\" OR \"BAY 1021189\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-12",
+      "name": "Cardiac myosin activators",
+      "terms": [
+        "omecamtiv mecarbil",
+        "danicamtiv",
+        "cardiac myosin activator",
+        "CK-1827452",
+        "AMG 423"
+      ],
+      "candidate_trials": [
+        "GALACTIC-HF",
+        "COSMIC-HF",
+        "METEORIC-HF",
+        "ATOMIC-AHF (acute)",
+        "danicamtiv phase II (registry identity verify)"
+      ],
+      "prior_refs": [
+        "P22",
+        "P23",
+        "P32",
+        "B01"
+      ],
+      "eligibility": "HF; cardiac myosin activator vs placebo/active; separate chronic/acute, distinct agent and experimental phases.",
+      "primary": "CV death or first HF event; all-cause mortality; exercise capacity; serious AEs.",
+      "additional_fields": "Troponin, ischemia, ventricular arrhythmia, systolic ejection time, dose/plasma concentration, EF and BP.",
+      "specific_analysis": "Reconcile phase II physiology vs event trials; do not combine exercise and survival estimands; treatment availability not eligibility condition.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"omecamtiv mecarbil\"[tiab] OR \"danicamtiv\"[tiab] OR \"cardiac myosin activator\"[tiab] OR \"CK-1827452\"[tiab] OR \"AMG 423\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"omecamtiv mecarbil\"[tiab] OR \"danicamtiv\"[tiab] OR \"cardiac myosin activator\"[tiab] OR \"CK-1827452\"[tiab] OR \"AMG 423\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"omecamtiv mecarbil\"[tiab] OR \"danicamtiv\"[tiab] OR \"cardiac myosin activator\"[tiab] OR \"CK-1827452\"[tiab] OR \"AMG 423\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"omecamtiv mecarbil\" OR \"danicamtiv\" OR \"cardiac myosin activator\" OR \"CK-1827452\" OR \"AMG 423\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-13",
+      "name": "Hydralazine and nitrates",
+      "terms": [
+        "hydralazine",
+        "isosorbide dinitrate",
+        "isosorbide mononitrate",
+        "nitrate",
+        "nitrates",
+        "nitrite",
+        "nitrites"
+      ],
+      "candidate_trials": [
+        "V-HeFT I",
+        "V-HeFT II",
+        "A-HeFT",
+        "NEAT-HFpEF (nitrate alone)",
+        "INDIE-HFpEF (nitrite alone)",
+        "other older trials"
+      ],
+      "prior_refs": [
+        "P24",
+        "B01",
+        "B03"
+      ],
+      "eligibility": "HF; H-ISDN combination vs placebo or active; hydralazine, nitrate, nitrite alone separate comparisons; acute nitrate strategies distinct.",
+      "primary": "All-cause mortality; CV death; first HF admission; symptoms.",
+      "additional_fields": "Background therapy, race/ethnicity as reported, geography, BP, headache, lupus-like reaction, adherence, formulation.",
+      "specific_analysis": "Replicate Farag combination vs placebo and ACEI; avoid cross-population causal race claims; no combining monotherapy and combo nodes.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"hydralazine\"[tiab] OR \"isosorbide dinitrate\"[tiab] OR \"isosorbide mononitrate\"[tiab] OR \"nitrate\"[tiab] OR \"nitrates\"[tiab] OR \"nitrite\"[tiab] OR \"nitrites\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"hydralazine\"[tiab] OR \"isosorbide dinitrate\"[tiab] OR \"isosorbide mononitrate\"[tiab] OR \"nitrate\"[tiab] OR \"nitrates\"[tiab] OR \"nitrite\"[tiab] OR \"nitrites\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"hydralazine\"[tiab] OR \"isosorbide dinitrate\"[tiab] OR \"isosorbide mononitrate\"[tiab] OR \"nitrate\"[tiab] OR \"nitrates\"[tiab] OR \"nitrite\"[tiab] OR \"nitrites\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"hydralazine\" OR \"isosorbide dinitrate\" OR \"isosorbide mononitrate\" OR \"nitrate\" OR \"nitrates\" OR \"nitrite\" OR \"nitrites\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-14",
+      "name": "Intravenous iron",
+      "terms": [
+        "intravenous iron",
+        "iron deficiency",
+        "ferric carboxymaltose",
+        "ferric derisomaltose",
+        "iron isomaltoside",
+        "iron sucrose",
+        "iron dextran"
+      ],
+      "candidate_trials": [
+        "FAIR-HF",
+        "CONFIRM-HF",
+        "AFFIRM-AHF",
+        "IRONMAN",
+        "HEART-FID",
+        "FAIR-HF2",
+        "EFFECT-HF",
+        "FERRIC-HF",
+        "IRON-HF",
+        "FAIR-HFpEF"
+      ],
+      "prior_refs": [
+        "P25",
+        "B06"
+      ],
+      "eligibility": "Established HF and iron deficiency; IV iron vs placebo/usual care or active oral comparator. Distinguish IV formulation and deficiency criteria, inpatient/outpatient.",
+      "primary": "Total HF admissions and CV deaths (recurrent composite); first HF admission/CV death; KCCQ; mortality.",
+      "additional_fields": "TSAT, ferritin, Hb, eGFR, cumulative dose and redosing, hypophosphataemia, hypersensitivity, infection.",
+      "specific_analysis": "Reproduce six-trial Bayesian analysis at 12 months and full follow-up; larger/smaller trial sensitivities; separate first/recurrent; TSAT subgroup via interaction.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"intravenous iron\"[tiab] OR \"iron deficiency\"[tiab] OR \"ferric carboxymaltose\"[tiab] OR \"ferric derisomaltose\"[tiab] OR \"iron isomaltoside\"[tiab] OR \"iron sucrose\"[tiab] OR \"iron dextran\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"intravenous iron\"[tiab] OR \"iron deficiency\"[tiab] OR \"ferric carboxymaltose\"[tiab] OR \"ferric derisomaltose\"[tiab] OR \"iron isomaltoside\"[tiab] OR \"iron sucrose\"[tiab] OR \"iron dextran\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"intravenous iron\"[tiab] OR \"iron deficiency\"[tiab] OR \"ferric carboxymaltose\"[tiab] OR \"ferric derisomaltose\"[tiab] OR \"iron isomaltoside\"[tiab] OR \"iron sucrose\"[tiab] OR \"iron dextran\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"intravenous iron\" OR \"iron deficiency\" OR \"ferric carboxymaltose\" OR \"ferric derisomaltose\" OR \"iron isomaltoside\" OR \"iron sucrose\" OR \"iron dextran\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-15",
+      "name": "Initiation and dose optimisation",
+      "terms": [
+        "uptitration",
+        "up-titration",
+        "titration",
+        "dose optimization",
+        "dose optimisation",
+        "high dose",
+        "low dose",
+        "guideline directed medical therapy",
+        "GDMT",
+        "rapid initiation",
+        "medication optimization"
+      ],
+      "candidate_trials": [
+        "STRONG-HF",
+        "ATLAS",
+        "HEAAL",
+        "MOCHA",
+        "CIBIS-III",
+        "TRANSITION",
+        "PIONEER-HF (drug and initiation estimands separated)",
+        "TITRATE-HF (verify design)",
+        "nurse/pharmacist RCTs from P28"
+      ],
+      "prior_refs": [
+        "P26",
+        "P27",
+        "P28",
+        "P29",
+        "B01"
+      ],
+      "eligibility": "HF; randomized high vs low target, rapid vs conventional initiation, sequence, or structured care vs usual care. Distinct strata; achieved-dose observational comparisons excluded.",
+      "primary": "At 6 months: mortality or HF admission; proportion started/on target dose (process outcomes separately); harms.",
+      "additional_fields": "Contact intensity, monitoring, timing, actual allocated strategy, drug class, titration adherence, hypotension, hyperkalaemia, renal dysfunction.",
+      "specific_analysis": "Separate drug dose networks from care-delivery strategies; estimate ITT policy effect; no naive dose-response from achieved doses; bridge to chronic network only if design permits.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"uptitration\"[tiab] OR \"up-titration\"[tiab] OR \"titration\"[tiab] OR \"dose optimization\"[tiab] OR \"dose optimisation\"[tiab] OR \"high dose\"[tiab] OR \"low dose\"[tiab] OR \"guideline directed medical therapy\"[tiab] OR \"GDMT\"[tiab] OR \"rapid initiation\"[tiab] OR \"medication optimization\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"uptitration\"[tiab] OR \"up-titration\"[tiab] OR \"titration\"[tiab] OR \"dose optimization\"[tiab] OR \"dose optimisation\"[tiab] OR \"high dose\"[tiab] OR \"low dose\"[tiab] OR \"guideline directed medical therapy\"[tiab] OR \"GDMT\"[tiab] OR \"rapid initiation\"[tiab] OR \"medication optimization\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"uptitration\"[tiab] OR \"up-titration\"[tiab] OR \"titration\"[tiab] OR \"dose optimization\"[tiab] OR \"dose optimisation\"[tiab] OR \"high dose\"[tiab] OR \"low dose\"[tiab] OR \"guideline directed medical therapy\"[tiab] OR \"GDMT\"[tiab] OR \"rapid initiation\"[tiab] OR \"medication optimization\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"uptitration\" OR \"up-titration\" OR \"titration\" OR \"dose optimization\" OR \"dose optimisation\" OR \"high dose\" OR \"low dose\" OR \"guideline directed medical therapy\" OR \"GDMT\" OR \"rapid initiation\" OR \"medication optimization\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    },
+    {
+      "id": "HF-16",
+      "name": "Withdrawal and de-escalation",
+      "terms": [
+        "withdrawal",
+        "withdraw",
+        "discontinuation",
+        "deprescribing",
+        "de-escalation",
+        "tapering",
+        "heart failure with improved ejection fraction",
+        "HFimpEF",
+        "recovered cardiomyopathy"
+      ],
+      "candidate_trials": [
+        "TRED-HF",
+        "With-HF",
+        "WITHDRAW-AF",
+        "CATHEDRAL-HF",
+        "STOP-CRT",
+        "RADIANCE",
+        "PROVED",
+        "ReBIC-1 (diuretic withdrawal, distinct)"
+      ],
+      "prior_refs": [
+        "P30",
+        "P31",
+        "P17",
+        "P18"
+      ],
+      "eligibility": "Stable HF or HFimpEF randomized to stopping/reducing versus continuing; record recovery definition and underlying etiology; nonrandomized evidence only contextual.",
+      "primary": "Relapse at 6 months (definition-specific); HF admission; mortality; restart therapy.",
+      "additional_fields": "Baseline/recovered EF, recovery duration, rhythm intervention, withdrawal schedule, rescue criteria, biomarkers, adverse effects.",
+      "specific_analysis": "Separate all-class vs single-class withdrawal and HFimpEF vs active HF; no pooling crossover follow-up with randomized first period; separate network, no inference to initiating therapy.",
+      "pubmed_broad": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"withdrawal\"[tiab] OR \"withdraw\"[tiab] OR \"discontinuation\"[tiab] OR \"deprescribing\"[tiab] OR \"de-escalation\"[tiab] OR \"tapering\"[tiab] OR \"heart failure with improved ejection fraction\"[tiab] OR \"HFimpEF\"[tiab] OR \"recovered cardiomyopathy\"[tiab])",
+      "pubmed_prior_review": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"withdrawal\"[tiab] OR \"withdraw\"[tiab] OR \"discontinuation\"[tiab] OR \"deprescribing\"[tiab] OR \"de-escalation\"[tiab] OR \"tapering\"[tiab] OR \"heart failure with improved ejection fraction\"[tiab] OR \"HFimpEF\"[tiab] OR \"recovered cardiomyopathy\"[tiab]) AND (systematic[sb] OR \"Meta-Analysis\"[pt] OR \"systematic review\"[tiab] OR \"meta-analysis\"[tiab] OR \"network meta-analysis\"[tiab] OR \"pooled analysis\"[tiab])",
+      "pubmed_priority": "(\"Heart Failure\"[Mesh] OR \"heart failure\"[tiab] OR \"cardiac failure\"[tiab] OR \"cardiac insufficiency\"[tiab] OR \"congestive cardiac\"[tiab] OR HFrEF[tiab] OR HFpEF[tiab] OR HFmrEF[tiab] OR HFimpEF[tiab] OR \"left ventricular dysfunction\"[tiab] OR \"dilated cardiomyopathy\"[tiab]) AND (\"withdrawal\"[tiab] OR \"withdraw\"[tiab] OR \"discontinuation\"[tiab] OR \"deprescribing\"[tiab] OR \"de-escalation\"[tiab] OR \"tapering\"[tiab] OR \"heart failure with improved ejection fraction\"[tiab] OR \"HFimpEF\"[tiab] OR \"recovered cardiomyopathy\"[tiab]) AND (\"Randomized Controlled Trial\"[pt] OR \"Controlled Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[tiab])",
+      "ctgov_plan": {
+        "query.cond": "Heart Failure",
+        "query.term": "\"withdrawal\" OR \"withdraw\" OR \"discontinuation\" OR \"deprescribing\" OR \"de-escalation\" OR \"tapering\" OR \"heart failure with improved ejection fraction\" OR \"HFimpEF\" OR \"recovered cardiomyopathy\"",
+        "fields": "Full study record; omit fields filter in execution",
+        "status": "All; no result or recruitment restriction",
+        "note": "API v2 query template; validate syntax, paginate, compare registry term variants and known NCT identifiers. No design filter at discovery."
+      },
+      "status": "Draft; candidate list not adjudicated; queries not executed",
+      "inherited_v0_2_requirements": "Mandatory inherited v0.2 rule: historical multibase comparator coverage audit; census every relevant survival figure and reconstruct all technically suitable distinct KM curves; independently verify curve/arm/endpoint/risk sets and route exceptions. Record non-reconstructable figures. Apply compatible time-to-event methods only."
+    }
+  ],
+  "prior_sources": [
+    {
+      "id": "B01",
+      "title": "Van Essen et al., JACC 2025",
+      "url": "https://www.jacc.org/doi/full/10.1016/j.jacc.2025.08.054",
+      "access": "Methods and results",
+      "registration": "CRD420251054997; supplement/protocol reported, not independently retrieved",
+      "finding": "89 RCTs, 103,754 participants; EF ≤50%; 50% background-treatment coding; 70/90% sensitivities.",
+      "use": "Reproduce original network, cutoff Apr 2025, mortality and first HF admission/CV death; then stricter EF and background treatment models."
+    },
+    {
+      "id": "B02",
+      "title": "Tromp et al., JACC Heart Failure 2022",
+      "url": "https://www.jacc.org/doi/full/10.1016/j.jchf.2021.09.004",
+      "access": "Methods",
+      "registration": "Protocol in supplement; not separately extracted",
+      "finding": "Historical search 1987–Jan 2021; multiple drug classes.",
+      "use": "Recover all historical trial rows and search strategies; check pre-1987 evidence independently."
+    },
+    {
+      "id": "B03",
+      "title": "HFpEF pharmacotherapy NMA, Diabetes Obesity and Metabolism 2026",
+      "url": "https://doi.org/10.1111/dom.70503",
+      "access": "Methods/results excerpts",
+      "registration": "Retrieve registration and supplements",
+      "finding": "39 RCTs; 48,235 participants; EF ≥40%; obesity imbalance among incretin trials.",
+      "use": "Reproduce trial set and outcome-specific networks; separate EF 41–49 and ≥50; obesity as effect modifier."
+    },
+    {
+      "id": "B04",
+      "title": "HFmrEF/HFpEF component NMA, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43065287/",
+      "access": "Abstract",
+      "registration": "CRD420251107058 reported; record not retrieved",
+      "finding": "24 trials identified, 10 in primary component network, sparse interactions.",
+      "use": "Check estimability, contemporary restrictions, background thresholds and stricter EF."
+    },
+    {
+      "id": "B05",
+      "title": "NET-COST-HFrEF, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42462167/",
+      "access": "Abstract",
+      "registration": "Retrieve protocol and model inputs",
+      "finding": "47 RCTs; 75,978 participants; country-specific Markov modelling.",
+      "use": "Separate cost-effectiveness from clinical effects; reproduce only with sufficient inputs."
+    },
+    {
+      "id": "B06",
+      "title": "Patient-centered outcomes in HF pharmacotherapy, 2025",
+      "url": "https://www.jacc.org/doi/full/10.1016/j.jacadv.2025.102356",
+      "access": "Methods/results excerpts",
+      "registration": "Retrieve protocol and supplement",
+      "finding": "60 trials; KCCQ and six-minute walk; some classes had too few studies.",
+      "use": "Map functional outcomes; preserve scales, time and change-score variance."
+    },
+    {
+      "id": "B07",
+      "title": "Newer agents in HFmrEF/HFpEF NMA, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42955666/",
+      "access": "Abstract",
+      "registration": "Retrieve registration",
+      "finding": "20 RCTs, 35 publications; no head-to-head comparisons.",
+      "use": "Avoid claiming comparative superiority from sparse star networks."
+    },
+    {
+      "id": "P01",
+      "title": "Chatterjee et al., BMJ 2013",
+      "url": "https://www.bmj.com/content/346/bmj.f55",
+      "access": "Methods/results excerpts",
+      "registration": "Retrieve protocol if available",
+      "finding": "21 trials; 23,122 participants; six beta-blocker agents.",
+      "use": "Reconcile agent nodes, direct comparisons and mortality."
+    },
+    {
+      "id": "P02",
+      "title": "Beta-blockers IPD EF and rhythm analysis, 2018",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29040525/",
+      "access": "Abstract",
+      "registration": "CRD42014010012 reported",
+      "finding": "11 trials; rhythm-specific and EF-specific effects.",
+      "use": "Prioritise within-trial rhythm/EF interactions, do not equate aggregate regression to IPD."
+    },
+    {
+      "id": "P03",
+      "title": "Garg & Yusuf, ACE inhibitors, JAMA 1995",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7654275/",
+      "access": "Abstract",
+      "registration": "Historical protocol not retrieved",
+      "finding": "Symptomatic CHF; placebo RCTs ≥8 weeks; mortality ITT.",
+      "use": "Recover older small and unpublished trial leads; avoid arbitrary modern date restrictions."
+    },
+    {
+      "id": "P04",
+      "title": "Flather et al., ACE inhibitor IPD overview, 2000",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10821360/",
+      "access": "Abstract",
+      "registration": "Historical protocol not retrieved",
+      "finding": "5 trials, 12,763 participants; three post-MI trials; SOLVD prevention and treatment.",
+      "use": "Separate established HF, asymptomatic LV dysfunction and post-MI."
+    },
+    {
+      "id": "P05",
+      "title": "Heran et al., ARBs, Cochrane 2012",
+      "url": "https://www.cochrane.org/evidence/CD003040_are-angiotensin-receptor-blockers-arbs-effective-treatment-heart-failure",
+      "access": "Review summary",
+      "registration": "CD003040; retrieve full review/protocol",
+      "finding": "Separate ARB vs placebo, ACEI and add-on ACEI; discontinuation.",
+      "use": "Keep substitution and add-on contrasts distinct; preserve EF >40% cohort."
+    },
+    {
+      "id": "P06",
+      "title": "Sacubitril/valsartan vs ACEI/ARB, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39970741/",
+      "access": "Abstract",
+      "registration": "CRD42024497661 reported",
+      "finding": "14 trials; 25,167 participants; EF-stratified results.",
+      "use": "Separate active comparator and placebo; match eligibility and follow-up."
+    },
+    {
+      "id": "P07",
+      "title": "Sacubitril/valsartan efficacy and safety, 2021/22",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34967357/",
+      "access": "Abstract",
+      "registration": "Not retrieved",
+      "finding": "5 RCTs; structural outcomes and rehospitalisation.",
+      "use": "Review imaging scales and source values; reproduce only compatible endpoints."
+    },
+    {
+      "id": "P08",
+      "title": "Lu et al., PARADIGM/PARAGON pooled analysis, 2024",
+      "url": "https://doi.org/10.1001/jamacardio.2024.2566",
+      "access": "Abstract",
+      "registration": "Post hoc pooled report; not separate trial",
+      "finding": "13,194 participants; all-cause admission and cause-specific admission.",
+      "use": "Do not double count original trials; extract admission types."
+    },
+    {
+      "id": "P09",
+      "title": "Jhund et al., MRA IPD, Lancet 2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39232490/",
+      "access": "Abstract",
+      "registration": "CRD42024541487 reported",
+      "finding": "4 trials, 13,846 people; first and recurrent HFH; potassium/eGFR.",
+      "use": "Compare steroidal/nonsteroidal by phenotype, first vs total events."
+    },
+    {
+      "id": "P10",
+      "title": "MRA efficacy and safety, BMC 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12482028/",
+      "access": "Methods/results excerpts",
+      "registration": "Retrieve registration and supplements",
+      "finding": "6 RCTs, 20,699 participants; adds EPHESUS and J-EMPHASIS.",
+      "use": "Reconcile post-MI population and eligible Japanese trial; compare safety."
+    },
+    {
+      "id": "P11",
+      "title": "MRA systematic review, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434096/",
+      "access": "Trial-table excerpts",
+      "registration": "Retrieve registration",
+      "finding": "Includes Aldo-DHF and cardiorenal prevention trials.",
+      "use": "Separate diabetes/CKD prevention from HF treatment; check table phenotype labels."
+    },
+    {
+      "id": "P12",
+      "title": "Finerenone and HF progression, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41020003/",
+      "access": "Abstract",
+      "registration": "CRD42024612580 reported",
+      "finding": "6 RCTs, 21,295 people; mixed HF/diabetes/CKD populations.",
+      "use": "Avoid prevention/treatment pooling; retrieve safety denominators."
+    },
+    {
+      "id": "P13",
+      "title": "Vaduganathan et al., SGLT2i, Lancet 2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36041474/",
+      "access": "Abstract",
+      "registration": "CRD42022327527 reported",
+      "finding": "5 major trials, 21,947 patients; 14 subgroups.",
+      "use": "Benchmark hard outcomes; separate acute/worsening HF and dual SGLT1/2."
+    },
+    {
+      "id": "P14",
+      "title": "GLP-1 RA in HFrEF, JACC HF 2025",
+      "url": "https://www.jacc.org/doi/full/10.1016/j.jchf.2025.03.035",
+      "access": "Methods excerpts",
+      "registration": "CRD42024568749 reported",
+      "finding": "PubMed to 21 Dec 2024; includes HF subgroups from broader CVOTs.",
+      "use": "Use HF subgroup evidence only when estimand valid; distinct obesity-HFpEF, HFrEF and prevention."
+    },
+    {
+      "id": "P15",
+      "title": "GLP-1 RA in HF, 2025 review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12562493/",
+      "access": "Trial-table excerpts",
+      "registration": "Not verified as registered systematic review",
+      "finding": "STEP-HFpEF, STEP-HFpEF DM, SUMMIT, FIGHT, LIVE.",
+      "use": "Candidate discovery; not a definitive inclusion list."
+    },
+    {
+      "id": "P16",
+      "title": "Benstoem et al., ivabradine, Cochrane 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8094176/",
+      "access": "Full review methods and published protocol-deviation section",
+      "registration": "CD013004; original standalone protocol not accessible",
+      "finding": "19 RCTs (76 reports), 19,628 participants; few poolable outcomes. Authors separated EF phenotypes after selection; planned subgroups and best/worst-case sensitivities were infeasible.",
+      "use": "Separate EF, <6 vs ≥6 months, HR thresholds, sinus rhythm and CAD without HF; record infeasible original analyses explicitly. Use its full-text exclusion and characteristics tables for harvest."
+    },
+    {
+      "id": "P17",
+      "title": "Damman et al., digitalis, JAMA 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42106991/",
+      "access": "Abstract and bibliographic supplement listing",
+      "registration": "Retrieve full supplement/protocol",
+      "finding": "DIG, DIGIT-HF, DECISION; 9,013 participants; >1,000 restriction, English.",
+      "use": "Reproduce large-trial pool; include smaller trials in broader review; separate agents."
+    },
+    {
+      "id": "P18",
+      "title": "Cardiac glycosides HFrEF, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41908038/",
+      "access": "Abstract",
+      "registration": "CRD420251142262 reported",
+      "finding": "6 trials, 8,488 participants; indirect digitoxin vs digoxin.",
+      "use": "Review all older trials and heterogeneity; include new DECISION separately."
+    },
+    {
+      "id": "P19",
+      "title": "Vericiguat across EF, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41843131/",
+      "access": "Abstract",
+      "registration": "Retrieve registration",
+      "finding": "5 RCTs, 12,877 patients; HR/RR; hypotension.",
+      "use": "Separate stable and recent worsening HFrEF; HFpEF outcomes sparse."
+    },
+    {
+      "id": "P20",
+      "title": "Vericiguat TSA/meta-regression, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42433820/",
+      "access": "Abstract",
+      "registration": "Retrieve registration",
+      "finding": "8 RCTs, 17,381; alternative eligibility and TSA.",
+      "use": "Resolve trial-count discrepancy, avoid duplicate reports, reproduce TSA assumptions."
+    },
+    {
+      "id": "P21",
+      "title": "Vericiguat haemodynamic safety, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43121963/",
+      "access": "Abstract",
+      "registration": "Retrieve registration",
+      "finding": "6 trials, 12,903; symptomatic hypotension; updated Aug 2026.",
+      "use": "Capture adverse-event definitions and clinically meaningful harm thresholds."
+    },
+    {
+      "id": "P22",
+      "title": "Cardiac myosin activators, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41145106/",
+      "access": "Abstract",
+      "registration": "Retrieve registration",
+      "finding": "Omecamtiv and danicamtiv; clinical outcomes.",
+      "use": "Separate drug-specific and short physiological trials; no forced class effect."
+    },
+    {
+      "id": "P23",
+      "title": "Omecamtiv review, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10985333/",
+      "access": "Trial-table excerpts",
+      "registration": "Narrative review; not an independent systematic benchmark",
+      "finding": "COSMIC-HF, GALACTIC-HF, METEORIC-HF.",
+      "use": "Harvest trial identities and endpoints; assess exercise and troponin."
+    },
+    {
+      "id": "P24",
+      "title": "Farag et al., hydralazine and nitrates, 2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26073215/",
+      "access": "Abstract",
+      "registration": "Retrieve protocol if available",
+      "finding": "7 combination trials, 2,626; separate monotherapy comparisons.",
+      "use": "Distinguish H-ISDN from either alone and ACEI comparisons."
+    },
+    {
+      "id": "P25",
+      "title": "IV iron, Nature Medicine 2025",
+      "url": "https://www.nature.com/articles/s41591-025-03671-1",
+      "access": "Methods/results excerpts",
+      "registration": "Supplementary search and analyses reported; not fully extracted",
+      "finding": "6 RCTs, 7,175; IPD for 5; harmonised recurrent events at 12 months and full follow-up.",
+      "use": "Replicate Bayesian and KH comparisons; stratify TSAT/ferritin, formulation and period."
+    },
+    {
+      "id": "P26",
+      "title": "Higher versus lower doses of ACEI/ARB/BB, 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6394936/",
+      "access": "Methods/results excerpts",
+      "registration": "Retrieve registration",
+      "finding": "14 RCTs; class-specific benefits and adverse effects.",
+      "use": "Separate randomized dose strategies from achieved dose."
+    },
+    {
+      "id": "P27",
+      "title": "High vs low ACEI dose, 2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32820054/",
+      "access": "Abstract",
+      "registration": "Retrieve registration",
+      "finding": "8 RCTs, 5,829; RoB2, GRADE, TSA.",
+      "use": "Reproduce dose-specific effects; capture functional capacity and hypotension."
+    },
+    {
+      "id": "P28",
+      "title": "Pharmacist/nurse-led optimisation, 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10524094/",
+      "access": "Methods/results excerpts",
+      "registration": "CRD42022334661 reported",
+      "finding": "16 RCTs pooled, 5,268; initiation/titration, clinical outcomes.",
+      "use": "Separate care-delivery strategy from drug efficacy; cointerventions recorded."
+    },
+    {
+      "id": "P29",
+      "title": "Intensive nurse-led optimisation, 2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38227630/",
+      "access": "Abstract excerpt",
+      "registration": "Retrieve registration and full text",
+      "finding": "Randomised care optimisation trials.",
+      "use": "Harvest newer related strategy trials."
+    },
+    {
+      "id": "P30",
+      "title": "GDMT withdrawal in HFimpEF, JACC HF 2026",
+      "url": "https://www.jacc.org/doi/10.1016/j.jchf.2026.103172",
+      "access": "Results excerpts",
+      "registration": "Retrieve protocol and supplement",
+      "finding": "8 studies, 548 participants; mixed RCT/observational.",
+      "use": "RCT-only synthesis; TRED-HF, With-HF, WITHDRAW-AF, CATHEDRAL-HF, STOP-CRT; intervention differences."
+    },
+    {
+      "id": "P31",
+      "title": "GDMT withdrawal HFimpEF, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42489433/",
+      "access": "Abstract",
+      "registration": "Retrieve registration",
+      "finding": "5 studies; mixes observational and randomized designs.",
+      "use": "Use trial leads only; no mixing nonrandomized estimates."
+    },
+    {
+      "id": "P32",
+      "title": "Differential cardiovascular benefits across HF phenotypes, 2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920234/",
+      "access": "Results excerpts",
+      "registration": "Retrieve registration",
+      "finding": "SGLT2i, ARNI, myosin activators, vericiguat; 4 myosin trials.",
+      "use": "Cross-class check, but separate drug-specific evidence and outcome definitions."
+    },
+    {
+      "id": "M01",
+      "title": "PRISMA-P 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4320440/",
+      "access": "Checklist",
+      "registration": "Not applicable",
+      "finding": "Prespecify outcomes and analyses; date amendments.",
+      "use": "Protocol audit."
+    },
+    {
+      "id": "M02",
+      "title": "Cochrane Handbook chapter 11",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-11",
+      "access": "Guidance",
+      "registration": "Not applicable",
+      "finding": "Transitivity, joint randomisability and coherence.",
+      "use": "Network feasibility gates."
+    },
+    {
+      "id": "M03",
+      "title": "Flexible M-spline survival NMA, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42576163/",
+      "access": "Abstract",
+      "registration": "Not applicable",
+      "finding": "Non-PH models in multinma; shrinkage.",
+      "use": "Use where survival data permit; assess convergence and fit."
+    },
+    {
+      "id": "M04",
+      "title": "2026 ESC heart failure guideline",
+      "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
+      "access": "Guideline excerpts",
+      "registration": "Not applicable",
+      "finding": "Foundational and additional pharmacotherapy.",
+      "use": "Clinical scope, not exclusion by recommendation."
+    },
+    {
+      "id": "M05",
+      "title": "2022 AHA/ACC/HFSA guideline",
+      "url": "https://www.jacc.org/guidelines/doi/10.1016/j.jacc.2021.12.012",
+      "access": "Guideline excerpts",
+      "registration": "Not applicable",
+      "finding": "Dose optimisation and guideline context.",
+      "use": "Compare applicability and target doses."
+    }
+  ],
+  "revision_history": [
+    {
+      "version": "0.1-draft",
+      "status": "Archived draft; not registered"
+    },
+    {
+      "version": "0.2-draft",
+      "date": "2026-12-11",
+      "changes": [
+        "Historical Embase/CENTRAL marginal yield validation hypothesis",
+        "Universal KM figure census and reconstruction library",
+        "Two-reviewer overlay and exception workflow",
+        "Prospective active-time measurement; workload model separate from protocol"
+      ]
+    }
+  ]
+}

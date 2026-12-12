@@ -1,0 +1,5 @@
+work/
+local/
+PROGRESS.md
+__pycache__/
+*.xml
