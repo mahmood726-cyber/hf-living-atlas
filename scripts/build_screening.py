@@ -79,23 +79,24 @@ def ordered(records, known):
 RULES = [
     {"n": 1, "title": "Heart failure", "ask": "Are the people in it patients with heart failure?",
      "reason": "no heart failure", "button": "No heart failure",
-     "hint": "Kidney, surgery or valve patients who may include heart failure: Unsure.",
+     "hint": "Another illness (kidney, surgery, lung pressure, heart attack) where heart failure patients can join: Unsure.",
      "yes": r"heart failure|cardiac failure|HFrEF|HFpEF|HFmrEF|HFimpEF|\bCHF\b|cardiomyopathy|ventricular (?:systolic )?dysfunction|cardiac insufficiency",
      "warn": r"(?<!with and )(?<!with or )(?:without|no) (?:a history of )?heart failure"},
     {"n": 2, "title": "Iron into a vein", "ask": "Is iron given intravenously (drip or injection)?",
      "reason": "no intravenous iron", "button": "No intravenous iron",
-     "hint": "Intravenous iron compared with oral iron, or with another intravenous iron, still counts.",
+     "hint": "Against oral or another IV iron counts. Exclude if both groups get IV iron alike, or it comes only with another drug (e.g. EPO).",
      "yes": r"ferric carboxymaltose|ferric derisomaltose|iron isomaltoside|iron sucrose|iron dextran|ferumoxytol|ferric gluconate|"
             r"ferinject|injectafer|venofer|monofer|\bi\.?v\.? (?:iron|ferric)|intravenous(?:ly)? iron\b|"
             r"(?<=\b(?:iron|ferric)\b[^.]{0,60})intravenous(?:ly)?|intravenous(?:ly)?(?=[^.]{0,60}\b(?:iron|ferric|ferumoxytol))",
      "warn": r"oral(?:ly)? (?:iron|ferrous|ferric)|oral iron|ferrous (?:sulph?ate|fumarate|gluconate)|sucrosomial|ferric maltol|iron overload|thalass\w+|chelat\w+"},
     {"n": 3, "title": "Randomised trial", "ask": "Were people put into groups at random?",
      "reason": "not a randomised trial", "button": "Not randomised",
-     "hint": "Design, follow-up or subgroup paper of a random trial: yes.",
+     "hint": "Design or follow-up paper of a random trial: yes. “A trial is needed” is not a trial.",
      "yes": r"randomi[sz]\w*|placebo(?:[- ]controlled)?|double[- ]blind\w*|open[- ]label",
      "warn": r"retrospective\w*|observational|case reports?|case series|cohort study|cross-sectional|single[- ]arm|non-randomi[sz]ed"},
     {"n": 4, "title": "Review or opinion", "ask": "Is this a review, meta-analysis, editorial or guideline? If yes, exclude.",
      "reason": "review or opinion", "button": "It is a review or opinion",
+     "hint": "Overview or advice with no patients of its own: yes. Meeting round-up of trial results: Unsure.",
      "yes": None, "warn": r"systematic review|meta-analys[ie]s|narrative review|\breview\b|editorial|guidelines?(?![- ](?:recommended|directed|based))|consensus statement"},
     {"n": 5, "title": "Animals or laboratory", "ask": "Is it only in animals or cells? If yes, exclude.",
      "reason": "animal or laboratory", "button": "Animals or cells only",
@@ -136,12 +137,13 @@ article{background:#fff;border:1px solid #bbb;border-radius:8px;padding:12px 20p
 article h1{font-size:19px;line-height:1.5;margin:0 0 4px}article h2{font-size:12px;text-transform:uppercase;color:#555;margin:12px 0 0}
 article p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.meta{font-size:12.5px;color:#555}
 mark{color:#000;padding:0 1px;border-radius:2px}mark.yes{background:#fff06a;box-shadow:0 2px 0 #d99a00}
-mark.warn{background:#ffd0cc;box-shadow:0 2px 0 #c62828}
-mark sup{font:700 9px Arial;background:#111;color:#fff;border-radius:6px;padding:0 3px;margin-left:1px}
+mark.warn{background:#ffd0cc;text-decoration:underline wavy #c62828;text-underline-offset:3px}
+mark sup{font:700 10px Arial;background:#111;color:#fff;border-radius:6px;padding:0 3px;margin-left:1px}
 aside{position:sticky;top:52px;max-height:calc(100vh - 56px);overflow:auto}
 .rule{background:#fff;border:2px solid #999;border-radius:8px;padding:4px 9px;margin-bottom:5px}
 .rule.has-yes{border-color:#d99a00}.rule.has-warn{border-color:#c62828}.rule.has-both{border-color:#e65100;background:#fff3e0}
-.rule .hint{font-size:11.5px;color:#444;line-height:1.3}
+.rule .hint{font-size:12px;color:#333;line-height:1.25}
+#warn{background:#ffe0b2;border-bottom:2px solid #e65100;padding:6px 14px;font-weight:700}
 #more{position:relative}#more summary{cursor:pointer}#more>div{position:absolute;right:0;top:24px;background:#17324d;border:1px solid #fff;border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px;width:330px}
 #last{font-size:12.5px;min-height:22px}#last button{cursor:pointer}article details summary{cursor:pointer;font-size:13px;color:#1565c0;margin-top:8px}
 .rule b.num{display:inline-block;background:#111;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;margin-right:6px;font-size:13px}
@@ -155,19 +157,20 @@ button.on{outline:4px solid #111}#state{font-weight:700;margin:2px 0}
 #feedback{background:#e3f0ff;border:2px solid #1565c0;border-radius:8px;padding:8px 10px;margin-bottom:6px}
 #lines{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2}
 #note{width:100%;font:inherit;padding:5px}
-@media(max-width:900px){#wrap{grid-template-columns:1fr;gap:10px}aside{position:static;max-height:none}#lines{display:none}}"""
+@media(max-width:900px){#more>div{position:fixed;left:8px;right:auto;top:60px}#wrap{grid-template-columns:1fr;gap:10px}aside{position:static;max-height:none}#lines{display:none}}"""
 
 PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HF-14 screening: __NAME__</title><style>__CSS__</style></head><body>
 <header><b>IV iron · __NAME__</b>
-<label>Your name <input type="text" id="who" size="12"></label>
+<label>Your name <input type="text" id="who" size="12" autocomplete="off"></label>
 <span id="count"></span><button id="prev">&larr; Back</button><button id="next">Next &rarr;</button>
 <button id="export">Save my answers</button>
 <details id="more"><summary>More</summary><div><button id="todo">Next unanswered</button>
-<select id="role"><option value="first">I am the reader</option><option value="second">I am checking disagreements</option></select>
+<select id="role" autocomplete="off"><option value="first">I am the reader</option><option value="second">I am checking disagreements</option></select>
 <label id="loadfirst" hidden>Disagreements file <input type="file" id="first" accept=".csv"></label>
 <label>Resume from a saved file <input type="file" id="resume" accept=".csv"></label></div></details>
 <a href="START-HERE.html" target="_blank">Help</a></header>
+<div id="warn" hidden></div>
 <div id="steps"><b>What to do:</b> follow each line from a marked word to its rule. <b>Clearly breaks a rule?</b> Press that rule's red button.
 <b>Meets rules 1, 2 and 3?</b> Press Include. <b>Not sure, or not said?</b> Press Unsure.</div>
 <div id="wrap"><article id="rec"></article>
@@ -193,9 +196,18 @@ function marked(parent,s,where,isRandom){let last=0;for(const m of s.matchAll(MA
     parent.append(s.slice(last,m.index));const k=el("mark",m[0],p.kind);k.dataset.rule=p.n;k.dataset.kind=p.kind;k.append(el("sup",p.n));
     parent.append(k);last=m.index+m[0].length}
   parent.append(s.slice(last))}
-const key=()=>["hf14",BATCH,$("role").value,$("who").value.trim().toLowerCase()].join(":");
-function store(){if(!PRACTICE)localStorage.setItem(key(),JSON.stringify(ans))}
-function load(){ans=PRACTICE?ans:JSON.parse(localStorage.getItem(key())||"{}");i=Math.max(0,list.findIndex(r=>!ans[r.id]));show()}
+const key=()=>["hf14v2",BATCH,$("role").value,$("who").value.trim().toLowerCase()].join(":");
+let drafts={};
+function warn(msg){$("warn").textContent=msg;$("warn").hidden=!msg}
+function read(){try{return JSON.parse(localStorage.getItem(key())||"{}")}
+  catch(e){warn("This browser cannot keep answers. Use another browser, or press Save my answers before closing.");return {}}}
+// Only the record just answered is written, so a second open tab cannot wipe other answers.
+function store(id){if(PRACTICE)return;
+  try{const all=JSON.parse(localStorage.getItem(key())||"{}");if(ans[id])all[id]=ans[id];else delete all[id];
+    localStorage.setItem(key(),JSON.stringify(all));for(const k in all)if(!(k in ans))ans[k]=all[k]}
+  catch(e){warn("NOT SAVED in this browser. Press Save my answers now.")}}
+function load(){last=null;drafts={};ans=PRACTICE?ans:read();i=Math.max(0,list.findIndex(r=>!ans[r.id]));show()}
+addEventListener("storage",e=>{if(!PRACTICE&&e.key===key()){ans=Object.assign({},ans,read());show()}});
 function show(){
   const box=$("rec");box.textContent="";$("rules").textContent="";$("feedback").hidden=true;
   if(!list.length){$("count").textContent="No records to read";draw();return}
@@ -217,10 +229,12 @@ function show(){
     const t=el("div");t.append(el("b",rule.n,"num"),el("strong",rule.title));c.append(t,el("div",rule.ask,"ask"));
     if(rule.hint)c.append(el("div",rule.hint,"hint"));
     if(both)c.append(el("div","Both vein and oral iron words here: what did the patients GET?","found"));
+    else if(rule.n===1&&!yes&&r.sections.some(([h,t])=>h==="Who can take part"&&/heart failure|cardiac failure|HFpEF|HFrEF/i.test(t)))
+      c.append(el("div","“Who can take part” mentions heart failure: open it before deciding.","found"));
     else if(rule.n<4&&!yes&&!warn)c.append(el("div","No word marked. Read the text; do not exclude for that alone.","found"));
     const b=el("button",`${rule.button} – exclude (${rule.n})`);b.dataset.d="exclude";b.dataset.r=rule.reason;b.onclick=e=>{if(e.detail<2)decide("exclude",rule.reason)};
     c.append(b);$("rules").append(c)}
-  $("link").href=r.url;$("link").hidden=PRACTICE;$("note").value=a?a.note:"";
+  $("link").href=r.url;$("link").hidden=PRACTICE;$("note").value=a?a.note:drafts[r.id]||"";document.querySelector("aside").scrollTop=0;
   $("count").textContent=`Record ${i+1} of ${list.length} · ${Object.keys(ans).length} answered`;
   $("state").textContent=a?`Your answer: ${a.decision}${a.reason?" – "+a.reason:""}`:"Not answered yet";
   document.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("on",!!a&&a.decision===b.dataset.d&&(b.dataset.r||"")===a.reason));
@@ -233,7 +247,7 @@ function show(){
   document.querySelector("aside").style.top=document.querySelector("header").offsetHeight+4+"px";
   shown=Date.now();window.scrollTo(0,0);draw();
 }
-function undo(){if(!last)return;if(last.prev)ans[last.id]=last.prev;else delete ans[last.id];store();i=last.i;last=null;show()}
+function undo(){if(!last)return;if(last.prev)ans[last.id]=last.prev;else delete ans[last.id];store(last.id);i=last.i;last=null;show()}
 // One line per rule and colour, from the first marked word on screen to the rule box.
 function draw(){
   const svg=$("lines");svg.textContent="";const art=$("rec").getBoundingClientRect(),panel=document.querySelector("aside").getBoundingClientRect();
@@ -264,7 +278,7 @@ function decide(d,reason){
   last={id:r.id,prev:old,i:i,text:d+(reason?" – "+reason:"")};
   ans[r.id]={decision:d,reason:reason||"",note:$("note").value,time:new Date().toISOString(),
     seconds:(old?old.seconds:0)+Math.min(600,Math.round((Date.now()-shown)/1000))};
-  store();if(!PRACTICE&&i<list.length-1)i++;show();
+  store(r.id);if(!PRACTICE&&i<list.length-1)i++;show();
 }
 function cell(v){v=String(v??"");if(/^[=+@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
 function parseCSV(t){const rows=[];let row=[],f="",q=false;
@@ -274,25 +288,37 @@ function parseCSV(t){const rows=[];let row=[],f="",q=false;
   if(f||row.length){row.push(f);rows.push(row)}
   const head=rows.shift()||[];return rows.map(r=>Object.fromEntries(head.map((h,k)=>[h,r[k]])))}
 function exportCSV(){
+  ans=Object.assign({},ans,PRACTICE?{}:read());
+  if(!list.some(r=>ans[r.id])){alert("Nothing to save. Check that your name is typed exactly as before.");return}
   const h=["batch","record_id","source","decision","reason","note","reviewer","role","time_utc","seconds"];
   const rows=list.filter(r=>ans[r.id]).map(r=>{const a=ans[r.id];return [BATCH,r.id,r.source,a.decision,a.reason,a.note,$("who").value.trim(),$("role").value,a.time,a.seconds]});
   const blob=new Blob([[h,...rows].map(r=>r.map(cell).join(",")).join("\n")+"\n"],{type:"text/csv"});
   const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;
   a.download=`HF14_${BATCH}_${$("role").value}_${$("who").value.trim().replace(/\W+/g,"-")}.csv`;
   document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);
+  warn(`Saved ${a.download}: ${rows.length} of ${list.length} records${rows.length<list.length?" (not finished yet)":""}. Send this file to the study coordinator.`);
 }
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b)b.blur()},true);
 document.querySelectorAll(".big button").forEach(b=>b.onclick=e=>{if(e.detail<2)decide(b.dataset.d)});
 $("prev").onclick=()=>{if(i>0){i--;show()}};$("next").onclick=()=>{if(i<list.length-1){i++;show()}};
 $("todo").onclick=()=>{const n=list.findIndex(r=>!ans[r.id]);if(n<0)alert("All records here are answered. Press Save my answers.");else{i=n;show()}};
-$("export").onclick=exportCSV;$("who").onchange=()=>{last=null;load();$("who").blur()};
+$("export").onclick=exportCSV;$("who").onchange=()=>{warn("");try{localStorage.setItem("hf14v2:name",$("who").value.trim())}catch(e){}load();$("who").blur()};
+$("note").oninput=()=>{const r=list[i];if(!r)return;drafts[r.id]=$("note").value;if(ans[r.id]){ans[r.id].note=$("note").value;store(r.id)}};
+$("note").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="Escape")e.target.blur()});
 $("who").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
-$("role").onchange=()=>{last=null;$("role").blur();$("loadfirst").hidden=$("role").value!=="second";list=$("role").value==="second"?[]:ALL;i=0;load()};
+$("role").onchange=()=>{$("role").blur();warn("");$("loadfirst").hidden=$("role").value!=="second";list=$("role").value==="second"?[]:ALL;i=0;load()};
 $("first").onchange=async e=>{const rows=parseCSV(await e.target.files[0].text());
   const keep=new Set(rows.filter(r=>r.batch===BATCH).map(r=>r.record_id));list=ALL.filter(r=>keep.has(r.id));i=0;load()};
-$("resume").onchange=async e=>{const rows=parseCSV(await e.target.files[0].text()).filter(r=>r.batch===BATCH);
+$("resume").onchange=async e=>{const file=e.target.files[0];if(!file)return;
+  const rows=parseCSV((await file.text()).replace(/^\uFEFF/,"")).filter(r=>r.batch===BATCH);e.target.value="";
   if(!rows.length){alert("That file has no answers for this page.");return}
-  $("who").value=rows[0].reviewer;for(const r of rows)ans[r.record_id]={decision:r.decision,reason:r.reason,note:r.note,time:r.time_utc,seconds:+r.seconds||0};
-  store();i=Math.max(0,list.findIndex(r=>!ans[r.id]));show()};
+  const name=rows[0].reviewer.trim(),mine=$("who").value.trim();
+  if(rows.some(r=>r.reviewer.trim().toLowerCase()!==name.toLowerCase()||r.role!==$("role").value||!["include","unsure","exclude"].includes(r.decision))
+     ||(mine&&mine.toLowerCase()!==name.toLowerCase())){alert("Not loaded: this file belongs to another name or role, or was changed.");return}
+  $("who").value=name;ans=Object.assign(read(),ans);
+  for(const r of rows)if(!ans[r.record_id]||r.time_utc>ans[r.record_id].time){
+    ans[r.record_id]={decision:r.decision,reason:r.reason,note:r.note,time:r.time_utc,seconds:+r.seconds||0};store(r.record_id)}
+  i=Math.max(0,list.findIndex(r=>!ans[r.id]));show()};
 document.addEventListener("keydown",e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
   const k=e.key.toLowerCase(),rule=RULES.find(r=>String(r.n)===k);
   if(k==="i")decide("include");else if(k==="u")decide("unsure");else if(rule)decide("exclude",rule.reason);else if(k==="z")undo();
@@ -302,6 +328,7 @@ else $("steps").hidden=true;
 document.addEventListener("toggle",draw,true);
 addEventListener("scroll",draw,{passive:true});addEventListener("resize",draw);
 document.querySelector("aside").addEventListener("scroll",draw,{passive:true});
+if(!PRACTICE){try{$("who").value=localStorage.getItem("hf14v2:name")||""}catch(e){}}
 load();
 </script></body></html>"""
 
@@ -365,7 +392,9 @@ A record with no marks is not automatically wrong.</li>
 A record with no summary is <b>Unsure</b> unless its title clearly breaks a rule.</p>
 <p><a class="go" href="practice.html">Step A: do the {len(PRACTICE)} practice records</a></p>
 <h2>Step B: screen the real records</h2><ol>{links}</ol>
-<p>Type your name first. When you stop, press <b>Save my answers</b> and send the file to the lead. Answers are kept in this browser only.</p>
+<p>Type your name first, spelled the same way on both pages. Answers are kept in this browser only. When you stop, press
+<b>Save my answers</b> and send the file to the study coordinator. When finished you will have sent one file for each page.
+Check the name in the box is yours if you share a computer.</p>
 <h2>Tricky cases</h2>
 <table><tr><th>You see</th><th>Answer</th></tr>
 <tr><td>Design paper, baseline paper, subgroup or follow-up of a suitable trial</td><td>Include</td></tr>
@@ -373,6 +402,11 @@ A record with no summary is <b>Unsure</b> unless its title clearly breaks a rule
 <tr><td>Correction (erratum) to a suitable trial report</td><td>Include</td></tr>
 <tr><td>Letter, meeting report or pooled patient data that may give trial results</td><td>Unsure</td></tr>
 <tr><td>Intravenous iron compared with oral iron</td><td>Include</td></tr>
+<tr><td>Both groups get intravenous iron alike, or it is only measured or used as rescue</td><td>Exclude, rule 2</td></tr>
+<tr><td>Iron given only together with EPO or another drug the other group does not get</td><td>Exclude, rule 2</td></tr>
+<tr><td>Cost or budget model with no new patients</td><td>Exclude, rule 3</td></tr>
+<tr><td>Cost study using a trial's own patients</td><td>Unsure</td></tr>
+<tr><td>Children only</td><td>Unsure, and write "children" in the note</td></tr>
 <tr><td>Iron for anaemia in heart failure, "iron deficiency" not mentioned</td><td>Unsure</td></tr>
 <tr><td>A wider trial (kidney disease, surgery) that may include people with heart failure</td><td>Unsure</td></tr>
 <tr><td>Iron given, but how is not stated</td><td>Unsure</td></tr>
@@ -380,8 +414,9 @@ A record with no summary is <b>Unsure</b> unless its title clearly breaks a rule
 <tr><td>Two doses or two kinds of intravenous iron compared with each other</td><td>Include (listed, but not pooled)</td></tr>
 <tr><td>Removing excess iron (thalassaemia)</td><td>Exclude, rule 2</td></tr></table>
 <h2>Who reads what</h2><p><b>Two people each read every record</b> without seeing each other's answers. Where one excludes and the other does not,
-they settle it together or ask a third person, who chooses "I am checking disagreements" and loads the disagreements file.</p>
-<p>Keep this folder private: it contains abstracts that may be copyrighted. No AI judgement is shown anywhere on these pages.</p>
+they settle it together or ask a third person. Whoever settles opens each page, chooses "I am checking disagreements" under
+<b>More</b>, loads <code>disagreements.csv</code> and answers only those records. Do not change your own first answers.</p>
+<p>Keep this folder private: it contains abstracts that may be copyrighted.</p>
 </body></html>""", encoding="utf-8")
 
 
