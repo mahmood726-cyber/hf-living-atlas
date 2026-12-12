@@ -122,8 +122,7 @@ def make_template():
              '    const open = b.fields.filter(f => f.choices.length === 3 && !cell(cellId(b.id, b.kind === "facts" ? "-" : 0, f.id)).value).length;\n'
              '    if (open) problems.push(b.title.split(":")[0] + ": " + open + " judgement(s) still empty");\n'
              '  });')
-    s = swap(s, 'el("img", {src: p.src, alt: p.doc + " page " + p.page, loading: "lazy"})',
-             'el("img", {src: p.src, alt: p.doc + " page " + p.page, loading: "lazy", on: {error: () => warn("The paper pictures were not found. Put this file in the folder that has START-HERE.html from part " + D.part + " of the extraction emails.")}})')
+    s = swap(s, "buildPages();\n</script>", Path(__file__).with_name("riskofbias_pictures.js").read_text(encoding="utf-8") + "</script>")
     # a domain counts as answered only once its judgements are filled in
     s = swap(s, "function blockDone(b) {\n",
              "function blockDone(b) {\n"
@@ -152,15 +151,13 @@ def main():
     made = []
     for trial, slug, *_ in built:
         data = pack_data(pack / f"{slug}.html")
-        data.update(version="rob1", blocks=BLOCKS, part=part_of[slug])
+        data.update(version="rob1", blocks=BLOCKS, part=part_of[slug], parts=max(part_of.values()))
         data["hints"] = {b["id"]: [n for n, p in enumerate(data["pages"])
                                    if any(w in " ".join(x[4] for x in p["words"]).lower() for w in b["words"])][:10] for b in BLOCKS}
         blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
         page = template.replace("/*DATA*/null", blob).replace("<title>Extraction</title>", "<title>Risk of bias</title>")
         page = page.replace('document.title = "Extract: " + D.trial;', 'document.title = "Risk of bias: " + D.trial;')
-        folder = out / f"for-part-{part_of[slug]}"
-        folder.mkdir(exist_ok=True)
-        (folder / f"{slug}-bias.html").write_text(page, encoding="utf-8")
+        (out / f"{slug}-bias.html").write_text(page, encoding="utf-8")
         made.append((part_of[slug], trial, slug))
     start_page(pack, out, sorted(made))
     target = out.parent / f"{out.name}.zip"
@@ -174,7 +171,7 @@ def start_page(pack, out, made):
     """One page of instructions with a labelled screenshot."""
     number, _, slug = next(m for m in made if m[1] == "CONFIRM-HF")
     example = pack / f"{slug}-bias-example.html"  # beside the pictures, only for the screenshot
-    example.write_text((out / f"for-part-{number}" / f"{slug}-bias.html").read_text(encoding="utf-8"), encoding="utf-8")
+    example.write_text((out / f"{slug}-bias.html").read_text(encoding="utf-8"), encoding="utf-8")
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
@@ -217,13 +214,13 @@ def start_page(pack, out, made):
                    f'<text x="{bx:.0f}" y="{by + 6:.0f}" text-anchor="middle" font-size="18" font-weight="700">{letter}</text>')
     svg.append("</svg>")
     key = "".join(f"<tr><td><b>{x}</b></td><td>{html.escape(t)}</td></tr>" for x, t, _, _ in labels)
-    rows = "".join(f"<tr><td>{html.escape(t)}</td><td>part {p}</td><td>{html.escape(s)}-bias.html</td></tr>" for p, t, s in made)
+    rows = "".join(f'<tr><td><a href="{html.escape(s)}-bias.html">{html.escape(t)}</a></td><td>pictures are in part {p}</td></tr>' for p, t, s in made)
     (out / "START-RISK-OF-BIAS.html").write_text(f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Risk of bias: start here</title>
 <style>body{{font:16px/1.5 Segoe UI,system-ui,sans-serif;max-width:1400px;margin:0 auto;padding:16px}}table{{border-collapse:collapse;margin:10px 0}}td{{border:1px solid #bbb;padding:4px 12px}}.k{{background:#fff6bf;border-left:5px solid #f2b600;padding:8px 14px;max-width:900px}}</style></head><body>
 <h1>Intravenous iron in heart failure: risk of bias (RoB 2)</h1>
 <div class="k">
-<p><b>First, put the files in place.</b> For each folder here called <b>for-part-1</b>, <b>for-part-2</b> and so on, copy its files into the unzipped folder of that extraction part, next to its START-HERE.html. They use the same pictures of the paper.</p>
+<p><b>Open a trial from the table at the bottom.</b> Nothing has to be moved or copied. If the paper does not appear, press the button on the page and choose the zip for that part from the extraction emails.</p>
 <p><b>Work on your own.</b> Two people judge every trial separately. Do not compare until both have saved.</p>
 <p>Domains 1 and 2 are answered once per trial. Domains 3, 4, 5 and overall are answered for each outcome group the trial reports.</p>
 <p>Before you start, read the RoB 2 guidance at <b>https://www.riskofbias.info</b>: it explains each question and suggests how answers lead to a judgement. This page does not work the judgement out for you.</p>
@@ -232,7 +229,7 @@ def start_page(pack, out, made):
 </div>
 {"".join(svg)}
 <table>{key}</table>
-<h2>Which part each trial is in</h2><table>{rows}</table>
+<h2>Trials</h2><table>{rows}</table>
 <p>Questions: RoB 2 cribsheet, 22 August 2019, Higgins, Savovi&#263;, Page and Sterne, licence CC BY-NC-ND 4.0.</p>
 </body></html>""", encoding="utf-8")
 
