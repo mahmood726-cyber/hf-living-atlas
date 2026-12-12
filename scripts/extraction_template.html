@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extraction</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.4 "Segoe UI",system-ui,sans-serif;color:#1c1c1c;background:#eef0ee;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  header{display:flex;gap:12px;align-items:center;padding:6px 12px;background:#fff;border-bottom:2px solid #222;flex-wrap:wrap}
+  header b{font-size:16px}
+  header .sp{flex:1}
+  button{font:inherit;padding:4px 10px;border:1px solid #888;border-radius:5px;background:#fff;cursor:pointer}
+  button.go{background:#13733b;border-color:#13733b;color:#fff;font-weight:600}
+  main{flex:1;display:flex;min-height:0}
+  #left{flex:1 1 58%;display:flex;flex-direction:column;min-width:0;background:#3a434c}
+  #pagebar{display:flex;gap:4px;padding:4px 8px;background:#2c333b;color:#fff;flex-wrap:wrap;align-items:center;font-size:12px}
+  #pagebar button{padding:1px 7px;font-size:12px}
+  #pagebar button.hint{background:#ffe45c}
+  #pages{flex:1;overflow:auto;padding:8px}
+  .page{position:relative;margin:0 auto 10px;background:#fff;cursor:crosshair;scroll-margin-top:4px}
+  .page img{width:100%;height:100%;display:block}
+  .page .tag{position:absolute;left:0;top:0;background:#222;color:#fff;font-size:11px;padding:1px 6px}
+  .ring{position:absolute;width:30px;height:20px;margin:-10px 0 0 -15px;border:3px solid #f2b600;border-radius:50%;background:rgba(255,228,92,.3);pointer-events:none}
+  .ring.on{width:44px;height:30px;margin:-15px 0 0 -22px;border-width:4px;box-shadow:0 0 0 2px #222}
+  #right{flex:1 1 42%;overflow:auto;background:#fff;border-left:2px solid #222;padding:0 12px 60vh;min-width:380px}
+  section{border-bottom:1px solid #ccc;padding:8px 0}
+  h2{font-size:15px;margin:4px 0;cursor:pointer}
+  h2 .st{font-size:11px;font-weight:600;border-radius:8px;padding:1px 7px;margin-left:6px;background:#eee}
+  h2 .st.done{background:#cfead6}
+  .help{background:#fff6bf;border-left:5px solid #f2b600;padding:5px 8px;margin:4px 0;font-size:13px}
+  .inst{border:1px solid #bbb;border-radius:6px;padding:6px;margin:6px 0}
+  .row{display:grid;grid-template-columns:46% 1fr 62px;gap:6px;align-items:center;margin:2px 0}
+  .row input,.row select{font:inherit;width:100%;padding:3px 5px;border:1px solid #999;border-radius:4px}
+  .row.on{background:#ffe45c;border-radius:4px}
+  .row.on input,.row.on select{border:2px solid #d99f00;background:#fffbe0}
+  .src{font-size:11px;color:#555;border:0;background:none;text-align:left;padding:0;cursor:pointer}
+  .src.need{color:#a40000}
+  textarea{font:inherit;width:100%;min-height:34px;padding:3px 5px}
+  .collapsed>.body{display:none}
+  .status label{margin-right:10px;white-space:nowrap}
+  svg#line{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+  #gate{position:fixed;inset:0;background:rgba(20,20,20,.72);z-index:10;display:flex;align-items:center;justify-content:center}
+  #gate div{background:#fff;border-radius:8px;padding:18px 22px;max-width:560px}
+  #gate input{font:inherit;padding:5px;width:100%;margin:6px 0}
+  #warn{display:none;background:#a40000;color:#fff;padding:6px 12px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <b id="tname"></b><span id="who"></span><span id="prog"></span><span class="sp"></span>
+  <span><b>1</b> click a box &nbsp;<b>2</b> click the number on the page &nbsp;<b>3</b> correct the box if needed</span>
+  <button id="undo" title="Remove the yellow ring from the selected box">Remove ring</button>
+  <label><button id="loadbtn">Open my saved file</button><input type="file" id="load" accept=".csv" hidden></label>
+  <button class="go" id="save">Save my answers</button>
+</header>
+<div id="warn"></div>
+<main>
+  <div id="left"><div id="pagebar"></div><div id="pages"></div></div>
+  <div id="right"></div>
+</main>
+<svg id="line"><path id="path" fill="none" stroke="#f2b600" stroke-width="4" stroke-linejoin="round"/></svg>
+<div id="gate"><div>
+  <h3 id="gtitle"></h3>
+  <p>You extract this trial <b>on your own</b>. Another person does the same separately. Do not compare until you have both saved.</p>
+  <p>Type your full name the same way every time.</p>
+  <input id="name" autocomplete="name">
+  <button class="go" id="start">Start</button>
+</div></div>
+<script>
+"use strict";
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const el = (tag, attrs, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === "on") Object.entries(v).forEach(([e, fn]) => n.addEventListener(e, fn)); else if (k in n) n[k] = v; else n.setAttribute(k, v); }
+  n.append(...kids.filter(x => x !== null && x !== undefined));
+  return n;
+};
+let who = "", key = "", S = {cells: {}, inst: {}, status: {}, note: {}}, active = null, frozen = false;
+
+const cellId = (b, i, f) => b + "|" + i + "|" + f;
+function instances(b) { return S.inst[b.id] || [b.timed ? D.times[0] : "-"]; }
+function cell(id) { return S.cells[id] || {}; }
+function setCell(id, patch) {
+  const c = Object.assign({}, cell(id), patch);
+  if (!c.value && c.page === undefined) delete S.cells[id]; else S.cells[id] = c;
+  persist();
+}
+function persist() {
+  if (frozen || !key) return;
+  try { localStorage.setItem(key, JSON.stringify(S)); }
+  catch (e) { warn("This browser could not store your work. Press 'Save my answers' often."); }
+  progress();
+}
+function warn(t) { $("warn").textContent = t; $("warn").style.display = "block"; }
+
+function blockDone(b) {
+  if (b.kind === "facts") return b.fields.some(f => cell(cellId(b.id, "-", f.id)).value) || !!S.note[b.id];
+  return S.status[b.id] === "not reported" || (S.status[b.id] === "reported" && (instances(b).some((t, i) => b.fields.some(f => cell(cellId(b.id, i, f.id)).value)) || !!S.note[b.id]));
+}
+function progress() {
+  const n = D.blocks.filter(blockDone).length;
+  $("prog").textContent = n + " of " + D.blocks.length + " parts answered";
+  D.blocks.forEach(b => { const s = $("st-" + b.id); if (s) { const d = blockDone(b); s.textContent = d ? "answered" : "to do"; s.className = "st" + (d ? " done" : ""); } });
+}
+
+function buildPages() {
+  const holder = $("pages"); holder.textContent = "";
+  D.pages.forEach((p, n) => {
+    const box = el("div", {className: "page", id: "pg" + n},
+      el("img", {src: p.src, alt: p.doc + " page " + p.page, loading: "lazy"}), el("span", {className: "tag"}, p.doc + ", page " + p.page));
+    box.addEventListener("click", e => clickPage(n, box, e));
+    holder.append(box);
+  });
+  sizePages(); pageBar(null);
+}
+function sizePages() {
+  const w = Math.max(300, $("pages").clientWidth - 24);
+  D.pages.forEach((p, n) => { $("pg" + n).style.width = w + "px"; $("pg" + n).style.height = Math.round(w * p.ratio) + "px"; });
+}
+function pageBar(blockId) {
+  const bar = $("pagebar"); bar.textContent = "";
+  const hints = blockId ? D.hints[blockId] : [];
+  bar.append(el("span", {}, blockId ? "Yellow = pages that mention this: " : "Pages: "));
+  D.pages.forEach((p, n) => bar.append(el("button", {className: hints.includes(n) ? "hint" : "", title: p.doc + ", page " + p.page,
+    on: {click: () => goPage(n)}}, (p.doc === "paper" ? "" : "S") + p.page)));
+}
+function goPage(n) { $("pages").scrollTop = $("pg" + n).offsetTop - $("pages").offsetTop - 4; draw(); }
+
+function wordAt(p, x, y) {
+  return p.words.find(w => x >= w[0] - .003 && x <= w[2] + .003 && y >= w[1] - .002 && y <= w[3] + .002);
+}
+function clickPage(n, box, e) {
+  if (!active) { warn("First click a box on the right, then click the number on the page."); setTimeout(() => $("warn").style.display = "none", 3000); return; }
+  const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  const patch = {page: n, x: +x.toFixed(4), y: +y.toFixed(4)};
+  const input = $("in-" + active.id);
+  const w = wordAt(D.pages[n], x, y);
+  if (w && input.tagName === "INPUT" && !input.value) {
+    let t = w[4].replace(/^[\s(\[,;:]+|[\s)\],;:.%*†‡]+$/g, "").replace(/·/g, ".").replace(/−/g, "-");
+    if (active.num) { const m = t.replace(/(\d),(\d{3})/g, "$1$2").match(/-?\d+(\.\d+)?/); t = m ? m[0] : ""; }
+    if (t) { input.value = t; patch.value = t; }
+  }
+  setCell(active.id, patch);
+  srcLabel(active.id); rings(); draw();
+}
+function rings() {
+  document.querySelectorAll(".ring").forEach(n => n.remove());
+  for (const [id, c] of Object.entries(S.cells)) {
+    if (c.page === undefined || !$("pg" + c.page)) continue;
+    const ring = el("span", {className: "ring" + (active && active.id === id ? " on" : "")});
+    ring.style.left = c.x * 100 + "%"; ring.style.top = c.y * 100 + "%"; ring.dataset.id = id;
+    $("pg" + c.page).append(ring);
+  }
+}
+function draw() {
+  const path = $("path"); path.setAttribute("d", "");
+  if (!active) return;
+  const ring = document.querySelector(".ring.on"), input = $("in-" + active.id);
+  if (!ring || !input || !input.offsetParent) return;
+  const a = ring.getBoundingClientRect(), b = input.getBoundingClientRect(), view = $("pages").getBoundingClientRect(), side = $("right").getBoundingClientRect();
+  if (a.bottom < view.top || a.top > view.bottom || b.bottom < side.top || b.top > side.bottom) return;
+  const x1 = a.right, y1 = a.top + a.height / 2, x2 = input.closest(".row").getBoundingClientRect().left - 1, y2 = b.top + b.height / 2, mid = side.left - 6;
+  path.setAttribute("d", `M${x1} ${y1}L${mid} ${y1}L${mid} ${y2}L${x2} ${y2}`);
+}
+
+function srcLabel(id) {
+  const b = $("src-" + id); if (!b) return;
+  const c = cell(id);
+  b.textContent = c.page !== undefined ? D.pages[c.page].doc.replace("supplement", "supp") + " p" + D.pages[c.page].page : (c.value ? "no ring" : "");
+  b.className = "src" + (c.page === undefined && c.value ? " need" : "");
+}
+function select(id, num, blockId, jump) {
+  document.querySelectorAll(".row.on").forEach(r => r.classList.remove("on"));
+  active = {id, num};
+  $("in-" + id).closest(".row").classList.add("on");
+  pageBar(blockId); rings();
+  const c = cell(id);
+  if (jump && c.page !== undefined) $("pages").scrollTop = $("pg" + c.page).offsetTop - $("pages").offsetTop + c.y * $("pg" + c.page).offsetHeight - $("pages").clientHeight / 2;
+  draw();
+}
+function row(b, i, f) {
+  const id = cellId(b.id, i, f.id);
+  let input;
+  if (f.choices) input = el("select", {id: "in-" + id}, el("option", {value: ""}, ""), ...f.choices.map(c => el("option", {value: c}, c)));
+  else input = el("input", {id: "in-" + id, type: "text", inputMode: f.num ? "decimal" : "text", autocomplete: "off"});
+  input.value = cell(id).value || "";
+  input.addEventListener("focus", () => select(id, f.num, b.id, true));
+  input.addEventListener("input", () => { setCell(id, {value: input.value}); srcLabel(id); });
+  const src = el("button", {className: "src", id: "src-" + id, tabIndex: -1, on: {click: () => input.focus()}});
+  return el("div", {className: "row"}, el("label", {htmlFor: "in-" + id}, f.label), input, src);
+}
+function renderBlock(b) {
+  const body = el("div", {className: "body"}, el("div", {className: "help"}, b.help));
+  if (b.kind === "outcome") {
+    const radios = el("div", {className: "status"}, "This paper: ");
+    ["reported", "not reported"].forEach(v => radios.append(el("label", {}, el("input", {type: "radio", name: "s-" + b.id, value: v, checked: S.status[b.id] === v,
+      on: {change: () => {
+        const filled = Object.keys(S.cells).some(k => k.startsWith(b.id + "|"));
+        if (v === "not reported" && filled) { warn("You have values in this part. Clear them before choosing 'not reported'."); refresh(b); return; }
+        S.status[b.id] = v; $("warn").style.display = "none"; persist(); refresh(b);
+      }}}), " " + v)));
+    body.append(radios);
+  }
+  if (b.kind === "facts" || S.status[b.id] === "reported") {
+    instances(b).forEach((time, i) => {
+      const box = el("div", {className: "inst"});
+      if (b.timed) box.append(el("div", {}, "Time point: ", el("select", {id: "t-" + b.id + "-" + i, on: {change: e => {
+        const list = instances(b).slice(); list[i] = e.target.value; S.inst[b.id] = list; persist();
+      }}}, ...D.times.map(t => el("option", {value: t, selected: t === time}, t)))));
+      b.fields.forEach(f => box.append(row(b, b.kind === "facts" ? "-" : i, f)));
+      body.append(box);
+    });
+    if (b.timed) body.append(el("button", {on: {click: () => {
+      const list = instances(b).slice(); list.push(D.times.find(t => !list.includes(t)) || "other"); S.inst[b.id] = list; persist(); refresh(b);
+    }}}, "+ another time point"));
+  }
+  body.append(el("textarea", {placeholder: "Note (not stated, unit, where else you found it, doubt)", value: S.note[b.id] || "",
+    on: {input: e => { S.note[b.id] = e.target.value; persist(); }, focus: () => pageBar(b.id)}}));
+  return el("section", {id: "b-" + b.id}, el("h2", {on: {click: e => { e.currentTarget.parentNode.classList.toggle("collapsed"); pageBar(b.id); draw(); }}},
+    b.title, el("span", {id: "st-" + b.id, className: "st"})), body);
+}
+function refresh(b) {
+  const old = $("b-" + b.id), fresh = renderBlock(b);
+  old.replaceWith(fresh); srcAll(); progress(); rings(); draw();
+}
+function srcAll() { document.querySelectorAll(".src").forEach(n => srcLabel(n.id.slice(4))); }
+function renderForm() {
+  $("right").textContent = "";
+  D.blocks.forEach(b => $("right").append(renderBlock(b)));
+  srcAll(); progress();
+}
+
+function csvCell(v) {
+  let s = v === undefined || v === null ? "" : String(v);
+  if (/^[=+@\t\r]/.test(s) || (s.startsWith("-") && !/^-\d*\.?\d+$/.test(s))) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+const COLS = ["form", "extractor", "trial", "pmid", "block", "time", "field", "value", "doc", "page", "x", "y"];
+function rowsOut() {
+  const out = [];
+  const add = (block, time, field, value, c) => out.push([D.version, who, D.trial, D.pmid, block, time, field, value,
+    c && c.page !== undefined ? D.pages[c.page].doc : "", c && c.page !== undefined ? D.pages[c.page].page : "", c && c.x !== undefined ? c.x : "", c && c.y !== undefined ? c.y : ""]);
+  D.blocks.forEach(b => {
+    if (b.kind === "outcome") add(b.id, "", "_status", S.status[b.id] || "");
+    if (S.note[b.id]) add(b.id, "", "_note", S.note[b.id]);
+    if (b.kind === "outcome" && S.status[b.id] !== "reported") return;
+    instances(b).forEach((time, i) => b.fields.forEach(f => {
+      const id = cellId(b.id, b.kind === "facts" ? "-" : i, f.id), c = cell(id);
+      if (c.value || c.page !== undefined) add(b.id, b.timed ? time : "", f.id, c.value || "", c);
+    }));
+  });
+  return out;
+}
+function save() {
+  const problems = [];
+  D.blocks.forEach(b => {
+    if (b.kind === "outcome" && !S.status[b.id]) problems.push(b.title.split(".")[0] + ": not answered");
+    if (b.timed && S.status[b.id] === "reported" && new Set(instances(b)).size !== instances(b).length) problems.push(b.title.split(".")[0] + ": two boxes have the same time point");
+  });
+  const noRing = Object.entries(S.cells).filter(([k, c]) => c.value && c.page === undefined).length;
+  if (noRing) problems.push(noRing + " value(s) have no yellow ring (fine if the note says where they came from)");
+  const text = "﻿" + [COLS, ...rowsOut()].map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+  const a = el("a", {href: URL.createObjectURL(new Blob([text], {type: "text/csv"})), download: "extraction_" + D.slug + "_" + who.replace(/[^A-Za-z0-9]+/g, "-") + ".csv"});
+  document.body.append(a); a.click(); a.remove();
+  if (problems.length) warn("Saved, but check: " + problems.join("; ")); else $("warn").style.display = "none";
+}
+function parseCsv(t) {
+  const rows = []; let r = [], c = "", q = false;
+  t = t.replace(/^﻿/, "");
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { r.push(c); c = ""; }
+    else if (ch === "\n") { r.push(c.replace(/\r$/, "")); rows.push(r); r = []; c = ""; }
+    else c += ch;
+  }
+  return rows;
+}
+function load(text) {
+  const rows = parseCsv(text);
+  if (!rows.length || rows[0].join() !== COLS.join()) return warn("That is not a saved extraction file.");
+  const recs = rows.slice(1).map(r => Object.fromEntries(COLS.map((k, i) => [k, r[i]])));
+  if (recs.some(r => r.form !== D.version || r.pmid !== D.pmid || r.extractor.toLowerCase() !== who.toLowerCase())) return warn("That file is for another trial or another person.");
+  if (Object.keys(S.cells).length) return warn("This page already holds answers, so the file was not loaded.");
+  S = {cells: {}, inst: {}, status: {}, note: {}};
+  const unq = v => v.startsWith("'") ? v.slice(1) : v;
+  recs.forEach(r => {
+    const b = D.blocks.find(x => x.id === r.block); if (!b) return;
+    if (r.field === "_status") { if (r.value) S.status[b.id] = r.value; return; }
+    if (r.field === "_note") { S.note[b.id] = unq(r.value); return; }
+    let i = "-";
+    if (b.kind === "outcome") {
+      const list = S.inst[b.id] || (S.inst[b.id] = []);
+      const t = r.time || "-";
+      if (!list.includes(t)) list.push(t);
+      i = list.indexOf(t);
+    }
+    const c = {value: unq(r.value)};
+    if (r.page) {
+      const n = D.pages.findIndex(p => p.doc === r.doc && p.page === +r.page);
+      if (n >= 0) { c.page = n; c.x = +r.x; c.y = +r.y; }
+    }
+    S.cells[cellId(b.id, i, r.field)] = c;
+  });
+  persist(); renderForm(); rings();
+}
+
+function start() {
+  who = $("name").value.trim().replace(/\s+/g, " ");
+  if (who.length < 3) return;
+  key = D.version + ":" + D.slug + ":" + who.toLowerCase();
+  try { localStorage.setItem("hfx1:name", who); S = JSON.parse(localStorage.getItem(key)) || S; } catch (e) { warn("Stored answers could not be read."); }
+  $("who").textContent = "Extractor: " + who;
+  $("gate").style.display = "none";
+  renderForm(); rings();
+}
+$("tname").textContent = D.trial + " (" + D.year + ")"; $("tname").title = D.title;
+$("gtitle").textContent = D.trial + ": " + D.title;
+document.title = "Extract: " + D.trial;
+try { $("name").value = localStorage.getItem("hfx1:name") || ""; } catch (e) {}
+$("start").addEventListener("click", start);
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") start(); });
+$("save").addEventListener("click", save);
+$("loadbtn").addEventListener("click", () => $("load").click());
+$("load").addEventListener("change", e => { const fl = e.target.files[0]; if (fl) fl.text().then(load); e.target.value = ""; });
+$("undo").addEventListener("click", () => {
+  if (!active || cell(active.id).page === undefined) return;
+  setCell(active.id, {page: undefined, x: undefined, y: undefined}); srcLabel(active.id); rings(); draw();
+});
+$("pages").addEventListener("scroll", draw);
+$("right").addEventListener("scroll", draw);
+addEventListener("resize", () => { sizePages(); draw(); });
+addEventListener("storage", e => { if (key && e.key === key) { frozen = true; warn("This trial is open in another tab, so this tab has stopped saving. Close it and use the other one."); } });
+buildPages();
+</script>
+</body>
+</html>

@@ -13,6 +13,24 @@ Protocols for linked systematic reviews and meta-analyses of drug treatments for
 
 Protocol lead and guarantor: Bilaal Dar.
 
+## Tools for reviewers (HF-14)
+
+Offline web pages for people to screen, extract and judge risk of bias, with scripts that compare two people's answers.
+Nothing is pre-filled. The pages built from journal articles are not in this repository, for copyright reasons.
+These tools are not part of the registered protocol and have not yet been used by a reviewer.
+
+| Step | Build | Compare | Browser test |
+|---|---|---|---|
+| Screening | `scripts/build_screening.py` | `scripts/reconcile.py` | `tests/test_screening.py` |
+| Data extraction | `scripts/build_extraction.py` | `scripts/reconcile_extraction.py` | `tests/test_extraction.py` |
+| Risk of bias (RoB 2) | `scripts/build_riskofbias.py` | `scripts/reconcile_extraction.py` | `tests/test_riskofbias.py` |
+
+The risk-of-bias pages ask domains 3 to 5 once for each of five outcome groups. The protocol says per outcome; this grouping
+awaits the lead's decision and would be registered as an amendment before use.
+
+RoB 2 signalling questions: Higgins, Savović, Page and Sterne, 22 August 2019, https://www.riskofbias.info,
+CC BY-NC-ND 4.0. That wording is not covered by the licences below.
+
 **How the dates can be checked.** Each registration is a tagged GitHub release; GitHub records when the release was published.
 `SHA256SUMS.txt` gives the fingerprint of every registered file. These releases are the registration; no PROSPERO or OSF registration is planned.
 
