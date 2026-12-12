@@ -18,3 +18,8 @@
 Lead's affiliation and ORCID; other named investigators; sponsor; funding; conflicts of interest; independent editorial arrangements;
 independent review by an information specialist, heart failure clinician, statistician and patient or public representative (section 17).
 The protocol should not be treated as locked and approved until those reviews are recorded.
+
+## Amendment 2 (12 December 2026)
+Registration venue: **timestamped GitHub releases are the registration** for the master protocol and its linked review protocols.
+No PROSPERO or OSF registration is planned. This replaces the wording in section 1 and the "for now" in amendment 1, point 3.
+Decided by the project owner before any record had been screened.

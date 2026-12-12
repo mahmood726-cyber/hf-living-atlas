@@ -14,6 +14,6 @@ Protocols for linked systematic reviews and meta-analyses of drug treatments for
 Protocol lead and guarantor: Bilaal Dar.
 
 **How the dates can be checked.** Each registration is a tagged GitHub release; GitHub records when the release was published.
-`SHA256SUMS.txt` gives the fingerprint of every registered file. This is **not** a PROSPERO or OSF registration.
+`SHA256SUMS.txt` gives the fingerprint of every registered file. These releases are the registration; no PROSPERO or OSF registration is planned.
 
 Licence: CC BY 4.0 for documents, MIT for code.
