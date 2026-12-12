@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Check the numbers: intravenous iron</title>
+<style>
+  :root { --ink:#101418; --mute:#5a6670; --line:#d5dbe0; --paper:#fff; --ground:#eceeec; --ok:#14743f; --no:#a8001c; --note:#fff1b8; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font:15px/1.4 "Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--ground); display:flex; flex-direction:column; }
+  h1, h2 { font-family:Georgia,serif; margin:0 0 6px; line-height:1.2; } h1 { font-size:24px; } h2 { font-size:22px; }
+  a { color:#0b5c8c; }
+  button, input, select { font:inherit; color:inherit; }
+  button { background:var(--paper); border:1px solid #929ca4; border-radius:6px; padding:6px 12px; cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  input, select { background:var(--paper); border:1px solid #929ca4; border-radius:5px; padding:7px 9px; max-width:100%; }
+  :focus-visible { outline:3px solid #6aa9d1; outline-offset:1px; }
+  kbd { border:1px solid #aab2b8; border-bottom-width:2px; border-radius:3px; padding:0 5px; font:12px Consolas,monospace; background:#fff; color:#101418; }
+  header { flex:none; background:var(--paper); border-bottom:1px solid var(--line); padding:6px 14px; display:flex; gap:6px 14px; align-items:center; flex-wrap:wrap; }
+  header b { font-family:Georgia,serif; font-size:16px; }
+  header button { padding:3px 10px; font-size:13px; }
+  .track { flex:1 1 140px; height:10px; background:var(--ground); border-radius:10px; overflow:hidden; display:flex; }
+  .track i { display:block; height:100%; background:var(--ok); } .track u { display:block; height:100%; background:var(--no); }
+  .meta { color:var(--mute); font-size:13px; }
+  main { flex:1; min-height:0; overflow:auto; padding:8px 14px; }
+  footer { flex:none; background:var(--paper); border-top:2px solid var(--ink); padding:8px 14px; display:flex; gap:8px 14px; align-items:center; justify-content:center; flex-wrap:wrap; min-height:62px; }
+  footer button { font-size:16px; padding:9px 18px; }
+  .yes { background:var(--ok); color:#fff; border-color:var(--ok); font-weight:600; min-width:230px; } .bad { color:var(--no); border-color:var(--no); font-weight:600; }
+  .yes.wait { opacity:.45; }
+  #msg { position:fixed; left:50%; bottom:74px; transform:translateX(-50%); z-index:30; max-width:92vw; font-weight:600; background:var(--ink); color:#fff; padding:8px 16px; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,.3); }
+  #msg:empty { display:none; } #msg.alert { background:var(--no); font-size:17px; }
+  .panel { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:18px 22px; max-width:860px; margin:0 auto; }
+  .note { background:var(--note); padding:8px 12px; border-radius:5px; }
+
+  /* one value */
+  .card { height:100%; display:flex; flex-direction:column; gap:7px; min-height:0; }
+  .head { display:flex; gap:4px 16px; align-items:baseline; flex-wrap:wrap; }
+  .head .trial { font:700 27px/1.1 Georgia,serif; } .head .what { font-size:20px; font-weight:600; } .head .group { margin-left:auto; }
+  .state { font-size:13px; padding:2px 9px; border-radius:10px; color:#fff; background:var(--ok); } .state.q { background:var(--no); }
+  .extra { font-size:13.5px; max-height:42vh; overflow:auto; flex:none; } .extra b { font-weight:600; }
+  .quote { font:18px/1.45 Georgia,serif; background:var(--paper); border-left:5px solid var(--ink); padding:8px 14px; max-height:24vh; overflow:auto; flex:none; }
+  .compare { display:grid; gap:0 10px; align-items:stretch; justify-content:center; flex:none; max-height:48%; overflow:auto; }
+  .compare[hidden] { display:none; }
+  .col { background:var(--paper); border:3px solid var(--c); border-bottom:0; border-radius:8px 8px 0 0; text-align:center; padding:1px 14px 3px; }
+  .col small { display:block; color:var(--mute); font-size:11.5px; line-height:1.2; padding-top:2px; } .col strong { font-size:26px; line-height:1.15; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .sumline { display:block; font-size:13px; font-variant-numeric:tabular-nums; max-width:360px; margin:0 auto; }
+  .cell { background:var(--paper); border-left:3px solid var(--c); border-right:3px solid var(--c); border-top:1px dashed #c8d0d6; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:3px 6px; min-width:96px; }
+  .cell.end { border-bottom:3px solid var(--c); border-radius:0 0 8px 8px; padding-bottom:6px; }
+  .cell.many { flex-direction:row; flex-wrap:wrap; align-content:center; max-width:372px; }
+  .lens { background-repeat:no-repeat; background-color:#fff; border:1px solid #c3cbd1; border-radius:4px; cursor:zoom-in; flex:none; }
+  .src { align-self:center; text-align:right; font-size:13px; padding:3px 8px; white-space:nowrap; }
+  .stage { flex:1; min-height:140px; margin:0; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:4px 10px; overflow:hidden; display:flex; flex-direction:column; }
+  .stage .fit { flex:1; min-height:0; } .stage .ll > img, .stage .fit > img { display:block; margin:0 auto; cursor:zoom-in; border:1px solid #cdd3d8; }
+  .stage figcaption { font-size:12px; color:var(--mute); flex:none; text-align:center; }
+  .why { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center; } footer .why button { font-size:15px; padding:8px 14px; }
+
+  /* one screening disagreement */
+  .judge { height:100%; display:grid; grid-template-columns:minmax(360px,470px) minmax(0,1fr); gap:12px; min-height:0; }
+  .rules { display:flex; flex-direction:column; gap:5px; overflow:auto; min-height:0; padding:2px; }
+  .rule { flex:none; background:var(--paper); border:2px solid var(--line); border-radius:7px; padding:4px 9px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1px 8px; cursor:pointer; }
+  .rule.now { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink); background:#fffdf0; }
+  .rule[data-a="yes"] { border-left:8px solid var(--ok); } .rule[data-a="no"] { border-left:8px solid var(--no); } .rule[data-a="unclear"] { border-left:8px solid #b58900; }
+  .rule h3 { margin:0; font-size:13.5px; line-height:1.3; } .rule .fact { display:none; grid-column:1; font-size:12.5px; color:#27313a; overflow-wrap:anywhere; } .rule.now .fact { display:block; max-height:11em; overflow:auto; }
+  .rule .ans { grid-column:2; grid-row:1 / span 2; align-self:center; display:flex; gap:4px; } .rule .ans button { min-width:38px; padding:5px 8px; }
+  .shots { overflow:auto; min-height:0; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:6px 8px; }
+  .shots img { display:block; width:100%; max-width:960px; height:auto; margin:6px auto 8px; border:1px solid #cdd3d8; cursor:zoom-in; }
+  .verdict { font-weight:600; font-size:13.5px; padding:2px 2px 0; }
+
+  .rec { font-size:14px; padding:4px 10px; border-radius:6px; border:1px solid; flex:none; } .rec.agree { background:#e8f4ec; border-color:var(--ok); } .rec.look { background:var(--note); border-color:#b58900; } .rec.differs { background:#fde8eb; border-color:var(--no); }
+  .batch { display:flex; flex-direction:column; gap:5px; max-width:1330px; margin:0 auto; } .batch h2 { font-size:18px; margin:0; }
+  .brow { background:var(--paper); border:1px solid var(--line); border-radius:8px; display:grid; grid-template-columns:150px minmax(150px,290px) minmax(0,1fr); gap:10px; align-items:center; padding:4px 10px; }
+  .brow .closer { font-size:13px; padding:5px 8px; } .bwhat b { font:700 17px/1.2 Georgia,serif; display:block; } .bwhat span { font-size:13px; line-height:1.25; display:block; }
+  .bnums { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; } .bnum { display:flex; align-items:center; gap:6px; border-left:4px solid var(--c); padding-left:6px; } .bnum strong { font-size:21px; font-variant-numeric:tabular-nums; white-space:nowrap; } .bnum small { color:var(--mute); font-size:11px; display:block; max-width:110px; line-height:1.15; }
+  .recbox { background:var(--note); border:2px solid #b58900; border-radius:7px; padding:6px 10px; flex:none; font-size:13.5px; } .recbox button { margin-top:4px; font-weight:600; background:var(--ok); color:#fff; border-color:var(--ok); }
+  @media (max-width:880px) { .brow { grid-template-columns:minmax(0,1fr); } }
+
+  .overlay { position:fixed; inset:0; z-index:40; background:rgba(0,0,0,.72); overflow:auto; padding:22px; } .overlay > div { max-width:1400px; margin:0 auto; background:#fff; border-radius:8px; padding:12px; } .overlay img { width:100%; height:auto; display:block; }
+  .map { display:grid; grid-template-columns:minmax(180px,300px) 1fr; gap:6px 14px; align-items:center; max-width:1000px; margin:0 auto; }
+  .map .dots { display:flex; flex-wrap:wrap; gap:3px; } .map .dots button { width:20px; height:20px; padding:0; border-radius:4px; font-size:0; }
+  .map .dots button.done { background:var(--ok); border-color:var(--ok); } .map .dots button.q { background:var(--no); border-color:var(--no); }
+  table.sum { border-collapse:collapse; width:100%; } .sum th, .sum td { text-align:left; padding:6px 10px 6px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  .seen { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:6px; margin:10px 0; } .seen label { border:1px solid var(--line); border-radius:6px; padding:7px 10px; display:flex; gap:8px; align-items:flex-start; cursor:pointer; }
+  @media (max-width:880px) { .judge { grid-template-columns:minmax(0,1fr); height:auto; } .shots { max-height:70vh; } .card { height:auto; } .stage { min-height:260px; } .compare { max-height:none; justify-content:start; max-width:100%; } .col { padding:1px 6px; } .col strong { font-size:18px; } .cell { min-width:0; } .head .group { margin-left:0; } header .track { display:none; } footer { position:sticky; bottom:0; } }
+</style>
+</head>
+<body>
+<header><b>Check the numbers</b><span id="where" class="meta"></span><span class="track" aria-hidden="true"><i id="fill" style="width:0"></i><u id="flagfill" style="width:0"></u></span><span id="time" class="meta"></span><span id="tools"></span></header>
+<main id="main"></main>
+<footer id="bar"></footer>
+<script>
+/*__LINKLINES__*/
+</script>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const KEY = 'hf14-check-v1';
+const ROW = new Map(DATA.rows.map(r => [r.id, r]));
+const ORDER = DATA.sheets.flatMap(s => s.ids);
+const WHY = ['Number differs', 'Wrong outcome or row', 'Wrong trial or group', 'Cannot read the picture'];
+const COLOURS = ['#0b66c3', '#b0175b', '#1f7a32', '#6a1b9a', '#a34a00', '#00707c', '#5d4037', '#37474f'];          // the same order as the lines
+const PICTURE_FOR = {1: ['design'], 2: ['people'], 3: ['design'], 4: ['top', 'outcomes'], 5: ['outcomes'], 6: ['design']};
+const PICTURE_NAME = {top: 'title and number of people', design: 'design and treatments', people: 'who could join', outcomes: 'main outcome'};
+const SETTLE = 700;          // milliseconds a value must be on screen before it can be approved
+let store = {who: '', role: 'Data extractor', people: {}};
+try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* answers stay in memory */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { say('This browser cannot remember your work: save the file before closing.', true); } };
+const say = (t, alert) => { const m = $('msg'); if (m) { m.textContent = t; m.className = alert ? 'alert' : ''; } };
+const who = () => store.who.trim().replace(/\s+/g, ' ');
+const nameOk = () => /^\S+(\s+\S+)+$/.test(who()) && who().length >= 5 && DATA.roles.includes(store.role);
+const me = () => (store.people[who().toLowerCase()] ||= {items: {}, disputes: {}, planted: {}, seconds: 0, started: new Date().toISOString()});
+const done = id => { const a = me().items[id]; return !!a && a.fingerprint === ROW.get(id).fingerprint; };
+const decided = d => { const a = me().disputes[d.id]; return !!a && a.fingerprint === d.fingerprint && !!a.decision; };
+
+// ------------------------------------------------------------------ deliberately wrong numbers, different for each reviewer
+function random(seed) { let t = 0; for (const c of seed) t = (Math.imul(t ^ c.charCodeAt(0), 2654435761) + 0x6D2B79F5) | 0;
+  return () => { t = (t + 0x6D2B79F5) | 0; let x = Math.imul(t ^ (t >>> 15), 1 | t); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+let planted = new Map();
+function plant() {
+  const next = random('plant:' + who().toLowerCase()); planted = new Map();
+  for (let k = 0; k < DATA.sheets.length; k += 5) {          // about one value in every thirty
+    const pool = DATA.sheets.slice(k, k + 5).flatMap(s => s.ids).filter(id => ROW.get(id).plantable);
+    if (!pool.length) continue;
+    const id = pool[Math.floor(next() * pool.length)], row = ROW.get(id);
+    const first = row.shots.flatMap(s => s.marks).map(m => m.l.match(/-?\d+\.\d+/)).find(Boolean)[0];
+    const digits = first.split(''), last = digits.length - 1;
+    digits[last] = String((+digits[last] + 3 + Math.floor(next() * 4)) % 10);
+    planted.set(id, [first, digits.join('')]);
+  }
+}
+const open = id => planted.has(id) && !['caught', 'missed-fixed'].includes(me().planted[id]);
+const swap = (id, text) => open(id) ? text.replace(new RegExp('(^|[^0-9.])' + planted.get(id)[0].replace(/[.-]/g, '\\$&') + '(?![0-9])'), (all, before) => before + planted.get(id)[1]) : text;
+
+// ------------------------------------------------------------------ what one value is compared with
+const role = label => label.replace(/-?\d[\d,.]*/g, '').replace(/\s+/g, ' ').trim();
+const place = label => /^from /.test(label) ? 1 : /^to /.test(label) ? 2 : 0;
+function columns(r) {          // one column per number: our value, then where each source prints it
+  const cols = [], add = label => { const c = {label, role: role(label), cells: r.shots.map(() => [])}; cols.push(c); return c; };
+  const first = [...new Set(r.shots[0].marks.map(m => m.l))], once = new Set(first.map(role)).size === first.length;
+  (once ? first.sort((a, b) => place(a) - place(b)) : first).forEach(add);
+  r.shots.forEach((s, i) => s.marks.forEach(m => {
+    const same = cols.find(c => c.label === m.l), alike = cols.filter(c => c.role === role(m.l));
+    const c = (i > 0 && alike.length === 1 ? alike[0] : same) || add(m.l);
+    c.cells[i].push(m);
+  }));
+  const drawn = [...new Set(r.shots.flatMap(s => s.marks.map(m => m.l)))];
+  cols.forEach(c => c.colour = COLOURS[Math.max(0, drawn.indexOf(c.label)) % COLOURS.length]);
+  return cols;
+}
+function lens(shot, mark, tall, widest) {          // a magnified piece of the picture around one ring
+  const [W, H] = shot.size, [x0, y0, x1, y1] = mark.b, w = (x1 - x0) * W, h = (y1 - y0) * H;
+  const cw = w * 1.3 + 10, ch = h * 1.2 + 6, k = Math.min(tall / ch, widest / cw, 4.5);
+  const el = document.createElement('div'); el.className = 'lens';
+  el.style.cssText = `width:${Math.round(cw * k)}px;height:${Math.round(ch * k)}px;background-size:${W * k}px ${H * k}px;background-position:${-(((x0 + x1) / 2) * W * k - cw * k / 2)}px ${-(((y0 + y1) / 2) * H * k - ch * k / 2)}px`;
+  el.style.backgroundImage = `url("${shot.img}")`;
+  return el;
+}
+
+// ------------------------------------------------------------------ screens
+let view = {name: 'start', at: 0, source: 0, ids: []}, shownAt = Infinity, flagging = false, draft = null, lastInput = Date.now();
+const units = () => DATA.disputes.length + DATA.rows.length;
+const finished = () => DATA.disputes.filter(decided).length + DATA.rows.filter(r => done(r.id)).length;
+const flagged = () => DATA.rows.filter(r => done(r.id) && me().items[r.id].answer !== 'signed off').length;
+// ------------------------------------------------------------------ recommendations: several confirmed values to a screen
+const BATCH = 6;
+const advised = () => false;
+const grouped = id => advised() && ROW.get(id).rec.say === 'agree' && !Object.values(ROW.get(id).sums || {}).some(Boolean) && !me().closer?.[id];
+const waitingGroup = () => ORDER.filter(id => grouped(id) && !done(id));
+const batchSize = () => window.innerWidth < 880 ? 3 : Math.max(3, Math.min(BATCH, Math.floor((window.innerHeight - 180) / 96)));
+const REC_WORD = {agree: 'Computer: recommends “matches”. It read every circled number.', look: 'Computer: no recommendation, look closely.', differs: 'Computer: recommends “wrong”. It read a different number.'};
+function header() {
+  const ok = nameOk(), d = ok ? DATA.disputes.filter(decided).length : 0, v = ok ? DATA.rows.filter(r => done(r.id)).length : 0, f = ok ? flagged() : 0;
+  $('where').textContent = ok ? `${who()} · ${v} of ${DATA.rows.length} checked${f ? ` · ${f} flagged` : ''}` : `${DATA.rows.length} to check`;
+  $('fill').style.width = (ok ? 100 * (finished() - f) / units() : 0) + '%'; $('flagfill').style.width = (100 * f / units()) + '%';
+  const one = ok ? v - Object.values(me().items).filter(a => a.group).length : 0;          // values looked at one by one
+  const s = ok ? me().seconds : 0, vs = ok ? (me().valueSeconds || 0) : 0, timed = one >= 10 && vs > 0, pace = timed ? vs / one : 6;
+  const inGroups = ok ? waitingGroup().length : DATA.rows.filter(r => advised() && r.rec.say === 'agree').length;
+  const left = (DATA.disputes.length - d) * (advised() ? 15 : 40) + (DATA.rows.length - v - inGroups) * pace + inGroups * 2.5;
+  $('time').textContent = (ok ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')} spent · ` : '') + (timed ? `${pace.toFixed(1)} s a value · ` : '') + `about ${Math.ceil(left / 60)} min left`;
+  const tools = ok && view.name !== 'start' ? '<button id="tomap">All values <kbd>M</kbd></button> <button id="export">Save my file</button> <button id="end">Summary</button>' : '';
+  if ($('tools').dataset.has !== tools) { $('tools').innerHTML = tools; $('tools').dataset.has = tools; }
+}
+function start() {
+  return `<div class="panel"><h1>Check the numbers${DATA.part ? ' (file ' + esc(DATA.part.replaceAll('-', ' ')) + ')' : ''}</h1>
+    <p class="meta">Trials in this file: ${DATA.sheets.map(x => esc(x.title)).join(', ')}.</p>
+    <p>We have already read the numbers from each paper. You only confirm them.</p>
+    <table class="sum"><tr><th>Look</th><td>Our number is on top. The same number, cut from the paper and enlarged, is underneath, and a line joins it to its place on the page.</td></tr>
+      <tr><th>Matches</th><td>Press <kbd>Space</kbd> if the number, the result and the group are all right.</td></tr>
+      <tr><th>Wrong</th><td>Press <kbd>X</kbd> and type what the paper says.</td></tr></table>
+    <p class="note">The numbers were read by an AI, so some may be wrong or taken from the wrong row. <b>A few have also been changed on purpose</b>, to show that approving means looking.</p>
+    <p>Two people do this separately. Do not compare answers until both have saved.</p>
+    <p><label>Your full name <input id="who" autocomplete="name" value="${esc(store.who)}"></label></p><p id="listed" class="meta"></p></div>`;
+}
+function seenScreen() {
+  return `<div class="panel"><h2>Before the disagreements: do you know any results?</h2><p>Tick any study whose results you already know. Leave the others unticked.</p>
+    <div class="seen">${DATA.disputes.map(d => `<label><input type="checkbox" data-seen="${esc(d.id)}" ${me().seen?.[d.id] ? 'checked' : ''}><span><b>${esc(d.name)}</b><br><span class="meta">${esc(d.title.slice(0, 90))}</span></span></label>`).join('')}</div></div>`;
+}
+function dispute() {
+  const d = DATA.disputes[view.at];
+  const facts = q => (d.evidence[q.id] || []).map(f => `<div><span class="meta">${esc(f.label)}:</span> ${esc(f.values.slice(0, 4).join(' · '))}</div>`).join('');
+  const now = DATA.questions[Math.min(draft.cursor, DATA.questions.length - 1)], parts = PICTURE_FOR[now.id];
+  return `<div class="judge"><div class="rules"><div><span class="meta">Disagreement ${view.at + 1} of ${DATA.disputes.length}</span><h2 style="margin:0;font-size:19px">${esc(d.name)}</h2><div class="meta">${esc(d.title.slice(0, 110))} · <a href="${esc(d.url)}" target="_blank" rel="noopener">registry record</a></div></div>
+    ${advised() ? `<div class="recbox"><b>Suggested by AI: ${esc(DATA.choices.find(c => c[0] === d.rec.decision)[1])}.</b> ${esc(d.rec.reason)}${d.rec.care ? ` <i>Take care: ${esc(d.rec.care)}</i>` : ''}<br><button type="button" id="agree-rec">Agree with all of it <kbd>Enter</kbd></button> <span class="meta">or answer the rules yourself</span></div>` : ''}
+    ${DATA.questions.map((q, i) => `<div class="rule ${i === draft.cursor ? 'now' : ''}" data-q="${i}" data-a="${draft.rules[q.id] || ''}"><h3>${q.id}. ${esc(q.name)}</h3>
+      <div class="ans">${[['yes', 'Yes'], ['no', 'No'], ['unclear', '?']].map(([v, l]) => `<button type="button" data-rule="${q.id}" data-v="${v}" aria-pressed="${draft.rules[q.id] === v}">${l}</button>`).join('')}</div>
+      <div class="fact">${facts(q)}${q.id === '5' && i === draft.cursor ? `<div class="meta">Exception: ${esc(DATA.exception)}</div>` : ''}</div></div>`).join('')}
+    <div class="verdict" id="verdict">${esc(verdict())}</div>
+    <input id="reason" placeholder="Reason (fills in from the rules you fail)" value="${esc(draft.reason)}"></div>
+    <div class="shots"><div class="meta"><b>Rule ${now.id}:</b> registry screenshot of the ${parts.map(p => PICTURE_NAME[p]).join(', then the ')}. The yellow words help you find things; they are not a judgement.</div>
+      ${parts.map(p => `<img src="${d.shots[p]}" alt="Registry record of ${esc(d.name)}: ${PICTURE_NAME[p]}">`).join('')}</div></div>`;
+}
+function verdict() {
+  const no = DATA.questions.filter(q => draft.rules[q.id] === 'no').map(q => q.id), left = DATA.questions.filter(q => !draft.rules[q.id]).length;
+  if (no.length) return `By your answers it fails rule ${no.join(', ')}: do not pool. Choose 2 (report separately) or 3 (set aside).`;
+  if (left) return `${left} rule${left > 1 ? 's' : ''} left.`;
+  return DATA.questions.some(q => draft.rules[q.id] === 'unclear') ? 'You are unsure of a rule: Unsure (4) is a valid decision.' : 'By your answers it meets all six rules: the rules say pool it (1).';
+}
+const autoReason = () => { const no = DATA.questions.filter(q => draft.rules[q.id] === 'no'); return no.length ? 'Fails rule ' + no.map(q => `${q.id} (${q.name.toLowerCase()})`).join('; ') : ''; };
+function loadDraft() { const d = DATA.disputes[view.at], a = me().disputes[d.id];
+  draft = a && a.fingerprint === d.fingerprint ? {rules: {...a.answers}, decision: a.decision, reason: a.reason, cursor: 0, typed: true} : {rules: {}, decision: '', reason: '', cursor: 0, typed: false}; }
+
+function card() {
+  const r = ROW.get(ORDER[view.at]), a = me().items[r.id];
+  const same = DATA.rows.filter(x => x.sheet === r.sheet), nth = same.findIndex(x => x.id === r.id) + 1;
+  const state = done(r.id) ? `<span class="state ${a.answer === 'signed off' ? '' : 'q'}">${a.answer === 'signed off' ? 'You approved this' : 'You flagged this: ' + esc(a.note)}</span>` : '';
+  return `<div class="card" data-id="${esc(r.id)}"><div class="head"><span class="trial">${esc(r.trial)}</span><span class="what">${esc(cap(swap(r.id, r.short || r.what)))}</span>${state}<span class="group meta">${view.at + 1} of ${ORDER.length} · ${esc(r.sheet)}, ${nth} of ${same.length}</span></div>
+    ${advised() ? `<div class="rec ${r.rec.say}">${REC_WORD[r.rec.say]}${r.rec.why ? ' ' + esc(r.rec.why) : ''}</div>` : ''}
+    ${r.wording ? `<div class="quote">${esc(r.wording)}</div>` : ''}
+    ${Object.keys(r.sums || {}).some(k => r.sums[k]) ? '<div class="meta">The small numbers are ours, one for each circle, read left to right. Match them to the circles; the adding is done for you. Check too that the terms listed belong together.</div>' : ''}
+    ${r.extra.length ? `<div class="extra">${r.extra.map(x => `<div><b>${esc(x[0])}:</b> ${esc(x[1])}</div>`).join('')}</div>` : ''}
+    <div class="compare" id="compare"></div>
+    <figure class="stage" id="stage"></figure></div>`;
+}
+function fillCard() {
+  const r = ROW.get(ORDER[view.at]), cols = r.shots.some(s => s.marks.length) ? columns(r) : [], box = $('compare');
+  box.hidden = !cols.length;
+  if (cols.length) {
+    const many = r.shots.length > 1, deepest = Math.max(1, ...cols.map(c => c.cells.reduce((n, x) => n + x.length, 0)));
+    const one = r.shots.length > 2 ? 46 : many ? 52 : 70;          // how tall each magnified piece is when it is alone in its box
+    const widest = Math.max(70, Math.min(250, Math.floor(($('main').clientWidth - 130) / cols.length) - 24));
+    box.style.gridTemplateColumns = `max-content repeat(${cols.length}, max-content)`;
+    box.insertAdjacentHTML('beforeend', '<span class="src meta">We recorded</span>');
+    for (const c of cols) { const h = document.createElement('div'); h.className = 'col'; h.style.setProperty('--c', c.colour);
+      const label = swap(r.id, c.label), m = label.match(/^(.*?)\s*(-?\d[\d,.]*(?: (?:of|to) -?\d[\d,.]*)*(?:%| years| months)?)$/);
+      h.innerHTML = m ? `<small>${esc(m[1]) || '&nbsp;'}</small><strong>${esc(m[2])}</strong>` : `<small>&nbsp;</small><strong>${esc(label)}</strong>`;
+      if (r.sums?.[c.label]) h.insertAdjacentHTML('beforeend', `<span class="sumline">${esc(r.sums[c.label])}</span>`);
+      box.appendChild(h); }
+    r.shots.forEach((s, i) => {
+      const b = document.createElement(many ? 'button' : 'span'); b.className = 'src'; if (many) { b.type = 'button'; b.dataset.source = i; b.setAttribute('aria-pressed', i === view.source); b.title = 'Show this source below'; } b.textContent = cap(s.kind); box.appendChild(b);
+      for (const c of cols) { const cell = document.createElement('div'); cell.className = 'cell' + (i === r.shots.length - 1 ? ' end' : ''); cell.style.setProperty('--c', c.colour);
+        if (!c.cells[i].length) cell.innerHTML = '<span class="meta">—</span>';
+        const n = c.cells[i].length, side = deepest >= 3 && n > 1;          // several pieces that add up sit side by side
+        if (side) cell.classList.add('many');
+        c.cells[i].forEach(m => { const l = lens(s, m, !side ? (n > 1 ? 40 : one) : n >= 5 ? 28 : 36, side ? Math.min(widest, 176) : widest); l.dataset.source = i; cell.appendChild(l); });
+        box.appendChild(cell); }
+    });
+  }
+  drawStage();
+}
+function drawStage() {
+  const r = ROW.get(ORDER[view.at]), s = r.shots[view.source] || r.shots[0], stage = $('stage');
+  const marks = s.marks.map(m => ({...m, l: swap(r.id, m.l)}));
+  stage.innerHTML = `<div class="fit" id="fit">${LinkLines.html(`<img src="${s.img}" alt="Source for ${esc(r.trial)}: ${esc(r.what)}">`, marks)}</div>
+    <figcaption><span id="more"></span>${esc(cap(s.kind))}: ${esc(s.note)}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">open the source</a>` : ''} · click for the whole page <kbd>Z</kbd>${r.shots.length > 1 ? ' · other sources <kbd>↑</kbd><kbd>↓</kbd>' : ''}</figcaption>`;
+  fit(); LinkLines.scan(stage);
+  const img = stage.querySelector('#fit img'), show = () => [0, 120, 400].forEach(ms => setTimeout(() => { if (img.isConnected) showMarks(s); }, ms));
+  img.complete ? show() : img.addEventListener('load', show);
+}
+function showMarks(s) {          // open with every circled number in sight: shrink a tall picture if need be, then scroll to them
+  const box = $('fit'), img = box?.querySelector('img'); if (!img || !img.clientHeight || !s.marks.length || window.innerWidth <= 880) return;
+  const lo = Math.min(...s.marks.map(m => m.b[1])), hi = Math.max(...s.marks.map(m => m.b[3]));
+  const at = () => img.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+  const hidden = () => at() + lo * img.clientHeight < box.scrollTop || at() + hi * img.clientHeight > box.scrollTop + box.clientHeight;
+  if (!hidden()) return;
+  box.style.overflow = 'auto';
+  const span = (hi - lo) * img.clientHeight, room = box.clientHeight - 40;
+  if (span > room && !img.dataset.shrunk) { img.dataset.shrunk = 1; img.style.width = Math.floor(img.clientWidth * Math.max(.4, room / span)) + 'px'; LinkLines.draw(box.querySelector('.ll')); }
+  if (hidden()) box.scrollTop = Math.max(0, Math.min(at() + lo * img.clientHeight - 20, at() + hi * img.clientHeight + 20 - box.clientHeight));
+  tellScroll();
+}
+const tellScroll = () => { const box = $('fit'), more = $('more'); if (box && more) more.textContent = box.style.overflow === 'auto' && box.scrollHeight > box.clientHeight + 4 ? 'Scroll the picture to see the rest. ' : ''; };
+function fit() {          // the picture as large as the space allows, leaving room for the values the lines start from
+  const box = $('fit'); if (!box) return;
+  const r = ROW.get(ORDER[view.at]), s = r.shots[view.source] || r.shots[0], img = box.querySelector('img');
+  const [w, h] = s.size, count = new Set(s.marks.map(m => m.l)).size, room = !count ? 4 : count > 4 || window.innerWidth < 880 ? 82 : 56;
+  const tall = window.innerWidth > 880 ? Math.max(90, box.clientHeight - room) : 1e4;
+  let wide = Math.min(box.clientWidth - 4, tall * w / h, w * 1.7);
+  const scrolls = window.innerWidth > 880 && wide < w * .5;          // too small to read: show it larger and let this box scroll
+  if (scrolls) wide = Math.min(box.clientWidth - 24, w * .65);
+  box.style.overflow = scrolls ? 'auto' : 'hidden';
+  img.style.width = Math.floor(wide) + 'px'; img.style.height = 'auto';
+  requestAnimationFrame(tellScroll);
+}
+function batch() {
+  return `<div class="batch"><h2>The computer read every circled number on these. Do our numbers match, for the right outcome, trial and group?</h2>
+    ${view.ids.map((id, i) => { const r = ROW.get(id); return `<div class="brow" data-row="${esc(id)}"><button type="button" class="bad closer" data-closer="${esc(id)}">Look closer <kbd>${i + 1}</kbd></button><div class="bwhat"><b>${esc(r.trial)}</b><span>${esc(cap(swap(id, r.short || r.what)))}</span></div><div class="bnums"></div></div>`; }).join('')}</div>`;
+}
+function fillBatch() {
+  view.ids.forEach(id => {
+    const r = ROW.get(id), box = document.querySelector(`.brow[data-row="${CSS.escape(id)}"] .bnums`);
+    for (const c of columns(r)) {
+      const label = swap(id, c.label), m = label.match(/^(.*?)\s*(-?\d[\d,.]*(?: (?:of|to) -?\d[\d,.]*)*(?:%| years| months)?)$/);
+      const cell = document.createElement('div'); cell.className = 'bnum'; cell.style.setProperty('--c', c.colour);
+      cell.innerHTML = m ? `<span><small>${esc(m[1]) || '&nbsp;'}</small><strong>${esc(m[2])}</strong></span>` : `<strong>${esc(label)}</strong>`;
+      r.shots.forEach((s, i) => c.cells[i].slice(0, 1).forEach(mark => { const l = lens(s, mark, 50, r.shots.length > 2 ? 128 : 200); l.dataset.row = id; l.dataset.source = i; l.title = s.kind; cell.appendChild(l); }));
+      box.appendChild(cell);
+    }
+  });
+}
+function nextGroup() {          // as many waiting rows as fit; a row with many numbers takes two places
+  const out = []; let room = batchSize();
+  for (const id of waitingGroup()) { const size = columns(ROW.get(id)).length > 3 ? 2 : 1; if (out.length && size > room) break; out.push(id); room -= size; if (room <= 0) break; }
+  return out;
+}
+const unseenBelow = () => { const m = $('main'); return m.scrollHeight - m.clientHeight - m.scrollTop > 2; };
+function mapScreen() {
+  return `<div class="map">${DATA.sheets.map(s => `<div>${esc(s.title)}</div><div class="dots">${s.ids.map(id => { const a = me().items[id], at = ORDER.indexOf(id); return `<button type="button" data-go="${at}" class="${!done(id) ? '' : a.answer === 'signed off' ? 'done' : 'q'}" title="${esc(ROW.get(id).trial + ': ' + ROW.get(id).what)}">${at + 1}</button>`; }).join('')}</div>`).join('')}</div>`;
+}
+function summary() {
+  const items = Object.entries(me().items).filter(([id]) => ROW.has(id) && done(id)), bad = items.filter(([, a]) => a.answer !== 'signed off');
+  const shown = [...planted.keys()].filter(id => me().planted[id]), caught = shown.filter(id => me().planted[id] === 'caught').length;
+  return `<div class="panel"><h1>${finished() === units() ? 'All checked: save your file' : 'Not finished yet'}</h1>
+    <table class="sum"><tr><th>Matched</th><td>${items.length - bad.length} of ${DATA.rows.length}</td></tr><tr><th>Marked wrong</th><td>${bad.length}</td></tr>
+      <tr><th>Changed numbers caught the first time</th><td>${caught} of ${shown.length} met so far</td></tr><tr><th>Time spent</th><td>${Math.round(me().seconds / 60)} min</td></tr></table>
+    ${bad.length ? `<h2 style="margin-top:14px">What you marked wrong</h2><table class="sum">${bad.map(([id, a]) => `<tr><th><a href="#" data-go="${ORDER.indexOf(id)}">${esc(ROW.get(id).trial)}</a></th><td>${esc(ROW.get(id).what)}</td><td>${esc(a.note)}</td></tr>`).join('')}</table>` : ''}
+    <p class="note">Press "Save my file" at the top, then email the file back.</p></div>`;
+}
+
+// ------------------------------------------------------------------ drawing the page
+function bar() {
+  let h = '';
+  if (view.name === 'start') h = `<button class="yes" id="begin">${nameOk() && finished() ? 'Carry on' : 'Start'} <kbd>Enter</kbd></button>`;
+  else if (view.name === 'seen') h = '<button class="yes" id="seen-done">Continue <kbd>Enter</kbd></button>';
+  else if (view.name === 'dispute') h = '<button id="back">Back <kbd>←</kbd></button><b>Decide:</b>' + DATA.choices.map(([v, l], i) => `<button type="button" data-d="${v}" aria-pressed="${draft.decision === v}">${esc(l)} <kbd>${i + 1}</kbd></button>`).join('');
+  else if (view.name === 'batch') h = `<button class="yes ${Date.now() - shownAt < groupWait() ? 'wait' : ''}" id="agree-all">Agree with all ${view.ids.length} <kbd>Space</kbd></button><span class="meta">If any one of them needs a closer look, press its number first. ${waitingGroup().length} left in groups.</span>`;
+  else if (view.name === 'card') h = flagging ? `<div class="why"><b>What is wrong?</b>${WHY.map((w, i) => `<button type="button" class="bad" data-why="${esc(w)}">${esc(w)} <kbd>${i + 1}</kbd></button>`).join('')}<input id="other" placeholder="or type it, then Enter"><button type="button" id="cancel">Cancel <kbd>Esc</kbd></button></div>`
+    : `<button id="back">Back <kbd>←</kbd></button><button class="bad" id="wrong">Something is wrong <kbd>X</kbd></button><button class="yes ${Date.now() - shownAt < SETTLE ? 'wait' : ''}" id="approve">Matches <kbd>Space</kbd></button><button id="skip">Skip <kbd>→</kbd></button><span class="meta">Matches = number, outcome, trial and group all agree.</span>`;
+  else h = '<button class="yes" id="resume">Back to checking <kbd>Enter</kbd></button>';
+  $('bar').innerHTML = h + '<span id="msg" role="status"></span>';
+}
+function render() {
+  if (view.name !== 'start' && !nameOk()) view = {name: 'start', at: 0, source: 0};
+  const rules = $('main').querySelector('.rules'), keep = rules ? rules.scrollTop : 0;
+  $('main').innerHTML = {start, seen: seenScreen, dispute, card, batch, map: mapScreen, summary}[view.name]();
+  bar(); header();
+  if (view.name === 'card') fillCard();
+  if (view.name === 'batch') fillBatch();
+  if (view.name === 'dispute') { const now = $('main').querySelector('.rules'); now.scrollTop = keep; now.querySelector('.rule.now')?.scrollIntoView({block: 'nearest'}); }
+}
+function go(name, at = 0) {
+  view = {name, at, source: 0, ids: name === 'batch' ? nextGroup() : []}; flagging = false; shownAt = Infinity; if (name === 'dispute') loadDraft();
+  document.activeElement?.blur?.(); render(); $('main').scrollTop = 0;
+  if (name === 'batch') {          // time starts when every picture on the screen has been decoded
+    const mine = view.ids.join();
+    Promise.all(view.ids.flatMap(id => ROW.get(id).shots.map(s => { const i = new Image(); i.src = s.img; return i.decode().catch(() => {}); }))).then(() => {
+      if (view.name !== 'batch' || view.ids.join() !== mine) return;
+      shownAt = Date.now(); setTimeout(() => { if (view.ids.join() === mine) $('agree-all')?.classList.remove('wait'); }, groupWait());
+    });
+  }
+  if (name === 'card') {
+    const mine = ORDER[at];
+    $('stage').querySelector('img').decode().catch(() => {}).then(() => {
+      if (view.name !== 'card' || ORDER[view.at] !== mine) return;
+      fit(); shownAt = Date.now(); setTimeout(() => { if (ORDER[view.at] === mine) $('approve')?.classList.remove('wait'); }, SETTLE);
+    });
+  }
+}
+function nextValue(from) { for (let k = 1; k <= ORDER.length; k++) { const i = (from + k) % ORDER.length; if (!done(ORDER[i]) && !grouped(ORDER[i])) return i; } return -1; }
+const groupWait = () => SETTLE + 350 * view.ids.length;
+function forward(from) {          // groups of confirmed values first, then the values that need a closer look
+  if (waitingGroup().length) return go('batch');
+  const n = nextValue(from); return n >= 0 ? go('card', n) : go('summary');
+}
+function agreeAll() {
+  if (view.name !== 'batch' || Date.now() - shownAt < groupWait()) return;
+  if (window.innerWidth >= 880 && unseenBelow()) return say('Scroll down first: not every row on this screen is in sight.', true);
+  const hidden = view.ids.filter(open);
+  if (hidden.length) { hidden.forEach(id => me().planted[id] = 'missed'); save(); return say('Stop: one row on this screen was deliberately changed. Find it, press its number, then carry on.', true); }
+  view.ids.forEach(id => me().items[id] = {answer: 'signed off', note: 'agreed with the computer recommendation, on a screen of ' + view.ids.length, at: new Date().toISOString(), fingerprint: ROW.get(id).fingerprint, group: true});
+  save(); return forward(-1);
+}
+function closer(id) {
+  if (!view.ids.includes(id)) return;
+  me().closer ||= {}; me().closer[id] = true;
+  if (open(id)) { me().planted[id] = me().planted[id] === 'missed' ? 'missed-fixed' : 'caught'; save(); go('card', ORDER.indexOf(id)); return say('Found it: that number had been deliberately changed. The true one is shown now. Check it and answer.'); }
+  save(); return go('card', ORDER.indexOf(id));
+}
+function agreeDispute() {
+  const d = DATA.disputes[view.at];
+  draft.rules = {...d.rec.rules}; draft.reason = d.rec.reason; draft.typed = true; render(); return decide(d.rec.decision);          // the reason box must show it before it is read
+}
+function onward() {
+  const d = DATA.disputes.findIndex(x => !decided(x)); if (d >= 0) return go(me().seen ? 'dispute' : 'seen', me().seen ? d : 0);
+  return forward(-1);
+}
+function begin() {
+  if ($('who')) { store.who = $('who').value; save(); }
+  if (!nameOk()) { $('listed').textContent = 'Give your first and last name.'; return; }
+  plant(); onward();
+}
+function answer(id, a, note) {
+  me().items[id] = {answer: a, note, at: new Date().toISOString(), fingerprint: ROW.get(id).fingerprint}; save();
+  return forward(view.at);
+}
+function approve() {
+  if (Date.now() - shownAt < SETTLE) return;
+  const id = ORDER[view.at];
+  if (open(id)) { me().planted[id] = 'missed'; save(); return say('Stop: a number here was deliberately changed. Compare again, then press X.', true); }
+  answer(id, 'signed off', 'checked against the source');
+}
+function wrong() {
+  const id = ORDER[view.at];
+  if (open(id)) {          // a changed number was found: show the true one and ask for a fresh look
+    me().planted[id] = me().planted[id] === 'missed' ? 'missed-fixed' : 'caught'; save(); go('card', view.at);
+    return say('Found it: that number had been deliberately changed. The true one is shown now. Check it and answer again.');
+  }
+  flagging = true; bar();
+}
+function cancel() { flagging = false; bar(); }
+function flag(note) { if (note.trim().length < 3) return say('Say what is wrong.'); answer(ORDER[view.at], 'query', note.trim()); }
+function rule(id, v) {
+  draft.rules[id] = v;
+  const i = DATA.questions.findIndex(q => q.id === id), left = DATA.questions.findIndex((q, k) => k > i && !draft.rules[q.id]);
+  draft.cursor = left >= 0 ? left : Math.min(i + 1, DATA.questions.length - 1);
+  if (!draft.typed) draft.reason = autoReason();
+  render(); $('main').querySelector('.shots').scrollTop = 0;
+}
+function decide(choice) {
+  const d = DATA.disputes[view.at]; draft.decision = choice; draft.reason = $('reason').value.trim();
+  const unanswered = DATA.questions.filter(q => !draft.rules[q.id]).length;
+  if (choice === 'pool' && unanswered) { bar(); return say('Answer all six rules before pooling.'); }
+  const needs = choice !== 'pool' || Object.values(draft.rules).some(v => v !== 'yes');
+  if (needs && draft.reason.length < 3) { bar(); say('Type a short reason, then press Enter.'); return $('reason').focus(); }
+  me().disputes[d.id] = {decision: choice, reason: draft.reason, answers: {...draft.rules}, seen_results: me().seen?.[d.id] ? 'yes' : 'no', saw_ai: advised() ? 'yes' : 'no', at: new Date().toISOString(), fingerprint: d.fingerprint}; save();
+  const n = DATA.disputes.findIndex(x => !decided(x)); if (n >= 0) return go('dispute', n);
+  return forward(-1);
+}
+function back() {
+  if (view.name === 'card') return view.at > 0 && go('card', view.at - 1);
+  if (view.name === 'dispute') return view.at > 0 ? go('dispute', view.at - 1) : go('seen');
+}
+function showSource(i) { view.source = i; document.querySelectorAll('.src[data-source]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.source === i)); drawStage(); }
+function picture(src, title, entries) {
+  const box = document.createElement('div'); box.className = 'overlay';
+  box.innerHTML = `<div><button data-close="1">Close <kbd>Esc</kbd></button> <b>${esc(title)}</b><div class="all"><img src="${src}" alt="${esc(title)}"></div></div>`;
+  document.body.appendChild(box);
+  if (!entries) return;
+  const all = box.querySelector('.all'), show = () => {
+    const got = (window.EVIDENCE || []).filter(e => entries.includes(e.id) && e.page);
+    for (const e of got) all.insertAdjacentHTML('beforeend', `<p class="meta">The whole page: ${esc(e.caption)}</p><img src="${e.page}" alt="Whole page">`);
+    if (!got.length) all.insertAdjacentHTML('beforeend', '<p class="meta">No whole-page picture is available here (either none is held for this value, or the two evidence files are not beside this page). Use "open the source".</p>');
+  };
+  if (window.EVIDENCE_PRIVATE_LOADED) return show();
+  const s = document.createElement('script'); s.src = 'evidence_private_DO_NOT_SHARE.js';
+  s.onload = s.onerror = () => { window.EVIDENCE_PRIVATE_LOADED = true; const best = new Map(); for (const e of window.EVIDENCE || []) if (!best.has(e.id) || e.img) best.set(e.id, e); window.EVIDENCE = [...best.values()]; show(); };
+  document.body.appendChild(s);
+}
+function zoom() { const r = ROW.get(ORDER[view.at]), s = r.shots[view.source] || r.shots[0]; picture(s.img, `${r.trial}: ${swap(r.id, r.what)}`, r.entries); }
+function file() {
+  const m = me(), name = who(), as = store.role;
+  const valueChecks = DATA.rows.filter(r => r.check && done(r.id)).map(r => { const a = m.items[r.id], ok = a.answer === 'signed off'; return {item_id: r.id, ...r.check, answer: ok ? 'differs as explained' : 'does not match', checked_by: name, checked_at: a.at, note: ok ? '' : a.note}; });
+  const signoffs = DATA.rows.filter(r => !r.check && done(r.id)).map(r => ({item_id: r.id, answer: m.items[r.id].answer, member: name, role: as, signed_at: m.items[r.id].at, note: m.items[r.id].note, values: r.values, fingerprint: r.fingerprint, confirmed: m.items[r.id].answer === 'signed off' ? DATA.confirmed : ''}));
+  const screening = DATA.disputes.filter(decided).map(d => { const a = m.disputes[d.id]; return {record_id: d.id, decision: a.decision, reason: a.reason, rules: DATA.questions.filter(q => a.answers[q.id]).map(q => q.id + '=' + a.answers[q.id]).join(';'), member: name, role: as, seen_results: a.seen_results, saw_ai: a.saw_ai || 'no', decided_at: a.at, fingerprint: d.fingerprint}; });
+  const shown = [...planted.keys()].filter(id => m.planted[id]);
+  return {kind: 'hf14-check', reviewer: name, role: as, started: m.started, saved: new Date().toISOString(), signoffs, screening, value_checks: valueChecks,
+    session: {seconds: Math.round(m.seconds), recommendations: advised() ? 'shown' : 'hidden', agreed_on_group_screens: Object.values(m.items).filter(a => a.group).length, planted_met: shown.length, planted_caught_first_time: shown.filter(id => m.planted[id] === 'caught').length, planted_total: planted.size}};
+}
+function exportFile() {
+  const f = file(); if (!f.signoffs.length && !f.screening.length && !f.value_checks.length) return say('Nothing to save yet.');
+  const url = URL.createObjectURL(new Blob([JSON.stringify(f, null, 1)], {type: 'application/json'})), l = document.createElement('a');
+  l.href = url; l.download = `hf14_check_${DATA.part ? 'file' + DATA.part + '_' : ''}${who().toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  say(`Saved ${f.screening.length} screening decisions and ${f.signoffs.length + f.value_checks.length} values to your Downloads folder.`);
+}
+
+// ------------------------------------------------------------------ mouse and keys
+document.addEventListener('click', e => {
+  lastInput = Date.now();
+  const t = e.target;
+  if (t.closest('.overlay')) { if (t.closest('[data-close]') || t.classList.contains('overlay')) t.closest('.overlay').remove(); return; }
+  if (t.tagName === 'IMG' && t.closest('.stage')) return zoom();
+  if (t.tagName === 'IMG' && t.closest('.shots')) return picture(t.src, t.alt);
+  if (t.classList.contains('lens')) { if (view.name === 'batch') { const r = ROW.get(t.dataset.row); return picture(r.shots[+t.dataset.source].img, `${r.trial}: ${swap(r.id, r.what)}`, r.entries); } if (+t.dataset.source !== view.source) showSource(+t.dataset.source); return zoom(); }
+  const again = t.closest('[data-dispute]'); if (again) { e.preventDefault(); return go('dispute', +again.dataset.dispute); }
+  const jump = t.closest('[data-go]'); if (jump) { e.preventDefault(); return go('card', +jump.dataset.go); }
+  const b = t.closest('button');
+  if (!b) { const q = t.closest('.rule'); if (q && view.name === 'dispute') { draft.cursor = +q.dataset.q; render(); } return; }
+  if (b.id === 'begin') return begin();
+  if (b.id === 'seen-done') { me().seen ||= {}; save(); return onward(); }
+  if (b.id === 'approve') return approve();
+  if (b.id === 'agree-all') return agreeAll();
+  if (b.id === 'agree-rec') return agreeDispute();
+  if (b.dataset.closer !== undefined) return closer(b.dataset.closer);
+  if (b.id === 'wrong') return wrong();
+  if (b.id === 'cancel') return cancel();
+  if (b.id === 'skip') return go('card', (view.at + 1) % ORDER.length);
+  if (b.id === 'back') return back();
+  if (b.id === 'export') return exportFile();
+  if (b.id === 'tomap') return go('map');
+  if (b.id === 'end') return go('summary');
+  if (b.id === 'resume') return onward();
+  if (b.dataset.why !== undefined) return flag(b.dataset.why);
+  if (b.dataset.source !== undefined) { b.blur(); return showSource(+b.dataset.source); }
+  if (b.dataset.rule) return rule(b.dataset.rule, b.dataset.v);
+  if (b.dataset.d) return decide(b.dataset.d);
+});
+document.addEventListener('input', e => { lastInput = Date.now(); if (e.target.id === 'who') { store.who = e.target.value; save(); } if (e.target.id === 'reason') { draft.reason = e.target.value; draft.typed = e.target.value !== ''; } });
+document.addEventListener('change', e => {
+  if (e.target.id === 'recs') { store.recs = e.target.checked; save(); return render(); }
+  
+  if (e.target.dataset.seen) { me().seen ||= {}; me().seen[e.target.dataset.seen] = e.target.checked; save(); }
+});
+document.addEventListener('keydown', e => {
+  lastInput = Date.now();
+  const box = document.querySelector('.overlay'); if (box) { if (e.key === 'Escape' || e.key.toLowerCase() === 'z') box.remove(); e.preventDefault(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const typing = e.target.matches('input:not([type=checkbox]),textarea,select'), k = e.key.toLowerCase(), one = k.length === 1;
+  if (typing) {
+    if (e.key === 'Enter' && e.target.id === 'other') flag(e.target.value);
+    else if (e.key === 'Enter' && e.target.id === 'reason') { e.preventDefault(); if (draft.decision) decide(draft.decision); else say('Choose a decision (1 to 4).'); }
+    else if (e.key === 'Enter' && view.name === 'start') begin();
+    else if (e.key === 'Escape') { e.target.blur(); if (flagging) cancel(); }
+    return;
+  }
+  if (e.repeat && (e.key === ' ' || e.key === 'Enter')) return e.preventDefault();          // holding a key down approves nothing
+  if (e.key === 'Enter' && e.target.matches('button,a')) return;
+  if (view.name === 'start') { if (e.key === 'Enter') begin(); return; }
+  if (view.name === 'seen') { if (e.key === 'Enter') { me().seen ||= {}; save(); onward(); } return; }
+  if (view.name === 'map' || view.name === 'summary') { if (e.key === 'Enter' || k === 'm') onward(); return; }
+  if (view.name === 'dispute') {
+    const q = DATA.questions[Math.min(draft.cursor, DATA.questions.length - 1)];
+    if (e.key === 'Enter' && advised()) { e.preventDefault(); return agreeDispute(); }
+    if (one && 'ynu'.includes(k)) return rule(q.id, {y: 'yes', n: 'no', u: 'unclear'}[k]);
+    if (one && '1234'.includes(k)) { e.preventDefault(); return decide(DATA.choices[+k - 1][0]); }          // or the digit lands in the reason box
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); draft.cursor = Math.max(0, Math.min(DATA.questions.length - 1, draft.cursor + (e.key === 'ArrowUp' ? -1 : 1))); return render(); }
+    if (e.key === 'ArrowLeft') return back();
+    if (k === 'm') return go('map');
+    return;
+  }
+  if (view.name === 'batch') {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); return agreeAll(); }
+    if (one && /[1-9]/.test(k) && view.ids[+k - 1]) { e.preventDefault(); return closer(view.ids[+k - 1]); }
+    if (k === 'm') return go('map');
+    return;
+  }
+  if (flagging) { if (one && '1234'.includes(k)) return flag(WHY[+k - 1]); if (e.key === 'Escape') cancel(); return; }
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); return approve(); }
+  if (k === 'x' || k === 'f') { e.preventDefault(); return wrong(); }
+  if (k === 'm') return go('map');
+  if (k === 'z') return zoom();
+  if (e.key === 'ArrowLeft') return back();
+  if (e.key === 'ArrowRight') return go('card', (view.at + 1) % ORDER.length);
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); const n = ROW.get(ORDER[view.at]).shots.length; return showSource((view.source + (e.key === 'ArrowUp' ? n - 1 : 1)) % n); }
+});
+window.addEventListener('resize', () => { if (view.name === 'card') fit(); });
+if (window.ResizeObserver) new ResizeObserver(() => { if (view.name === 'card') fit(); }).observe($('main'));
+setInterval(() => {          // time counts only while the reviewer is working
+  if (document.hidden || !nameOk() || !['card', 'dispute', 'batch'].includes(view.name) || Date.now() - lastInput > 90000) return;
+  me().seconds += 1; if (view.name === 'card') me().valueSeconds = (me().valueSeconds || 0) + 1;
+  if (me().seconds % 5 < 1) save(); header();
+}, 1000);
+if (nameOk()) plant();
+render();
+</script>
+</body>
+</html>

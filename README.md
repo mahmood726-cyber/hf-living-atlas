@@ -9,6 +9,7 @@ Protocols for linked systematic reviews and meta-analyses of drug treatments for
 | [HF-14 intravenous iron: review protocol](reviews/HF-14-iv-iron/PROTOCOL.md) | 1.0 | Registered here; not independently reviewed |
 | [HF-14 search strategy](reviews/HF-14-iv-iron/search/SEARCH.md) | 1.0 | Registered before the screening-set run; not peer reviewed |
 | [HF-14 amendment 1: tight search and AI second screener](reviews/HF-14-iv-iron/AMENDMENT-1.md) | 1.1 | Registered before any screening |
+| [HF-14 amendment 2: two people confirm AI-read data](reviews/HF-14-iv-iron/AMENDMENT-2-DRAFT.md) | draft | Not approved, not registered |
 | [AI screener calibration](reviews/HF-14-iv-iron/AI_CALIBRATION.md) | 1 | Registered check not met; AI not used |
 
 Protocol lead and guarantor: Bilaal Dar.
@@ -22,6 +23,7 @@ These tools are not part of the registered protocol and have not yet been used b
 | Step | Build | Compare | Browser test |
 |---|---|---|---|
 | Screening | `scripts/build_screening.py` | `scripts/reconcile.py` | `tests/test_screening.py` |
+| Data checking (replaces typing, if amendment 2 is approved) | `scripts/build_all_checks.sh` (`scripts/build_check.py`) | `scripts/reconcile_check.py` | `tests/test_check.py`, `tests/test_reconcile_check.py` |
 | Data extraction | `scripts/build_extraction.py` | `scripts/reconcile_extraction.py` | `tests/test_extraction.py` |
 | Risk of bias (RoB 2) | `scripts/build_riskofbias.py` | `scripts/reconcile_extraction.py` | `tests/test_riskofbias.py` |
 
