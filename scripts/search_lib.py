@@ -124,3 +124,17 @@ SENSE = ('deficien*[tiab] OR intravenous*[tiab] OR "IV"[tiab] OR infusion*[tiab]
          'OR anaemia[tiab] OR anemic[tiab] OR anaemic[tiab] OR ferritin[tiab] OR transferrin[tiab]')
 DRUG_FINAL = f"({NAMES} OR (({IRON}) AND ({SENSE})))"
 Q_FINAL = f"{HF_V1} AND {DRUG_FINAL}"
+
+# ---- version 1.1 (tight): named intravenous or deficiency wording, a trial filter, reviews and commentary removed ----
+IV_V11 = ('("ferric carboxymaltose"[tiab] OR "ferric derisomaltose"[tiab] OR "iron isomaltoside"[tiab] OR "iron sucrose"[tiab] OR '
+          '"iron dextran"[tiab] OR "ferric gluconate"[tiab] OR "iron gluconate"[tiab] OR ferumoxytol[tiab] OR Ferinject[tiab] OR '
+          'Venofer[tiab] OR Injectafer[tiab] OR Monofer[tiab] OR Ferrlecit[tiab] OR "intravenous iron"[tiab] OR "iv iron"[tiab] OR '
+          '"parenteral iron"[tiab] OR "iron deficiency"[tiab] OR "iron deficient"[tiab] OR ((iron[tiab] OR ferric[tiab]) AND '
+          '(intravenous*[tiab] OR parenteral*[tiab] OR infusion*[tiab])) OR "Anemia, Iron-Deficiency"[Mesh] OR "ferric carboxymaltose"[nm])')
+# PubMed precision-maximising randomised-trial filter after the Cochrane Handbook strategy, with the spelling "randomised" added
+RCT_V11 = ('((randomized controlled trial[pt] OR controlled clinical trial[pt] OR randomized[tiab] OR randomised[tiab] OR placebo[tiab] OR '
+           'clinical trials as topic[mesh:noexp] OR randomly[tiab] OR trial[ti]) NOT (animals[mh] NOT humans[mh]))')
+NOT_REPORTS = ('((review[pt] OR meta-analysis[pt] OR editorial[pt] OR comment[pt] OR guideline[pt] OR systematic[sb]) '
+               'NOT randomized controlled trial[pt])')
+Q_V11 = f"{HF_V1} AND {IV_V11} AND {RCT_V11} NOT {NOT_REPORTS}"
+HF_WORDS = r"heart failure|cardiac failure|HFrEF|HFpEF|HFmrEF|cardiomyopathy|ventricular (systolic )?dysfunction|cardiac insufficiency"

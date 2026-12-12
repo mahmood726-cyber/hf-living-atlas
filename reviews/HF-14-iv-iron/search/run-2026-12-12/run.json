@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-12-12T10:04:51+00:00",
+  "pubmed_records": 3230,
+  "pubmed_records_in_master_draft_query": 1467,
+  "ctgov_query_a": 86,
+  "ctgov_query_b": 230,
+  "ctgov_union": 233,
+  "ctgov_studies_also_named_in_a_pubmed_record": 36,
+  "raw_file_sha256": {
+    "pubmed_000.xml": "8d21576114df2f4cc4296ecbccdf18946bb8679465c0eee8023a9fd117c46c93",
+    "pubmed_001.xml": "324b1bcb12eebd29c9c41514a79e2c67ddfdda602992faeb96c7e83f4786d9b5",
+    "pubmed_002.xml": "191dbd4604c6afd62ea8ed9b8a3932214900da675b8c1c48a2e0c003d66a2211",
+    "pubmed_003.xml": "e34176e011e2a0f3bbea33a7b7858647638add3fb18c89a20500ea61fcbb62b8",
+    "pubmed_004.xml": "18309f7cc2476df7fe4f8c2275feb4d700d60a0810c461f22f5cb0d00dad2785",
+    "pubmed_005.xml": "6720b213975d4410ecbadc87f13764d3ccc052ec92c4015e546dcdd3406096ec",
+    "pubmed_006.xml": "db962c63105f00f68da9404d678bf2a36ad102e20f3760ecf6c37ffc2f23e056",
+    "pubmed_007.xml": "f435b498573567e923f446f5aa3e822d6c05af8d24552fffae3aada7f8125371",
+    "pubmed_008.xml": "b3ca8871b3d0129dee64588a7433509ece81f2d936f29b2d03b8a44df4a1b8db",
+    "pubmed_009.xml": "a748e5a4ad328b9c467b31ec303c5ae060adf600bdf13924b94162dfd09d47ac",
+    "pubmed_010.xml": "0a68a660a6dcde6807268719050d71c876e001030b74cfa95a8dd8d67e260d21",
+    "pubmed_011.xml": "9a2dc9cf8ffc0cd729eee29d3245b4bae0fc2c047795290845fc265aa334d7a6",
+    "pubmed_012.xml": "2f8f8fe1ca599cdd7f48afbfe9637d15028883b973664d3948aacee006c68da4",
+    "pubmed_013.xml": "ca3586ea58d3ff3c474de8c98479943ffbccc005f9cce9aa282488167b9505b0",
+    "pubmed_014.xml": "36ba3c44cffc3888eb564c0f1b089e27f25f3224c4c5e0117d48c1e608fdfbd9",
+    "pubmed_015.xml": "96dde434457b98b8edbd8b9acf1f65ba0a0b18c17b56c0fdce5dac14048d90da",
+    "pubmed_016.xml": "7fe07edde12ee438592cb85c977a8d4737c6f9034b2a16595bef7af8fd4a64b4",
+    "ctgov.json": "1bf9165ebef668c2a7030448217bb89bb2b332bac15c1b23b077a0702ba1ad87"
+  }
+}

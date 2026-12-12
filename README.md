@@ -8,6 +8,7 @@ Protocols for linked systematic reviews and meta-analyses of drug treatments for
 | [Master registration record and amendment 1](master/REGISTRATION.md) | 1 | Registered |
 | [HF-14 intravenous iron: review protocol](reviews/HF-14-iv-iron/PROTOCOL.md) | 1.0 | Registered here; not independently reviewed |
 | [HF-14 search strategy](reviews/HF-14-iv-iron/search/SEARCH.md) | 1.0 | Registered before the screening-set run; not peer reviewed |
+| [HF-14 amendment 1: tight search and AI second screener](reviews/HF-14-iv-iron/AMENDMENT-1.md) | 1.1 | Registered before any screening |
 
 Protocol lead and guarantor: Bilaal Dar.
 
