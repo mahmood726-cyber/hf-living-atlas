@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understand risk of bias</title>
+<style>
+  body{font:16px/1.5 "Segoe UI",system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:16px;color:#1c1c1c}
+  h1{margin:4px 0} h2{margin:22px 0 6px}
+  .box{background:#eaf2fb;border-left:6px solid #0b4f9c;padding:8px 14px}
+  .flow{display:flex;gap:0;align-items:stretch;flex-wrap:wrap;margin:8px 0}
+  .step{flex:1 1 160px;border:2px solid #222;border-radius:10px;padding:8px;margin:4px 14px 4px 0;position:relative;background:#fffdf2}
+  .step:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;width:18px;border-top:5px solid #f2b600}
+  .step b{display:block} .step span{font-size:13px;color:#444}
+  .tri{display:flex;gap:10px;flex-wrap:wrap}
+  .tri div{flex:1 1 220px;border-radius:8px;padding:8px 12px;border:3px solid}
+  .card{border:1px solid #bbb;border-radius:8px;padding:10px 14px;margin:10px 0}
+  .paper{background:#fff;border:1px solid #999;padding:8px 12px;font-family:Georgia,serif;margin:6px 0}
+  .paper mark{background:#ffe45c}
+  button{font:inherit;padding:4px 12px;margin:3px 4px 3px 0;border:1px solid #888;border-radius:5px;background:#fff;cursor:pointer}
+  button.right{background:#2e9e4f;color:#fff}button.wrong{background:#c62828;color:#fff}
+  .why{display:none;padding:6px 10px;border-radius:6px;background:#f3f3f3}
+  img{max-width:100%;border:1px solid #888}
+  table{border-collapse:collapse;margin:8px 0}td{border:1px solid #bbb;padding:4px 10px}
+</style>
+</head>
+<body>
+<h1>Understand risk of bias (RoB 2) in 5 minutes</h1>
+<div class="box">
+<p><b>Bias</b> is something in how a trial was run or reported that pushes the result one way, away from the truth. A risk-of-bias assessment does <b>not</b> ask whether iron works, or whether the trial was large. It asks: <b>can I trust this number?</b></p>
+<p>You judge it for a result (for example deaths), because a trial can be trustworthy for one outcome and not for another. Not knowing who got iron matters little for death, and a lot for how tired a patient says they feel.</p>
+</div>
+
+<h2>Follow one patient through a trial: five places where bias gets in</h2>
+<div class="flow">
+  <div class="step"><b>1 Randomisation</b><span>Was the group decided by chance, and hidden until the patient was enrolled?</span></div>
+  <div class="step"><b>2 Sticking to plan</b><span>Did knowing the group change what people did? Were patients counted where they were put?</span></div>
+  <div class="step"><b>3 Missing data</b><span>Do we know what happened to nearly everyone?</span></div>
+  <div class="step"><b>4 Measurement</b><span>Was the outcome measured the same way, by people who could not be swayed?</span></div>
+  <div class="step"><b>5 Reporting</b><span>Is this the result they planned to report?</span></div>
+</div>
+
+<h2>Answering the questions</h2>
+<table>
+<tr><td><b>Yes / No</b></td><td>The paper (or protocol, registry) says so clearly.</td></tr>
+<tr><td><b>Probably yes / Probably no</b></td><td>Not stated outright, but you can reasonably tell. Say why in the note.</td></tr>
+<tr><td><b>No information</b></td><td>Nothing lets you tell. Do not use it just because you are unsure.</td></tr>
+</table>
+<p><b>Watch the direction.</b> For some questions "Yes" is good (1.1: was it random?) and for others "Yes" is bad (1.3: was there a suspicious imbalance?). Read each question slowly.</p>
+
+<h2>Then judge each domain</h2>
+<div class="tri">
+  <div style="border-color:#2e9e4f"><b>Low risk</b><br>No real way for bias to have crept in.</div>
+  <div style="border-color:#c99a00"><b>Some concerns</b><br>A gap or weakness, but no good reason to think the result is wrong.</div>
+  <div style="border-color:#c62828"><b>High risk</b><br>Good reason to think the result could be wrong.</div>
+</div>
+
+<h2>Practise: a made-up trial</h2>
+<p>These sentences are invented. Choose an answer; you will see why straight away.</p>
+<div id="practice"></div>
+<p id="score"><b></b></p>
+
+<h2>What the working page looks like</h2>
+<p>/*SHOT*/</p>
+<p>Questions and guidance: RoB 2 cribsheet, 22 August 2019, Higgins, Savovi&#263;, Page and Sterne, CC BY-NC-ND 4.0, <a href="rob2/rob2-cribsheet.pdf">included here</a>. The plain-language explanations are ours; where they differ, the cribsheet is right.</p>
+<script>
+"use strict";
+const ITEMS = [
+  ["1.1 Was the allocation sequence random?", "Patients were <mark>allocated to iron or placebo on alternate days</mark> of admission.", ["Yes", "No", "No information"], "No", "Alternate days is predictable, not chance."],
+  ["1.2 Was the allocation hidden until patients were enrolled?", "Randomisation used a <mark>central web system</mark> run by an independent company.", ["Yes", "Probably no", "No information"], "Yes", "The person enrolling cannot see what comes next."],
+  ["1.3 Do baseline differences suggest a problem with randomisation?", "Baseline characteristics <mark>were well balanced</mark> (mean age 68 and 69 years).", ["Yes", "No", "No information"], "No", "Here No is the reassuring answer: no suspicious imbalance."],
+  ["2.1 Did patients know their group?", "Iron and saline were given in <mark>black syringes behind a curtain</mark> by staff who did nothing else in the trial.", ["Yes", "Probably no", "No information"], "Probably no", "The colour of iron was hidden, so patients very likely did not know."],
+  ["2.6 Was the analysis suitable for the effect of being assigned?", "Results are for the <mark>per-protocol population</mark>: patients who received every planned dose.", ["Yes", "No", "No information"], "No", "Per-protocol drops people according to what happened after randomisation."],
+  ["3.1 Were walk-test results available for nearly all patients?", "Of 200 randomised, <mark>6-minute walk distance at 24 weeks was available in 138</mark>.", ["Yes", "No", "No information"], "No", "About 3 in 10 are missing."],
+  ["4.3 For all-cause death, did the outcome assessors know the group?", "Deaths were <mark>reviewed by a committee unaware of treatment assignment</mark>.", ["Yes", "No", "No information"], "No", "A blinded committee is the assessor."],
+  ["5.1 Was the analysis the planned one?", "The paper mentions <mark>no protocol, analysis plan or registration</mark>, and you find none.", ["Yes", "No", "No information"], "No information", "With nothing to compare against, you cannot tell either way."],
+];
+let done = 0, first = 0;
+ITEMS.forEach(([q, text, options, right, why]) => {
+  const card = document.createElement("div"); card.className = "card";
+  card.innerHTML = "<b></b><div class='paper'></div><div class='opts'></div><div class='why'></div>";
+  card.querySelector("b").textContent = q; card.querySelector(".paper").innerHTML = text;
+  let tried = false;
+  options.forEach(o => {
+    const b = document.createElement("button"); b.textContent = o;
+    b.addEventListener("click", () => {
+      const ok = o === right;
+      b.className = ok ? "right" : "wrong";
+      const w = card.querySelector(".why"); w.style.display = "block";
+      w.textContent = ok ? "Right. " + why : "Not this one. " + why;
+      if (!tried) { done++; if (ok) first++; tried = true; document.querySelector("#score b").textContent = first + " of " + done + " right first time"; }
+    });
+    card.querySelector(".opts").append(b);
+  });
+  document.getElementById("practice").append(card);
+});
+</script>
+</body>
+</html>

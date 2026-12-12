@@ -45,7 +45,7 @@ def compare(files):
     trials = defaultdict(dict)
     for p in files:
         rows = read(p)
-        if len({read(f)[0]["form"] == "rob1" for f in files}) != 1:
+        if len({read(f)[0]["form"].startswith("rob") for f in files}) != 1:
             sys.exit("STOP: compare extraction files and risk-of-bias files separately.")
         trial, who = rows[0]["trial"], " ".join(rows[0]["extractor"].lower().split())
         if who in trials[trial]:

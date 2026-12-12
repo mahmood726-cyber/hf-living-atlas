@@ -28,8 +28,12 @@ These tools are not part of the registered protocol and have not yet been used b
 The risk-of-bias pages ask domains 3 to 5 once for each of five outcome groups. The protocol says per outcome; this grouping
 awaits the lead's decision and would be registered as an amendment before use.
 
+The highlighted sentences in those pages are found by word matching; they can miss things and are not a judgement.
+The plain-language explanations are ours and have not been checked by anyone else.
+
 RoB 2 signalling questions: Higgins, Savović, Page and Sterne, 22 August 2019, https://www.riskofbias.info,
-CC BY-NC-ND 4.0. That wording is not covered by the licences below.
+CC BY-NC-ND 4.0. That wording is not covered by the licences below. To build the pages, download the cribsheet there and
+pass its path to the build script; it is not stored in this repository.
 
 **How the dates can be checked.** Each registration is a tagged GitHub release; GitHub records when the release was published.
 `SHA256SUMS.txt` gives the fingerprint of every registered file. These releases are the registration; no PROSPERO or OSF registration is planned.

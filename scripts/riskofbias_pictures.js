@@ -11,7 +11,7 @@ async function findPictures() {
   }
   askForZip("");
 }
-function showPages() { buildPages(); if (key) rings(); }
+function showPages() { buildPages(); if (ready) render(true); }
 
 function askForZip(problem) {
   const input = el("input", {type: "file", accept: ".zip", id: "zipfile", on: {change: e => { if (e.target.files[0]) fromZip(e.target.files[0]); }}});

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk of bias</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.4 "Segoe UI",system-ui,sans-serif;color:#1c1c1c;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#eef0ee}
+  header{display:flex;gap:10px;align-items:center;padding:5px 12px;background:#fff;border-bottom:2px solid #222;white-space:nowrap}
+  header b{font-size:16px} header .sp{flex:1}
+  button{font:inherit;padding:3px 9px;border:1px solid #888;border-radius:5px;background:#fff;cursor:pointer}
+  button.go{background:#13733b;border-color:#13733b;color:#fff;font-weight:600}
+  a{color:#0b4f9c}
+  #warn{display:none;background:#a40000;color:#fff;padding:5px 12px;font-weight:600}
+  main{flex:1;display:flex;min-height:0}
+  #left{flex:1 1 55%;display:flex;flex-direction:column;min-width:0;background:#3a434c}
+  #pagebar{display:flex;gap:4px;padding:4px 8px;background:#2c333b;color:#fff;flex-wrap:wrap;align-items:center;font-size:12px}
+  #pagebar button{padding:0 7px;font-size:12px} #pagebar button.hit{background:#ffe45c}
+  #pages{flex:1;overflow:auto;padding:8px}
+  .page{position:relative;margin:0 auto 10px;background:#fff;cursor:pointer}
+  .page img{width:100%;height:100%;display:block}
+  .page .tag{position:absolute;left:0;top:0;background:#222;color:#fff;font-size:11px;padding:1px 6px}
+  .hl{position:absolute;background:rgba(255,214,0,.34);pointer-events:none;border-bottom:2px solid #e0a800}
+  .hl.first{background:rgba(255,214,0,.55)}
+  .num{position:absolute;transform:translate(-105%,-10%);background:#f2b600;border:1px solid #222;border-radius:50%;width:19px;height:19px;font-size:12px;font-weight:700;text-align:center;line-height:17px;pointer-events:none}
+  .ev{position:absolute;border:3px solid #13733b;border-radius:4px;background:rgba(19,115,59,.14);pointer-events:none}
+  .ev i{position:absolute;right:-3px;top:-17px;background:#13733b;color:#fff;font:700 11px/15px "Segoe UI",sans-serif;padding:0 5px;font-style:normal}
+  #right{flex:1 1 45%;display:flex;flex-direction:column;min-width:420px;background:#fff;border-left:2px solid #222}
+  #tabs,#groups{display:flex;flex-wrap:wrap;gap:4px;padding:5px 10px;border-bottom:1px solid #ccc}
+  #tabs button.on,#groups button.on{background:#222;color:#fff;border-color:#222}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px;border:1px solid #666;background:#fff}
+  .dot.g{background:#2e9e4f}.dot.a{background:#f2b600}.dot.r{background:#c62828}
+  #panel{flex:1;overflow:auto;padding:0 12px 50vh}
+  h2{font-size:16px;margin:8px 0 2px}
+  .what{background:#eaf2fb;border-left:5px solid #0b4f9c;padding:5px 9px;margin:4px 0}
+  .what small{display:block;color:#444}
+  .card{border:1px solid #bbb;border-radius:8px;padding:6px 9px;margin:7px 0;cursor:pointer}
+  .card.on{border:3px solid #f2b600;background:#fffdf2;cursor:default}
+  .card.off{opacity:.5;cursor:default}
+  .card .plain{font-weight:700} .card .official{color:#555;font-size:12px}
+  .card .more{display:none;margin-top:4px} .card.on .more{display:block}
+  .yn{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0;font-size:13px}
+  .yn div{border-radius:5px;padding:3px 7px;background:#f1f1f1}
+  .places button{margin:2px 3px 2px 0;background:#ffe45c;border-color:#c99a00}
+  .ans{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  .ans button{min-width:44px} .ans button.sel{background:#222;color:#fff;border-color:#222;font-weight:700}
+  .quote{font-size:12px;overflow-wrap:anywhere;border-left:4px solid #13733b;padding-left:6px;margin-top:4px;color:#234}
+  .judge button{font-weight:700;padding:6px 14px;border-width:2px}
+  .judge button[data-v="Low risk"]{border-color:#2e9e4f}.judge button[data-v="Some concerns"]{border-color:#c99a00}.judge button[data-v="High risk"]{border-color:#c62828}
+  .judge button.sel[data-v="Low risk"]{background:#2e9e4f;color:#fff}.judge button.sel[data-v="Some concerns"]{background:#f2b600;color:#000}.judge button.sel[data-v="High risk"]{background:#c62828;color:#fff}
+  details img{width:100%;border:1px solid #999;margin-top:4px}
+  textarea{font:inherit;width:100%;min-height:40px;padding:4px}
+  svg#line{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+  #gate{position:fixed;inset:0;background:rgba(20,20,20,.75);z-index:10;display:flex;align-items:center;justify-content:center}
+  #gate>div{background:#fff;border-radius:8px;padding:16px 22px;max-width:620px}
+  #gate input{font:inherit;padding:5px;width:100%;margin:6px 0}
+  #gate li{margin:4px 0}
+  mark{background:#ffe45c}
+</style>
+</head>
+<body>
+<header>
+  <b id="tname"></b><span id="who"></span><span id="prog"></span><span class="sp"></span>
+  <a href="UNDERSTAND-ROB.html" target="_blank">Lesson and practice</a>
+  <button id="loadbtn">Open my saved file</button><input type="file" id="load" accept=".csv" hidden>
+  <button class="go" id="save">Save my answers</button>
+</header>
+<div id="warn"></div>
+<main>
+  <div id="left"><div id="pagebar"></div><div id="pages"></div></div>
+  <div id="right"><div id="tabs"></div><div id="groups"></div><div id="panel"></div></div>
+</main>
+<svg id="line"></svg>
+<div id="gate"><div>
+  <h3 id="gtitle"></h3>
+  <p><b>Risk of bias</b> asks: could the way this trial was run have tilted its result? It is not about whether iron works.</p>
+  <ol>
+    <li>Read the question. The <mark>yellow sentences</mark> in the paper are places worth reading, joined to the question by yellow lines.</li>
+    <li>Choose an answer. Then <b>click the sentence</b> that made you decide: it turns green and is saved.</li>
+    <li>At the end of each domain give your own judgement: Low risk, Some concerns or High risk.</li>
+  </ol>
+  <p>Yellow sentences are found by matching words. They can miss things and are not a judgement. Work on your own.</p>
+  <p>First time? Do the <a href="UNDERSTAND-ROB.html" target="_blank">5-minute lesson and practice</a>.</p>
+  <p>Type your full name the same way every time.</p>
+  <input id="name" autocomplete="name">
+  <button class="go" id="start">Start</button>
+</div></div>
+<script>
+"use strict";
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const el = (tag, attrs, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === "on") Object.entries(v).forEach(([e, fn]) => n.addEventListener(e, fn)); else if (k in n) n[k] = v; else n.setAttribute(k, v); }
+  n.append(...kids.filter(x => x !== null && x !== undefined && x !== false));
+  return n;
+};
+const SHORT = {"Yes": "Yes", "Probably yes": "Probably yes", "Probably no": "Probably no", "No": "No", "No information": "No information"};
+const JUDGE = ["Low risk", "Some concerns", "High risk"];
+const DOT = {"Low risk": "g", "Some concerns": "a", "High risk": "r"};
+const COLS = ["form", "extractor", "trial", "pmid", "block", "time", "field", "value", "doc", "page", "x", "y", "quote"];
+let who = "", key = "", S = {cells: {}, status: {}, note: {}}, frozen = false, ready = false;
+let dom = 1, grp = D.groups[0].id, activeQ = "q1_1", place = 0;
+
+const blockOf = d => d <= 2 ? "d" + d : grp;
+const cid = (block, f) => block + "|" + f;
+const cell = (block, f) => S.cells[cid(block, f)] || {};
+function persist() {
+  if (frozen || !key) return;
+  try { localStorage.setItem(key, JSON.stringify(S)); } catch (e) { warn("This browser could not store your work. Press 'Save my answers' often."); }
+}
+function warn(t) { $("warn").textContent = t; $("warn").style.display = t ? "block" : "none"; }
+
+// is a follow-up question needed? true, false, or null when the earlier answer is still missing
+function needed(q, block) {
+  const rule = D.conditions[q];
+  if (!rule) return true;
+  const [parents, answers, all] = rule;
+  const states = parents.map(p => {
+    const n = needed(p, block);
+    if (n !== true) return n;
+    const v = cell(block, p).value;
+    return v ? answers.includes(v) : null;
+  });
+  if (all) return states.includes(false) ? false : states.includes(null) ? null : true;
+  return states.includes(true) ? true : states.includes(null) ? null : false;
+}
+const domain = () => D.domains[dom - 1];
+const isGroup = d => d >= 3;
+
+// ---------- the paper ----------
+function buildPages() {
+  const holder = $("pages"); holder.textContent = "";
+  D.pages.forEach((p, n) => {
+    const box = el("div", {className: "page", id: "pg" + n},
+      el("img", {src: p.src, alt: p.doc + " page " + p.page, loading: "lazy"}), el("span", {className: "tag"}, p.doc + ", page " + p.page));
+    box.addEventListener("click", e => clickPage(n, box, e));
+    holder.append(box);
+  });
+  sizePages();
+}
+function sizePages() {
+  const w = Math.max(300, $("pages").clientWidth - 30);
+  D.pages.forEach((p, n) => { const b = $("pg" + n); if (b) { b.style.width = w + "px"; b.style.height = Math.round(w * p.ratio) + "px"; } });
+}
+const hitsFor = () => {
+  if (dom > 5) return [];
+  const all = D.hits[activeQ] || [];
+  if (!isGroup(dom)) return all.slice(0, 6);
+  // sentences that also name this outcome come first
+  return all.map((h, i) => [h.s ? 0 : 1, h.g.includes(grp) ? 0 : 1, i, h]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(x => x[3]).slice(0, 6);
+};
+const pct = v => v * 100 + "%";
+function box(cls, page, r, label) {
+  const b = el("div", {className: cls}, label ? el("i", {}, label) : null);
+  Object.assign(b.style, {left: pct(r[0]), top: pct(r[1]), width: pct(r[2] - r[0]), height: pct(r[3] - r[1])});
+  $("pg" + page) && $("pg" + page).append(b);
+  return b;
+}
+function marks() {
+  document.querySelectorAll(".hl,.num,.ev").forEach(n => n.remove());
+  hitsFor().forEach((h, i) => {
+    h.r.forEach((r, j) => { const b = box("hl" + (i === place ? " first" : ""), h.p, r); if (j === 0) b.dataset.hit = i; });
+    const num = el("span", {className: "num"}, String(i + 1));
+    num.style.left = pct(h.r[0][0]); num.style.top = pct(h.r[0][1]);
+    $("pg" + h.p) && $("pg" + h.p).append(num);
+  });
+  if (dom <= 5) domain().qs.forEach(q => {
+    const c = cell(blockOf(dom), q);
+    if (c.page === undefined) return;
+    const e = box("ev", c.page, c.rect, q.slice(1).replace("_", "."));
+    if (q === activeQ) e.dataset.active = "1";
+  });
+  pageBar();
+}
+function pageBar() {
+  const bar = $("pagebar"); bar.textContent = "";
+  const pages = hitsFor().map(h => h.p);
+  bar.append(el("span", {}, "Pages (yellow = places to read): "));
+  D.pages.forEach((p, n) => bar.append(el("button", {className: pages.includes(n) ? "hit" : "", title: p.doc + ", page " + p.page,
+    on: {click: () => { $("pages").scrollTop = $("pg" + n).offsetTop - $("pages").offsetTop - 4; draw(); }}}, (p.doc === "paper" ? "" : "S") + p.page)));
+}
+function scrollToRect(page, r) {
+  const p = $("pg" + page);
+  if (p) $("pages").scrollTop = p.offsetTop - $("pages").offsetTop + r[1] * p.offsetHeight - $("pages").clientHeight / 3;
+  draw();
+}
+function clickPage(n, el_, e) {
+  if (dom > 5 || !activeQ) return;
+  const r = el_.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  const block = blockOf(dom);
+  let rect, quote;
+  const hit = hitsFor().find(h => h.p === n && h.r.some(a => x >= a[0] - .005 && x <= a[2] + .005 && y >= a[1] - .003 && y <= a[3] + .003));
+  if (hit) {
+    rect = [Math.min(...hit.r.map(a => a[0])), Math.min(...hit.r.map(a => a[1])), Math.max(...hit.r.map(a => a[2])), Math.max(...hit.r.map(a => a[3]))];
+    quote = hit.q;
+  } else {
+    const words = D.pages[n].words, w = words.find(w => x >= w[0] - .01 && x <= w[2] + .01 && y >= w[1] - .004 && y <= w[3] + .004);
+    const mid = w ? (w[1] + w[3]) / 2 : y;
+    // the line that was clicked, staying inside its column
+    let line = words.filter(v => Math.abs((v[1] + v[3]) / 2 - mid) < .006).sort((a, b) => a[0] - b[0]);
+    if (w) { let i = line.indexOf(w), from = i, to = i; while (from > 0 && line[from][0] - line[from - 1][2] < .025) from--; while (to < line.length - 1 && line[to + 1][0] - line[to][2] < .025) to++; line = line.slice(from, to + 1); }
+    quote = w ? line.map(v => v[4]).join(" ") : "";
+    rect = w && line.length ? [line[0][0], Math.min(...line.map(v => v[1])), line[line.length - 1][2], Math.max(...line.map(v => v[3]))] : [x - .02, y - .008, x + .02, y + .008];
+  }
+  const c = Object.assign({}, cell(block, activeQ), {page: n, x: +x.toFixed(4), y: +y.toFixed(4), rect, quote: quote.slice(0, 300)});
+  S.cells[cid(block, activeQ)] = c;
+  persist(); render(false);
+}
+
+// ---------- lines from the open question to what it is about ----------
+function draw() {
+  const svg = $("line"); svg.textContent = "";
+  const card = document.querySelector(".card.on");
+  if (!card || !ready) return;
+  const view = $("pages").getBoundingClientRect(), side = $("right").getBoundingClientRect(), panel = $("panel").getBoundingClientRect();
+  const c = card.getBoundingClientRect();
+  const y2 = Math.min(Math.max(c.top + 22, panel.top + 6), panel.bottom - 6);
+  if (c.bottom < panel.top || c.top > panel.bottom) return;
+  const evidence = document.querySelector('.ev[data-active="1"]');
+  const targets = evidence ? [evidence] : [...document.querySelectorAll(".hl[data-hit]")];
+  let k = 0;
+  for (const t of targets) {
+    const a = t.getBoundingClientRect();
+    if (a.bottom < view.top + 4 || a.top > view.bottom - 4 || k >= 4) continue;
+    const x1 = a.right, y1 = a.top + a.height / 2, mid = side.left - 7 - k * 6;
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", `M${x1} ${y1}L${mid} ${y1}L${mid} ${y2}L${c.left} ${y2}`);
+    path.setAttribute("fill", "none"); path.setAttribute("stroke", evidence ? "#13733b" : "#f2b600");
+    path.setAttribute("stroke-width", evidence ? "4" : "3"); path.setAttribute("stroke-linejoin", "round");
+    svg.append(path); k++;
+  }
+}
+
+// ---------- the questions ----------
+function domainDone(d, g) {
+  const block = d <= 2 ? "d" + d : g;
+  return !!cell(block, D.domains[d - 1].judge).value;
+}
+function tabs() {
+  const bar = $("tabs"); bar.textContent = "";
+  D.domains.forEach(d => {
+    const v = cell(blockOf(d.n), d.judge).value;
+    bar.append(el("button", {className: dom === d.n ? "on" : "", on: {click: () => goDomain(d.n)}}, d.n + " " + d.name, el("span", {className: "dot " + (DOT[v] || "")})));
+  });
+  const o = cell(grp, "overall").value;
+  bar.append(el("button", {className: dom === 6 ? "on" : "", on: {click: () => goDomain(6)}}, "Overall", el("span", {className: "dot " + (DOT[o] || "")})));
+  const groups = $("groups"); groups.textContent = "";
+  groups.style.display = dom >= 3 ? "flex" : "none";
+  if (dom >= 3) {
+    groups.append(el("span", {}, "Outcome: "));
+    D.groups.forEach(g => groups.append(el("button", {className: grp === g.id ? "on" : "", title: g.covers, on: {click: () => { grp = g.id; goDomain(dom); }}},
+      g.name, el("span", {className: "dot " + (S.status[g.id] === "not reported" ? "" : DOT[cell(g.id, "overall").value] || "")}), S.status[g.id] === "not reported" ? " (none)" : "")));
+  }
+  const reported = D.groups.filter(g => S.status[g.id] === "reported");
+  const total = 2 + D.groups.filter(g => S.status[g.id] !== "not reported").length;
+  const done = [1, 2].filter(d => domainDone(d)).length + reported.filter(g => cell(g.id, "overall").value).length;
+  $("prog").textContent = done + " of " + total + " judgement sets done";
+}
+function goDomain(n) {
+  dom = n; place = 0;
+  activeQ = n <= 5 ? (D.domains[n - 1].qs.find(q => needed(q, blockOf(n)) === true && !cell(blockOf(n), q).value) || D.domains[n - 1].qs[0]) : null;
+  render(true);
+  $("panel").scrollTop = 0; draw();
+}
+function setAnswer(q, v) {
+  const block = blockOf(dom), c = Object.assign({}, cell(block, q));
+  c.value = c.value === v ? "" : v;
+  S.cells[cid(block, q)] = c;
+  // answers to follow-ups that no longer apply are cleared
+  domain().qs.forEach(other => { if (D.conditions[other] && needed(other, block) === false) delete S.cells[cid(block, other)]; });
+  persist(); render(false);
+}
+function choose(q) { if (activeQ === q) return; activeQ = q; place = 0; render(true); }
+
+function questionCard(q) {
+  const block = blockOf(dom), help = D.q[q], n = needed(q, block), c = cell(block, q);
+  if (n !== true) {
+    const why = n === false ? "Not needed, because of your earlier answer." : "Opens or closes when you answer the question it depends on.";
+    return el("div", {className: "card off", id: "card-" + q}, el("div", {className: "official"}, help[0]), el("div", {}, why));
+  }
+  const open = activeQ === q;
+  const card = el("div", {className: "card" + (open ? " on" : ""), id: "card-" + q, on: {click: () => choose(q)}},
+    el("div", {className: "plain"}, q.slice(1).replace("_", ".") + "  " + help[1]), el("div", {className: "official"}, "Official: " + help[0]));
+  const more = el("div", {className: "more"},
+    el("div", {className: "yn"}, el("div", {}, el("b", {}, "Yes when: "), help[2]), el("div", {}, el("b", {}, "No when: "), help[3])));
+  const hits = open ? hitsFor() : [];
+  const places = el("div", {className: "places"}, hits.length ? "Places to read: " : "No matching sentence was found. Look in the paper yourself; 'No information' is a fair answer if it is not there.");
+  hits.forEach((h, i) => places.append(el("button", {on: {click: e => { e.stopPropagation(); place = i; marks(); scrollToRect(h.p, h.r[0]); }}},
+    (i + 1) + " · " + (D.pages[h.p].doc === "paper" ? "p" : "supp p") + D.pages[h.p].page)));
+  more.append(places);
+  card.append(more);
+  const ans = el("div", {className: "ans"});
+  Object.keys(SHORT).forEach(v => ans.append(el("button", {className: c.value === v ? "sel" : "", on: {click: e => { e.stopPropagation(); activeQ = q; setAnswer(q, v); }}}, SHORT[v])));
+  card.append(ans);
+  if (c.page !== undefined) card.append(el("div", {className: "quote"}, "Your sentence (" + D.pages[c.page].doc + " p" + D.pages[c.page].page + "): " + (c.quote || "(a place on the page)") + " ",
+    el("button", {on: {click: e => { e.stopPropagation(); const k = Object.assign({}, c); delete k.page; delete k.rect; delete k.quote; delete k.x; delete k.y; S.cells[cid(block, q)] = k; persist(); render(false); }}}, "remove")));
+  else if (open) card.append(el("div", {className: "official"}, "After answering, click the sentence that made you decide."));
+  return card;
+}
+function judgeRow(block, field) {
+  const row = el("div", {className: "ans judge"});
+  JUDGE.forEach(v => row.append(el("button", {"data-v": v, className: cell(block, field).value === v ? "sel" : "", on: {click: () => {
+    const c = Object.assign({}, cell(block, field)); c.value = c.value === v ? "" : v; S.cells[cid(block, field)] = c; persist(); render(false);
+  }}}, v)));
+  return row;
+}
+function noteBox(block) {
+  return el("textarea", {placeholder: "Note: your reason for the judgement, and anything you found outside these pages (protocol, registry)", value: S.note[block] || "",
+    on: {input: e => { S.note[block] = e.target.value; persist(); }}});
+}
+function statusCard() {
+  const g = D.groups.find(x => x.id === grp);
+  const row = el("div", {className: "ans"}, el("b", {}, "Does this trial report " + g.name.toLowerCase() + " (" + g.covers + ")? "));
+  [["reported", "Yes, it reports them"], ["not reported", "No, not reported"]].forEach(([v, label]) => row.append(el("button", {id: "st-" + v.split(" ")[0], className: S.status[grp] === v ? "sel" : "", on: {click: () => {
+    if (v === "not reported" && Object.keys(S.cells).some(k => k.startsWith(grp + "|") && (S.cells[k].value || S.cells[k].page !== undefined))) return warn("You have answers for this outcome. Clear them before choosing 'not reported'.");
+    warn(""); S.status[grp] = v; persist(); render(true);
+  }}}, label)));
+  return el("div", {className: "card"}, row);
+}
+function renderPanel() {
+  const panel = $("panel"), top = panel.scrollTop; panel.textContent = "";
+  if (dom === 6) return renderOverall(panel);
+  const d = domain(), block = blockOf(dom);
+  panel.append(el("h2", {}, d.title), el("div", {className: "what"}, d.what, el("small", {}, d.example)));
+  if (isGroup(dom)) {
+    panel.append(statusCard());
+    if (S.status[grp] !== "reported") return;
+  }
+  d.qs.forEach(q => panel.append(questionCard(q)));
+  panel.append(el("h2", {}, "Your judgement for domain " + d.n),
+    el("div", {}, "Follow your answers down the official diagram, then choose. You may differ from it: say why in the note."),
+    judgeRow(block, d.judge),
+    el("details", {open: false}, el("summary", {}, "Show the official decision diagram"), el("img", {src: "rob2/algorithm-d" + d.n + ".jpg", alt: "RoB 2 algorithm for domain " + d.n})),
+    el("div", {}, el("a", {href: "rob2/rob2-cribsheet.pdf#page=" + d.page, target: "_blank"}, "Official guidance for this domain (PDF)")),
+    noteBox(block),
+    el("div", {}, el("button", {className: "go", on: {click: () => goDomain(Math.min(6, d.n + 1))}}, "Next: " + (d.n < 5 ? D.domains[d.n].name : "Overall"))));
+  panel.scrollTop = top;
+}
+function renderOverall(panel) {
+  const g = D.groups.find(x => x.id === grp);
+  panel.append(el("h2", {}, "Overall judgement: " + g.name), el("div", {className: "what"}, "One judgement for this outcome, from the five domains.",
+    el("small", {}, "Low: all five are low risk. Some concerns: at least one has some concerns and none is high. High: any domain is high, or several have concerns that together lower your confidence.")));
+  panel.append(statusCard());
+  if (S.status[grp] !== "reported") return;
+  const list = el("div", {className: "card"});
+  D.domains.forEach(d => { const v = cell(blockOf(d.n), d.judge).value;
+    list.append(el("div", {}, el("span", {className: "dot " + (DOT[v] || "")}), " Domain " + d.n + " " + d.name + ": ", el("b", {}, v || "not judged yet"))); });
+  panel.append(list, judgeRow(grp, "overall"));
+}
+function render(jump) {
+  tabs(); renderPanel(); marks();
+  if (jump && dom <= 5 && activeQ) {
+    const c = cell(blockOf(dom), activeQ);
+    if (c.page !== undefined) scrollToRect(c.page, c.rect);
+    else if (hitsFor().length) scrollToRect(hitsFor()[0].p, hitsFor()[0].r[0]);
+  }
+  const card = document.querySelector(".card.on");
+  if (jump && card) card.scrollIntoView({block: "nearest"});
+  draw();
+}
+
+// ---------- saving ----------
+function csvCell(v) {
+  let s = v === undefined || v === null ? "" : String(v);
+  if (/^[=+@\t\r]/.test(s) || (s.startsWith("-") && !/^-\d*\.?\d+$/.test(s))) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+const blocks = () => [...[1, 2].map(n => ({id: "d" + n, fields: [...D.domains[n - 1].qs, D.domains[n - 1].judge], domains: [n]})),
+  ...D.groups.map(g => ({id: g.id, group: true, fields: [...[3, 4, 5].flatMap(n => [...D.domains[n - 1].qs, D.domains[n - 1].judge]), "overall"]}))];
+function save() {
+  const out = [], problems = [];
+  const add = (block, field, value, c) => out.push([D.version, who, D.trial, D.pmid, block, "", field, value,
+    c && c.page !== undefined ? D.pages[c.page].doc : "", c && c.page !== undefined ? D.pages[c.page].page : "", c && c.x !== undefined ? c.x : "", c && c.y !== undefined ? c.y : "", c && c.quote ? c.quote : ""]);
+  let unmarked = 0;
+  blocks().forEach(b => {
+    if (b.group) add(b.id, "_status", S.status[b.id] || "");
+    if (S.note[b.id]) add(b.id, "_note", S.note[b.id]);
+    if (b.group && !S.status[b.id]) problems.push(b.id + ": say whether it is reported");
+    if (b.group && S.status[b.id] !== "reported") return;
+    b.fields.forEach(f => {
+      const c = cell(b.id, f);
+      const isJudge = !D.q[f];
+      if (!isJudge && needed(f, b.id) === false) return add(b.id, f, "Not applicable");
+      if (c.value || c.page !== undefined) add(b.id, f, c.value || "", c);
+      if (!isJudge && c.value && c.page === undefined && c.value !== "No information") unmarked++;
+    });
+    const empty = b.fields.filter(f => !D.q[f] && !cell(b.id, f).value).length;
+    if (empty) problems.push(b.id + ": " + empty + " judgement(s) still empty");
+  });
+  if (unmarked) problems.push(unmarked + " answer(s) have no supporting sentence");
+  const text = "﻿" + [COLS, ...out].map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+  const a = el("a", {href: URL.createObjectURL(new Blob([text], {type: "text/csv"})), download: "riskofbias_" + D.slug + "_" + who.replace(/[^A-Za-z0-9]+/g, "-") + ".csv"});
+  document.body.append(a); a.click(); a.remove();
+  warn(problems.length ? "Saved, but check: " + problems.join("; ") : "");
+}
+function parseCsv(t) {
+  const rows = []; let r = [], c = "", q = false;
+  t = t.replace(/^﻿/, "");
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { r.push(c); c = ""; }
+    else if (ch === "\n") { r.push(c.replace(/\r$/, "")); rows.push(r); r = []; c = ""; }
+    else c += ch;
+  }
+  return rows;
+}
+function load(text) {
+  const rows = parseCsv(text);
+  if (!rows.length || rows[0].join() !== COLS.join()) return warn("That is not a saved risk-of-bias file.");
+  const recs = rows.slice(1).map(r => Object.fromEntries(COLS.map((k, i) => [k, r[i]])));
+  if (recs.some(r => r.form !== D.version || r.pmid !== D.pmid || r.extractor.toLowerCase() !== who.toLowerCase())) return warn("That file is for another trial or another person.");
+  if (Object.keys(S.cells).length) return warn("This page already holds answers, so the file was not loaded.");
+  const unq = v => v.startsWith("'") ? v.slice(1) : v;
+  recs.forEach(r => {
+    if (r.field === "_status") { if (r.value) S.status[r.block] = r.value; return; }
+    if (r.field === "_note") { S.note[r.block] = unq(r.value); return; }
+    if (r.value === "Not applicable") return;
+    const c = {value: unq(r.value)};
+    if (r.page) {
+      const n = D.pages.findIndex(p => p.doc === r.doc && p.page === +r.page);
+      if (n >= 0) {
+        c.page = n; c.x = +r.x; c.y = +r.y; c.quote = unq(r.quote || "");
+        const h = (D.hits[r.field] || []).find(h => h.p === n && h.r.some(a => c.x >= a[0] - .005 && c.x <= a[2] + .005 && c.y >= a[1] - .003 && c.y <= a[3] + .003));
+        c.rect = h ? [Math.min(...h.r.map(a => a[0])), Math.min(...h.r.map(a => a[1])), Math.max(...h.r.map(a => a[2])), Math.max(...h.r.map(a => a[3]))] : [c.x - .1, c.y - .008, c.x + .1, c.y + .008];
+      }
+    }
+    S.cells[cid(r.block, r.field)] = c;
+  });
+  persist(); goDomain(1);
+}
+
+function start() {
+  who = $("name").value.trim().replace(/\s+/g, " ");
+  if (who.length < 3) return;
+  key = D.version + ":" + D.slug + ":" + who.toLowerCase();
+  try { localStorage.setItem("hfx1:name", who); S = JSON.parse(localStorage.getItem(key)) || S; } catch (e) { warn("Stored answers could not be read."); }
+  $("who").textContent = who;
+  $("gate").style.display = "none";
+  ready = true; goDomain(1);
+}
+$("tname").textContent = D.trial + " (" + D.year + ")"; $("tname").title = D.title;
+$("gtitle").textContent = D.trial + ": risk of bias";
+document.title = "Risk of bias: " + D.trial;
+try { $("name").value = localStorage.getItem("hfx1:name") || ""; } catch (e) {}
+$("start").addEventListener("click", start);
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") start(); });
+$("save").addEventListener("click", save);
+$("loadbtn").addEventListener("click", () => $("load").click());
+$("load").addEventListener("change", e => { const fl = e.target.files[0]; if (fl) fl.text().then(load); e.target.value = ""; });
+$("pages").addEventListener("scroll", draw);
+$("panel").addEventListener("scroll", draw);
+addEventListener("resize", () => { sizePages(); draw(); });
+addEventListener("storage", e => { if (key && e.key === key) { frozen = true; warn("This trial is open in another tab, so this tab has stopped saving. Close it and use the other one."); } });
+</script>
+</body>
+</html>
