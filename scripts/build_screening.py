@@ -53,7 +53,7 @@ def card(r):
 
 def pubmed_records():
     out = []
-    for r in json.loads((RAW / "pubmed.json").read_text(encoding="utf-8")):
+    for r in json.loads((RAW / "pubmed_v11.json").read_text(encoding="utf-8")):
         meta = " · ".join(x for x in (r["journal"], r["year"], ", ".join(r["pubtypes"]), ", ".join(r["ncts"])) if x)
         out.append({"id": r["id"], "source": "PubMed", "title": r["title"] or "(no title)", "meta": meta,
                     "sections": r["abstract"], "url": f"https://pubmed.ncbi.nlm.nih.gov/{r['id']}/",
@@ -64,7 +64,7 @@ def pubmed_records():
 
 def registry_records():
     out = []
-    for nct, s in json.loads((RAW / "ctgov.json").read_text(encoding="utf-8")).items():
+    for nct, s in json.loads((RAW / "ctgov_v11.json").read_text(encoding="utf-8")).items():
         p = s["protocolSection"]
         ident, design = p["identificationModule"], p.get("designModule", {})
         arms = p.get("armsInterventionsModule", {})
@@ -112,8 +112,8 @@ main{max-width:920px;margin:12px auto;padding:0 8px}img{width:100%;border:1px so
 #state{font-weight:700}
 </style></head><body><header>
 <div class="row"><b>HF-14 IV iron · __NAME__</b><label>Your name <input type="text" id="who" size="14"></label>
-<select id="role"><option value="first">I am the first reader</option><option value="second">I am the second reader</option></select>
-<label id="loadfirst" hidden>First reader's file <input type="file" id="first" accept=".csv"></label>
+<select id="role"><option value="first">I am the reader</option><option value="second">I am checking disagreements</option></select>
+<label id="loadfirst" hidden>Disagreements file <input type="file" id="first" accept=".csv"></label>
 <span id="count"></span><a href="START-HERE.html" target="_blank">Instructions</a></div>
 <div class="row" id="buttons">
 <button class="inc" data-d="include">Include (I)</button><button class="uns" data-d="unsure">Unsure (U)</button>
@@ -167,7 +167,7 @@ $("todo").onclick=()=>{const n=list.findIndex(r=>!ans[r.id]);if(n<0)alert("All r
 $("export").onclick=exportCSV;$("who").onchange=load;
 $("role").onchange=()=>{$("loadfirst").hidden=$("role").value!=="second";list=$("role").value==="second"?[]:ALL;i=0;load()};
 $("first").onchange=async e=>{const rows=parseCSV(await e.target.files[0].text());
-  const keep=new Set(rows.filter(r=>r.batch===BATCH&&(r.decision==="include"||r.decision==="unsure")).map(r=>r.record_id));
+  const keep=new Set(rows.filter(r=>r.batch===BATCH).map(r=>r.record_id));
   list=ALL.filter(r=>keep.has(r.id));i=0;load()};
 $("resume").onchange=async e=>{const rows=parseCSV(await e.target.files[0].text()).filter(r=>r.batch===BATCH);
   if(!rows.length){alert("That file has no answers for this batch.");return}
@@ -231,20 +231,20 @@ def instructions(pw_page, out, batches, n_pubmed, n_reg):
     img.save(out / "images" / "howto.png")
     pw_page.set_viewport_size({"width": 900, "height": 600})
     links = "".join(f'<li><a href="{f}">{f[:-5]}</a>: {c} records ({s})</li>' for f, c, s in batches)
-    hours = round((n_pubmed + n_reg) * 20 / 3600)
+    minutes = round((n_pubmed + n_reg) * 20 / 60)
     (out / "START-HERE.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>HF-14 screening: start here</title>
 <style>body{{font:16px/1.55 Segoe UI,Arial,sans-serif;max-width:1000px;margin:24px auto;padding:0 16px}}img{{max-width:100%;border:1px solid #999}}
 table{{border-collapse:collapse}}td,th{{border:1px solid #999;padding:6px 10px;vertical-align:top;text-align:left}}
 mark{{background:#fff176;box-shadow:0 3px 0 #e0a800}}</style></head><body>
 <h1>Intravenous iron in heart failure: screening titles and abstracts</h1>
-<p>Protocol 1.0, lead Bilaal Dar. {n_pubmed} PubMed records and {n_reg} ClinicalTrials.gov studies, searched 12 December 2026.
-At 20 seconds a record, one reader needs about {hours} hours for all of them.</p>
+<p>Protocol 1.1, lead Bilaal Dar. {n_pubmed} PubMed records and {n_reg} ClinicalTrials.gov studies, searched 12 December 2026.
+At 20 seconds a record, that is about {minutes} minutes of reading.</p>
 <p><b>The question:</b> adults with <mark>heart failure</mark> and iron deficiency, <mark>intravenous iron</mark> compared with placebo,
 usual care, no iron or oral iron, in a <mark>randomised trial</mark>.</p>
 <h2>The screen, step by step</h2><p><a href="practice.html">Try the practice record</a> first.</p>
 <img src="images/howto.png" alt="The screening page with numbered parts">
 <ol><li>Type your name. Use the same spelling every time.</li>
-<li>Say whether you are the first or second reader.</li>
+<li>Leave the second box on "I am the reader".</li>
 <li>Read the picture. Yellow lines mark words about heart failure (HF), iron (IRON) and randomisation (RANDOM). A marked word can be wrong for us
 ("no heart failure", "oral iron"), and a missing mark proves nothing.</li>
 <li><b>Include</b> (key I) if all three look met.</li>
@@ -263,10 +263,11 @@ usual care, no iron or oral iron, in a <mark>randomised trial</mark>.</p>
 <tr><td>Systematic review, meta-analysis, editorial, guideline</td><td>Exclude: review or opinion</td></tr>
 <tr><td>Observational study, registry, case report</td><td>Exclude: not a randomised trial</td></tr>
 <tr><td>Iron overload, thalassaemia, animals, cells</td><td>Exclude with the clearest reason</td></tr></table>
-<h2>Second reader</h2><p>Choose "I am the second reader", then load the first reader's saved file. You see only the records they marked
-include or unsure, without their answers. Do not discuss records before you have saved yours.</p>
-<h2>Batches</h2><p>Work in this order.</p><ol>{links}</ol>
-<h2>Rules</h2><p>Keep this folder private: it contains abstracts that may be copyrighted. No software has excluded anything, and no
+<h2>Who reads what</h2><p><b>Two people each read every record</b>, without seeing each other's answers. Both choose "I am the reader".
+Records where one of you excludes and the other does not are then settled together or by a third person, who chooses "I am checking
+disagreements", loads the disagreements file and sees those records only, with no earlier answers shown.</p>
+<h2>The two sets</h2><p>Work in this order.</p><ol>{links}</ol>
+<h2>Rules</h2><p>Keep this folder private: it contains abstracts that may be copyrighted. Within this set no record has been removed by AI, and no
 AI judgement is shown.</p></body></html>""", encoding="utf-8")
 
 
