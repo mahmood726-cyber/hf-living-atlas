@@ -14,7 +14,7 @@ Protocols for linked systematic reviews and meta-analyses of drug treatments for
 | [HF-14 amendment 2: two people confirm AI-read data](reviews/HF-14-iv-iron/AMENDMENT-2-DRAFT.md) | draft | Not approved, not registered |
 | [AI screener calibration](reviews/HF-14-iv-iron/AI_CALIBRATION.md) | 1 | Registered check not met; AI not used |
 
-Protocol lead and guarantor: Bilaal Dar.
+Proposed protocol lead and guarantor: Bilaal Dar (approval pending).
 
 ## Tools for reviewers (HF-14)
 
