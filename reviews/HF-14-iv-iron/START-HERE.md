@@ -1,6 +1,6 @@
 # Start here: HF-14 intravenous iron review
 
-This is the pairwise review of intravenous iron versus placebo or usual care in adults with heart failure and iron deficiency. It is one review within the Heart Failure Living Evidence Atlas, not the whole atlas.
+This pairwise review is part of the Heart Failure Living Evidence Atlas. It studies intravenous iron in adults with heart failure and iron deficiency. The primary comparison is against placebo, usual care or no iron. Keep randomized comparisons of intravenous versus oral iron as a separate comparison. Trials of oral iron alone do not qualify.
 
 ## Which instructions are current?
 
@@ -13,6 +13,6 @@ This is the pairwise review of intravenous iron versus placebo or usual care in 
 
 ## Opening and returning a packet
 
-Use only the private, versioned packet supplied for your confirmed role. If older instructions conflict, keep any work and exports you already made and ask the coordinator which version to continue. Do not compare answers before both independent submissions. Return only the decision export through the agreed private route. Do not upload or forward packets that contain journal pages or abstracts.
+Use only the private, versioned packet supplied for your confirmed role. If older instructions conflict, keep any work and exports you already made and ask the coordinator which version to continue. Both independent screeners select **I am the reader**. Only the adjudicator uses **I am checking disagreements**, after both readers have submitted. Do not compare answers before both independent submissions. Return only the decision export through the agreed private route. Do not upload or forward packets that contain journal pages or abstracts.
 
 This public page contains no reviewer decisions, private packets or journal PDFs. Any change to the review method needs a dated amendment before use; changing this guide does not change the registered protocol.
