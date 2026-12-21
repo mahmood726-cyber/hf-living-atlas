@@ -28,4 +28,5 @@
 </main><script>
 const button=document.querySelector('.plot-wrap'), panel=document.getElementById('figure-source');
 button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));panel.toggleAttribute('data-open',open)});
+button.addEventListener('keydown',e=>{if(e.key==='Escape'){button.setAttribute('aria-expanded','false');panel.removeAttribute('data-open')}});
 </script></body></html>
