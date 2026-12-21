@@ -2,6 +2,8 @@
 
 Protocols for linked systematic reviews and meta-analyses of drug treatments for adult heart failure.
 
+**Working on the intravenous iron review? [Start here: HF-14](reviews/HF-14-iv-iron/START-HERE.md).**
+
 | Document | Version | Status |
 |---|---|---|
 | [Master protocol](master/heart_failure_master_protocol_v0.2.html) ([machine-readable](master/heart_failure_protocol_spec_v0.2.json)) | 0.2 | Registered here; not independently reviewed |
@@ -17,8 +19,8 @@ Protocol lead and guarantor: Bilaal Dar.
 ## Tools for reviewers (HF-14)
 
 Offline web pages for people to screen, extract and judge risk of bias, with scripts that compare two people's answers.
-Nothing is pre-filled. The pages built from journal articles are not in this repository, for copyright reasons.
-These tools are not part of the registered protocol and have not yet been used by a reviewer.
+The registered extraction route uses independent human extraction. A separate AI-prefilled checking tool exists but is not approved for review use.
+The pages built from journal articles are not in this repository, for copyright reasons. Tool availability does not establish that a reviewer has completed any stage.
 
 | Step | Build | Compare | Browser test |
 |---|---|---|---|
