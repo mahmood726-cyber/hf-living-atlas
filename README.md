@@ -1,5 +1,7 @@
 # Heart Failure Living Evidence Atlas
 
+**Current system branding:** Ahmad Meta-analysis System (AMS). PSX is its paper-based review workflow, and Ahmad Meta is the renamed analysis engine. This naming note does not change the registered HF-14 protocol or its approval status.
+
 Protocols for linked systematic reviews and meta-analyses of drug treatments for adult heart failure.
 
 **Working on the intravenous iron review? [Start here: HF-14](reviews/HF-14-iv-iron/START-HERE.md).**
